@@ -13,8 +13,8 @@ Os critérios estão nos requisitos de [segurança](../../../product/requirement
 
 ## Quem entra
 
-- **Interface:** o servidor confere a sessão em `/api` antes de responder qualquer dado. A sessão é escrita à mão,
-  e o hash de senha vem de biblioteca.
+- **Interface:** o servidor confere a sessão em `/api` antes de responder qualquer dado. O login é próprio, e o hash
+  de senha vem de biblioteca.
 - **Telegram:** o recebimento aceita só a conta que o dono vinculou. Uma mensagem de outra conta não entra na fila.
 
 ## Credenciais
@@ -38,5 +38,10 @@ os dados dele e do período de comparação.
 
 ## Tráfego
 
-O Caddy cuida do HTTPS da interface. O servidor fala com os serviços externos e com o R2 por TLS, que vem de
-biblioteca.
+A Vercel cuida do HTTPS da interface e redireciona um acesso sem cifra antes de qualquer dado. O servidor fala com o
+banco, com o R2 e com os serviços externos por TLS.
+
+## Segredos
+
+Cada segredo fica só onde é usado: na Vercel, no GitHub ou na máquina de quem desenvolve. Um valor nunca aparece no
+repositório nem em um log.

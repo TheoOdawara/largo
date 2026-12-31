@@ -33,11 +33,13 @@ As metas de qualidade estão nos requisitos de
 
 | Escolha | O que ela resolve |
 | --- | --- |
-| Um executável em Rust, com threads e sem `async` | A API, o Telegram, a fila e os avisos ficam em um processo só. |
+| Uma API em TypeScript, com Bun e Elysia | A API, o Telegram, a fila e os avisos ficam em um processo só, na mesma linguagem do front. |
+| O processo dorme sem uso | A hospedagem cabe no plano gratuito. Quem acorda a API é um acesso, uma mensagem ou o horário dos avisos. |
 | Regras de dinheiro e de tasks sem banco, rede nem HTTP | As regras são testadas sem nenhum serviço ligado. |
-| O que é externo e o relógio entram por `trait` | O teste troca cada um por uma versão falsa. |
-| Front sem framework, montado no navegador | O servidor responde só JSON em `/api`. |
-| Front e `/api` no mesmo endereço, atrás do Caddy | O HTTPS fica em um lugar só. |
+| O que é externo e o relógio entram por interface | O teste troca cada um por uma versão falsa. |
+| Front sem framework, montado no navegador | O servidor responde só JSON em `/api`, e os tipos dele chegam ao front pelo Eden. |
+| Front e `/api` no mesmo endereço, na Vercel | O HTTPS fica em um lugar só. |
+| Service worker próprio | O app abre sem internet, com o último dado visto. |
 | Comprovantes no R2, com caminho e hash no banco | O banco guarda registros, e o R2 guarda arquivos. |
 
 As escolhas estão registradas no `AGENTS.md`, na raiz do repositório. O projeto não tem ADR.
@@ -46,11 +48,9 @@ As escolhas estão registradas no `AGENTS.md`, na raiz do repositório. O projet
 
 | Questão | Onde aparece |
 | --- | --- |
-| Em que máquina a instância roda | [Implantação](deployment.md) |
-| Como uma tag nova chega à instância | [Implantação](deployment.md#entrega) |
-| Se o servidor busca as mensagens do Telegram ou se o Telegram as envia | [Servidor](building-blocks/server.md) |
 | Onde a fila guarda as mensagens que ainda não processou | [Fila e avisos](concepts/queue-and-scheduling.md) |
 | O que executa a cópia de segurança | [Armazenamento](../data-model/storage.md) |
+| O que dispara o resumo da manhã, os avisos de task e a leitura da agenda, no M3 | [Fila e avisos](concepts/queue-and-scheduling.md#agendador) |
 
 ## Conteúdo
 

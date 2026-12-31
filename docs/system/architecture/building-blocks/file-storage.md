@@ -23,5 +23,5 @@ Dois buckets separados no Cloudflare R2, acessados pela API do S3.
 
 ## Backup
 
-A cópia tem no máximo 24 horas e fica fora da máquina da instância, como pede a
+A cópia tem no máximo 24 horas e fica fora do banco da instância, como pede a
 [cópia de segurança](../../../product/requirements/non-functional/reliability.md#nfr-rel-03).

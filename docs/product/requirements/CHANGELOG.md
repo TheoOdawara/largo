@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.0.1] - 2026-12-31
+
+A hospedagem escolhida desliga a instância quando ninguém a usa. Nenhum requisito muda.
+
+### Changed
+
+- [Visão geral](overview.md): a instância dorme sem uso, em vez de ficar ligada o tempo todo.
+
 ## [3.0.0] - 2026-12-31
 
 Dois itens do M1 dependiam dos conectores e dos bancos, que só chegam no M2, e passam para lá.
