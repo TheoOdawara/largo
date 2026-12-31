@@ -8,8 +8,19 @@ conta ou a task.
 | Pasta | O que tem |
 | --- | --- |
 | [Produto](product/README.md) | O que o LARGO precisa fazer: requisitos, regras de negócio e glossário |
+| [Sistema](system/README.md) | Como o LARGO é construído: arquitetura e modelo de dados |
 
 As decisões de stack, arquitetura e convenções estão no `AGENTS.md`, na raiz do repositório.
+
+## Leitores
+
+| Leitor | O que lê |
+| --- | --- |
+| Time | [Requisitos](product/requirements/README.md) |
+| Desenvolvedor | [Arquitetura](system/architecture/README.md) e [modelo de dados](system/data-model/README.md) |
+
+Quem está fora do projeto, leigo ou engenheiro, ganha a pasta `presentation/` quando o M1 funcionar: até lá, tudo o
+que ela mostraria é planejado.
 
 ## Site local
 
