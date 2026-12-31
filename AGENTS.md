@@ -1,17 +1,78 @@
 # LARGO
 
 Assistente pessoal com uma instância por pessoa. O que ele precisa fazer está em
-[`docs/product/requirements/`](docs/product/requirements/README.md), e a aparência dele, em
-[`docs/product/design/`](docs/product/design/README.md).
+[`docs/product/requirements/`](docs/product/requirements/README.md); a aparência, em
+[`docs/product/design/`](docs/product/design/README.md); e como é construído, em
+[`docs/system/architecture/`](docs/system/architecture/README.md).
 
-O repositório tem só documentação. A stack e a arquitetura ainda serão definidas, e a stack anterior, que aparece no
-histórico do git, não vale mais.
+O código ainda não começou. A stack anterior, com Bun, Elysia e Prisma, aparece no histórico do git e não vale mais.
+
+## Stack
+
+- **App:** SvelteKit 3 com TypeScript estrito, em um app só, publicado na Vercel com Node 26.
+- **Supabase, no plano grátis:** Postgres, Auth, Storage, Queues (`pgmq`) e Cron (`pg_cron`).
+- **Acesso ao banco:** Drizzle 1.0, em versão candidata, com o driver `pg` e o `attachDatabasePool` de
+  `@vercel/functions`. O `postgres.js` não entra: ele trava na Vercel com o pooler do Supabase.
+- **Validação:** Zod em tudo que vem de fora: formulário, variável de ambiente, Telegram e resposta da IA.
+- **Telas:** CSS puro, no `<style>` de cada componente, com os tokens do design system. O Bits UI entra só no
+  componente que o HTML nativo não resolve.
+- **IA:** Gemini, em um projeto com faturamento ativo.
+- **Ferramentas:** pnpm, ESLint, Prettier, `svelte-check`, Vitest e Playwright.
+
+As bibliotecas têm versão exata no `package.json` e no lockfile.
+
+## Arquitetura
+
+```text
+src/
+  routes/              telas e endereços, inclusive os do Telegram e do agendador
+  lib/
+    <assunto>/         transactions, bills, chat…
+      components/      partes de tela do assunto
+      server/          gravações e consultas no banco
+      rules.ts         cálculos puros
+      schema.ts        validação com Zod
+    ui/                componentes do design system
+    styles/            tokens e base
+    server/            banco, Gemini, Telegram, arquivos e relógio
+  env.ts               variáveis de ambiente
+  hooks.server.ts      bloqueio de quem não entrou
+```
+
+- O navegador fala só com o SvelteKit. Só o servidor acessa o Supabase.
+- A rota é fina: confere a entrada, chama o assunto e devolve a resposta. A tela e o Telegram usam a mesma função.
+- Regra de dinheiro é função pura: não conhece banco, rede nem SvelteKit.
+- Gemini, Telegram, arquivos e relógio entram por interface, para o teste usar uma versão falsa.
+- Este é o ponto de partida, e cada assunto usa o que serve a ele. Um cadastro sem regra dispensa o `rules.ts`, e uma
+  pasta só nasce com o primeiro arquivo dela.
 
 ## Convenções
 
+- `src/env.ts` valida as variáveis de ambiente e é o único arquivo que as declara.
+- O banco muda só por migração do Drizzle, versionada no repositório.
+- O registro e a baixa da mensagem na fila ficam na mesma transação.
+- O elemento nativo do HTML vem antes do JavaScript.
 - As cores e as medidas seguem [`docs/product/design/tokens.md`](docs/product/design/tokens.md). Componente lê só os
   papéis, nunca um primitivo ou uma cor escrita direto, e `!important` é proibido.
+- Texto que vem de fora nunca entra na página por `{@html}`.
 - Os diagramas são feitos no draw.io, exceto os de sequência e de estados, em Mermaid.
+
+## Testes
+
+- **Regras:** Vitest, sem banco. É onde fica a maioria.
+- **Banco:** Vitest com o Supabase no Docker, para fila, mensagem repetida e acesso sem login.
+- **Navegador:** Playwright, em largura de celular, só nos caminhos principais.
+- O acerto do Gemini é medido à parte, sob comando, porque gasta a cota.
+- `pnpm check` roda na máquina as mesmas verificações do CI.
+- CI vermelho não entra na `main`. É uma convenção: o GitHub não bloqueia o merge.
+
+## Trabalho
+
+- Cada marco dos requisitos é um milestone, e cada entrega grande é um épico. O
+  [roadmap](docs/product/roadmap/README.md) tem a ordem deles.
+- As tarefas de um épico são criadas quando ele começa. Cada tarefa é um PR, e cada merge publica algo que funciona.
+- Não há sprint nem estimativa: a próxima tarefa começa quando a anterior termina.
+- Só épico com regra de verdade, como fatura e parcelas, ganha uma spec em `docs/specs/`.
 
 ## Branches
 
