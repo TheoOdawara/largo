@@ -7,21 +7,10 @@ conta ou a task.
 
 | Pasta | O que tem |
 | --- | --- |
-| [Produto](product/README.md) | O que o LARGO precisa fazer: requisitos, regras de negócio e glossário; e o roadmap, com os épicos e os sprints |
-| [Specs](specs/foundation.md) | O que cada épico entrega, com as regras e os critérios de aceite, antes do código |
-| [Sistema](system/README.md) | Como o LARGO é construído: arquitetura e modelo de dados |
+| [Requisitos](product/requirements/README.md) | O que o LARGO precisa fazer, com regras de negócio e glossário |
+| [Design system](product/design/README.md) | Marca, tokens, componentes e telas de referência |
 
-As decisões de stack, arquitetura e convenções estão no `AGENTS.md`, na raiz do repositório.
-
-## Leitores
-
-| Leitor | O que lê |
-| --- | --- |
-| Time | [Requisitos](product/requirements/README.md) e [roadmap](product/roadmap/README.md) |
-| Desenvolvedor | [Arquitetura](system/architecture/README.md) e [modelo de dados](system/data-model/README.md) |
-
-Quem está fora do projeto, leigo ou engenheiro, ganha a pasta `presentation/` quando o M1 funcionar: até lá, tudo o
-que ela mostraria é planejado.
+A stack, a arquitetura e o roadmap ainda serão definidos. As convenções do repositório estão no `AGENTS.md`, na raiz.
 
 ## Site local
 
