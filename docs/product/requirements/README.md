@@ -1,6 +1,6 @@
 # LARGO — Especificação de Requisitos de Software
 
-**Versão:** 3.0.0 · **Data:** 2026-12-31 · [Changelog](CHANGELOG.md)
+**Versão:** 3.0.1 · **Data:** 2026-12-31 · [Changelog](CHANGELOG.md)
 
 ## Propósito
 

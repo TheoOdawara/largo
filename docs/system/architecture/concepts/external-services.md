@@ -7,7 +7,7 @@ covers:
 
 # Serviços externos
 
-O banco, o R2, o Telegram, o Gemini, os conectores e o relógio entram no servidor por `trait`. O código que decide
+O banco, o R2, o Telegram, o Gemini, os conectores e o relógio entram no servidor por interface. O código que decide
 não sabe quem responde do outro lado, e o teste usa uma versão falsa no lugar.
 
 O relógio está nessa lista porque quase toda regra depende do dia: o vencimento de uma conta, o fechamento do mês e

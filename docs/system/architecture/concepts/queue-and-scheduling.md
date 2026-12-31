@@ -9,12 +9,12 @@ covers:
 
 # Fila e avisos
 
-A fila e o agendador são escritos à mão e rodam em threads do servidor.
+A fila e o agendador fazem parte do servidor, que dorme sem uso. Nenhum dos dois conta com um processo ligado.
 
 ## Fila
 
-O recebimento do Telegram põe a mensagem na fila, e a fila a processa. Uma leitura demorada não impede a chegada da
-mensagem seguinte.
+O Telegram chama uma rota do servidor a cada mensagem. A rota a põe na fila, e a fila a processa. Uma
+leitura demorada não impede a chegada da mensagem seguinte.
 
 - **Nada se perde.** Com a instância parada, o Telegram guarda as mensagens por até 24 horas, e o requisito é
   processar tudo depois de uma [parada de até 12 horas](../../../product/requirements/non-functional/reliability.md#nfr-rel-01).
@@ -25,6 +25,9 @@ mensagem seguinte.
   [confirmação de que está sendo lido](../../../product/requirements/non-functional/performance-efficiency.md#nfr-perf-01).
 
 ## Agendador
+
+O cron da Vercel chama uma rota do servidor uma vez por dia. Basta para o M1 e o M2, que só dependem do dia. No M3, o
+resumo da manhã, as tasks e a agenda pedem mais que isso, e o que os dispara está [a decidir](../README.md#a-decidir).
 
 | Disparo | Quando | Marco |
 | --- | --- | --- |

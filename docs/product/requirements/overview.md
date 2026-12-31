@@ -12,7 +12,7 @@
 - Cada pessoa tem a própria instância, com um único usuário.
 - A conversa acontece em um bot do Telegram criado pelo dono.
 - A interface é um site, usado no celular e no computador.
-- A instância fica ligada o tempo todo, porque recebe mensagens e envia avisos em horário marcado.
+- A instância dorme sem uso e acorda com um acesso, uma mensagem ou o horário de um aviso.
 
 ## Marcos
 

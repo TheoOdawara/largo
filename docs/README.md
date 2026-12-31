@@ -8,6 +8,7 @@ conta ou a task.
 | Pasta | O que tem |
 | --- | --- |
 | [Produto](product/README.md) | O que o LARGO precisa fazer: requisitos, regras de negócio e glossário; e o roadmap, com os épicos e os sprints |
+| [Specs](specs/foundation.md) | O que cada épico entrega, com as regras e os critérios de aceite, antes do código |
 | [Sistema](system/README.md) | Como o LARGO é construído: arquitetura e modelo de dados |
 
 As decisões de stack, arquitetura e convenções estão no `AGENTS.md`, na raiz do repositório.

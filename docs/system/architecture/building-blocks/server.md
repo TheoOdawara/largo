@@ -6,8 +6,8 @@ covers:
 
 # Servidor
 
-Um executável só, escrito em Rust, que fica em `server/`. Ele fala com todos os serviços externos e é o único que
-lê e grava no banco.
+A API do LARGO, em TypeScript, com Bun e Elysia. Fica em `apps/api/`, fala com todos os serviços externos e é a
+única que lê e grava no banco.
 
 ## Componentes
 
@@ -15,31 +15,31 @@ lê e grava no banco.
 
 | Componente | O que faz |
 | --- | --- |
-| Servidor HTTP e rotas | Atende `/api`, confere a sessão do dono e responde JSON. |
-| Recebimento do Telegram | Aceita só as mensagens da conta que o dono vinculou e as põe na fila. |
+| Rotas | Atendem `/api`, conferem a sessão do dono e respondem JSON. |
+| Recebimento do Telegram | É a rota que o Telegram chama a cada mensagem. Aceita só as da conta que o dono vinculou e as põe na fila. |
 | Fila | Processa cada mensagem: lê com o Gemini, aplica as regras, grava e responde. |
-| Agendador | Dispara, na hora certa, os avisos e a atualização dos conectores. |
+| Agendador | Acordado uma vez por dia, dispara os avisos e a atualização dos conectores. |
 | Regras de dinheiro e de tasks | Decidem o mês em que um gasto conta, o que é repetido e quando perguntar. |
-| Acesso externo | Reúne o SQL, o migrador e os clientes do R2, do Telegram, do Gemini e dos conectores, atrás de `trait`. |
+| Acesso externo | Reúne as consultas ao banco e os clientes do R2, do Telegram, do Gemini e dos conectores, atrás de interfaces. |
 
-Os componentes são papéis dentro de um pacote só do Cargo. Um deles vira módulo ou pacote quando a separação
+Os componentes são papéis dentro de um pacote só. Um deles vira módulo ou pacote quando a separação
 facilita a leitura ou impede uma dependência errada.
 
 ## Limites
 
 - As regras de dinheiro e de tasks não conhecem banco, rede nem HTTP.
-- O código do projeto não usa `async`: o trabalho simultâneo roda em threads.
-- O servidor não monta HTML nem entrega os arquivos do front.
+- O processo dorme sem uso: nada que precise sobreviver fica só na memória.
+- O servidor não monta HTML nem entrega os arquivos do front, que são da [hospedagem](../deployment.md).
 - Bancos, Canvas, Gmail e GitHub são acessados só para leitura.
 
-## O que é escrito à mão
+## Variáveis de ambiente
 
-Servidor HTTP e rotas, sessão, SQL, migrador, fila, agendador e clientes das APIs externas. TLS, JSON,
-criptografia, hash de senha, driver do PostgreSQL e leitura de PDF vêm de biblioteca.
+`apps/api/src/env.ts` valida todas ao iniciar e é o único arquivo que as lê. Se uma faltar, a API não sobe e diz o
+nome dela, nunca o valor.
 
 ## Para mudar com segurança
 
 - Uma regra nova entra nas [regras de negócio](../../../product/requirements/business-rules.md) e é testada com
   versões falsas do banco, dos serviços e do relógio.
-- Um serviço novo entra por `trait`, como em [Serviços externos](../concepts/external-services.md).
+- Um serviço novo entra por interface, como em [Serviços externos](../concepts/external-services.md).
 - O que chega pela fila pode chegar duas vezes, como em [Fila e avisos](../concepts/queue-and-scheduling.md).

@@ -51,7 +51,8 @@ sequenceDiagram
   end
 ```
 
-1. O agendador do **servidor** acorda na hora do aviso, pelo relógio que entra por `trait`.
+1. O cron da Vercel chama o **servidor** uma vez por dia, e o agendador vê a data pelo relógio, que entra por
+   interface.
 2. Ele busca no **PostgreSQL** as contas abertas que chegaram à antecedência que o dono definiu, como 2 dias antes do
    vencimento. Uma conta paga não entra na busca.
 3. O **servidor** manda um aviso por conta ao **Telegram**, com beneficiário, valor e a opção de marcar como paga.

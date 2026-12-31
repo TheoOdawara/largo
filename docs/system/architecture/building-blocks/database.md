@@ -19,5 +19,4 @@ que ele guarda está no [modelo de dados](../../data-model/README.md), e como gu
 
 ## Para mudar com segurança
 
-O banco muda só por migração: um arquivo SQL, em uma transação, com uma trava contra duas execuções ao mesmo
-tempo.
+O banco muda só por migração do Prisma, como descrito em [armazenamento](../../data-model/storage.md#migracoes).
