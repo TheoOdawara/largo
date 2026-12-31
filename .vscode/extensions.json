@@ -1,8 +1,8 @@
 {
   "recommendations": [
-    "rust-lang.rust-analyzer",
+    "oven.bun-vscode",
+    "Prisma.prisma",
     "tamasfe.even-better-toml",
-    "hediet.vscode-drawio",
-    "vadimcn.vscode-lldb"
+    "hediet.vscode-drawio"
   ]
 }
