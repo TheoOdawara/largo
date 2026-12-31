@@ -21,7 +21,7 @@ O sistema deve guardar as credenciais dos conectores cifradas e nunca exibi-las 
 | Origem | Dono, kickoff de 2026-12-31 |
 | Prioridade | Must |
 | Status | approved |
-| Marco | M1 |
+| Marco | M2 |
 | Desde | v1.0.0 |
 
 <a id="nfr-sec-02"></a>

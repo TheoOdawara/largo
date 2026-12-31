@@ -58,11 +58,10 @@ O sistema deve permitir ao dono alterar ou excluir um lançamento pela interface
 **Critérios de aceite**
 
 - **FR-FIN-03.1** — Dado um lançamento, quando o dono muda o valor ou a categoria, então os totais do mês mudam junto.
-- **FR-FIN-03.2** — Dado um lançamento vindo do banco que o dono corrigiu ou excluiu, quando o banco atualiza de novo, então a correção ou a exclusão continua valendo.
 
 | Atributo | Valor |
 | --- | --- |
-| Justificativa | Leitura automática erra, e a atualização seguinte não pode desfazer a correção. |
+| Justificativa | A leitura automática erra, e o dono precisa poder consertar. |
 | Origem | Análise do kickoff de 2026-12-31 |
 | Prioridade | Must |
 | Status | approved |

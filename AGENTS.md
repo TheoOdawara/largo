@@ -37,6 +37,7 @@ Assistente pessoal com uma instância por pessoa. O que ele precisa fazer está 
 - As migrações são arquivos SQL, cada uma em uma transação, com uma trava contra duas execuções ao mesmo tempo.
 - Cada componente do front é um Custom Element com HTML, CSS e TypeScript em arquivos próprios, carregados pelo
   loader do projeto.
+- Os diagramas são feitos no draw.io, exceto os de sequência e de estados, em Mermaid.
 - Texto que vem de fora entra na página por `textContent`, nunca por `innerHTML`.
 
 ## Branches

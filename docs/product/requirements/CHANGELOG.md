@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.0.0] - 2026-12-31
+
+Dois itens do M1 dependiam dos conectores e dos bancos, que só chegam no M2, e passam para lá.
+
+### Added
+
+- `FR-BNK-02.3`: a correção ou a exclusão feita pelo dono continua valendo depois da atualização do banco. Vem do
+  `FR-FIN-03.2`.
+
+### Changed
+
+- `NFR-SEC-01`: do M1 para o M2, junto com a ligação dos conectores.
+
+### Removed
+
+- `FR-FIN-03.2`: levado para o `FR-BNK-02.3`. O número não é reutilizado.
+
 ## [2.0.0] - 2026-12-31
 
 A voz passa a ir para o provedor de IA, a pedido do dono: transcrever na instância exigiria uma máquina maior

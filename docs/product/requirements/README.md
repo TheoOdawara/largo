@@ -1,6 +1,6 @@
 # LARGO — Especificação de Requisitos de Software
 
-**Versão:** 2.0.0 · **Data:** 2026-12-31 · [Changelog](CHANGELOG.md)
+**Versão:** 3.0.0 · **Data:** 2026-12-31 · [Changelog](CHANGELOG.md)
 
 ## Propósito
 
@@ -93,7 +93,7 @@ Não há `permissions.md`: cada instância tem um único papel, o dono, que pode
 | [NFR-REL-01](non-functional/reliability.md#nfr-rel-01) | Nenhuma mensagem perdida | Must | approved | M1 |
 | [NFR-REL-02](non-functional/reliability.md#nfr-rel-02) | Nenhum registro em dobro | Must | approved | M1 |
 | [NFR-REL-03](non-functional/reliability.md#nfr-rel-03) | Cópia de segurança | Must | approved | M1 |
-| [NFR-SEC-01](non-functional/security.md#nfr-sec-01) | Credenciais protegidas | Must | approved | M1 |
+| [NFR-SEC-01](non-functional/security.md#nfr-sec-01) | Credenciais protegidas | Must | approved | M2 |
 | [NFR-SEC-02](non-functional/security.md#nfr-sec-02) | Conteúdo externo não dá ordens | Must | approved | M1 |
 | [NFR-SEC-03](non-functional/security.md#nfr-sec-03) | Só o necessário vai para a IA | Must | approved | M1 |
 | [NFR-SEC-04](non-functional/security.md#nfr-sec-04) | Acesso só de leitura | Must | approved | M2 |
