@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+
+  /* Primitivos: o que a cor é. Componente nenhum lê daqui. */
+  --orange-300: #ffb680;
+  --orange-400: #ff8a35;
+  --orange-500: #ff7a14;
+  --orange-600: #d95c00;
+  --orange-650: #cf6512;
+  --orange-700: #a83e00;
+  --orange-950: #2a1303;
+  --red-300: #ffaaa0;
+  --red-600: #c5281c;
+  --green-600: #1b8a4b;
+  --sky-300: #9dd3f2;
+  --sky-700: #1f6f96;
+  --slate-50: #f3f3f5;
+  --slate-100: #eceef3;
+  --slate-200: #e7e8ea;
+  --slate-300: #b9c0ce;
+  --slate-400: #99a1b1;
+  --slate-450: #858992;
+  --slate-600: #62656c;
+  --slate-700: #444b5a;
+  --slate-800: #353b48;
+  --slate-900: #2a2f3a;
+  --slate-950: #1c1c1e;
+
+  /* Papéis: para que a cor serve. O tema escolhe o lado do light-dark(). */
+  --color-page: light-dark(var(--slate-50), var(--slate-900));
+  --color-surface: light-dark(white, var(--slate-800));
+  --color-line: light-dark(var(--slate-200), var(--slate-700));
+  --color-control: light-dark(var(--slate-450), var(--slate-400));
+  --color-text: light-dark(var(--slate-950), var(--slate-100));
+  --color-text-muted: light-dark(var(--slate-600), var(--slate-300));
+  --color-action: light-dark(var(--orange-500), var(--orange-400));
+  --color-action-edge: light-dark(var(--orange-600), var(--orange-650));
+  --color-on-action: var(--orange-950);
+  --color-link: light-dark(var(--orange-700), var(--orange-300));
+  --color-danger: light-dark(var(--red-600), var(--red-300));
+  --color-checked: var(--green-600);
+  --color-on-checked: white;
+  --color-focus: light-dark(var(--sky-700), var(--sky-300));
+  --color-backdrop: rgb(0 0 0 / 0.4);
+
+  --font: "Gabarito", system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-title: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem);
+  --text-figure: clamp(2.5rem, 2rem + 2vw, 3rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-control: 0.875rem;
+  --radius-panel: 1.5rem;
+  --shadow-float: 0 0.5rem 2rem rgb(0 0 0 / 0.18);
+
+  --duration: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    --duration: 0ms;
+  }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
