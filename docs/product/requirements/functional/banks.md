@@ -38,10 +38,11 @@ O sistema deve buscar os movimentos novos de cada banco conectado ao menos uma v
 
 - **FR-BNK-02.1** — Dado um banco conectado, quando um movimento fica disponível no Open Finance, então ele aparece no LARGO em até 24 horas.
 - **FR-BNK-02.2** — Dado um banco conectado, quando o dono abre a interface, então vê a data e a hora da última atualização dele.
+- **FR-BNK-02.3** — Dado um lançamento vindo do banco que o dono corrigiu ou excluiu, quando o banco atualiza de novo, então a correção ou a exclusão continua valendo.
 
 | Atributo | Valor |
 | --- | --- |
-| Justificativa | O fechamento só é exato com todos os movimentos. |
+| Justificativa | O fechamento só é exato com todos os movimentos e com as correções do dono. |
 | Origem | Dono, kickoff de 2026-12-31 |
 | Prioridade | Must |
 | Status | approved |

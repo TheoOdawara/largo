@@ -43,7 +43,7 @@ Os eventos ficam no Google Agenda. O modelo físico e os padrões de acesso entr
 - Excluir um comprovante mantém o registro
   ([FR-FIN-16](../../product/requirements/functional/finance.md#fr-fin-16)).
 - A correção do dono vale sobre a atualização do banco
-  ([FR-FIN-03](../../product/requirements/functional/finance.md#fr-fin-03)).
+  ([FR-BNK-02](../../product/requirements/functional/banks.md#fr-bnk-02)).
 - Unir duas categorias leva os lançamentos das duas para uma só
   ([FR-FIN-05](../../product/requirements/functional/finance.md#fr-fin-05)).
 
