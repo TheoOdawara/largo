@@ -9,8 +9,10 @@ conta ou a task.
 | --- | --- |
 | [Requisitos](product/requirements/README.md) | O que o LARGO precisa fazer, com regras de negócio e glossário |
 | [Design system](product/design/README.md) | Marca, tokens, componentes e telas de referência |
+| [Roadmap](product/roadmap/README.md) | Os épicos de cada marco e os requisitos que cobrem |
+| [Arquitetura](system/architecture/README.md) | As partes do sistema, como conversam e onde rodam |
 
-A stack, a arquitetura e o roadmap ainda serão definidos. As convenções do repositório estão no `AGENTS.md`, na raiz.
+A stack e as convenções do repositório estão no `AGENTS.md`, na raiz.
 
 ## Site local
 
