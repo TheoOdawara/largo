@@ -1,0 +1,50 @@
+# Changelog
+
+## [2.0.0] - 2026-12-31
+
+A voz passa a ir para o provedor de IA, a pedido do dono: transcrever na instância exigiria uma máquina maior
+para economizar pouco.
+
+### Changed
+
+- [Visão geral](overview.md): o provedor de IA também lê as mensagens de voz.
+
+### Removed
+
+- `NFR-SEC-03.3`: transcrição de voz na própria instância, sem envio de áudio para fora. O número não é reutilizado.
+
+## [1.1.0] - 2026-12-31
+
+O dono respondeu às questões Q-01 a Q-03: provedor de IA e transcrição de voz, token do Canvas e bancos do M2.
+
+### Added
+
+- `FR-CON-02.3`: aviso antes de uma credencial expirar.
+- `NFR-SEC-03.3`: transcrição de voz na própria instância.
+- `NFR-SEC-03.4`: provedor de IA que não usa o conteúdo enviado para melhorar os produtos dele.
+
+### Changed
+
+- Restrições e premissas da visão geral.
+
+### Removed
+
+- Questões `Q-01`, `Q-02` e `Q-03`, respondidas.
+
+## [1.0.0] - 2026-12-31
+
+Primeira versão, levantada no kickoff com o dono do produto.
+
+### Added
+
+- `FR-CHT-01` a `FR-CHT-06`
+- `FR-FIN-01` a `FR-FIN-16`
+- `FR-BNK-01` a `FR-BNK-06`
+- `FR-TSK-01` a `FR-TSK-07`
+- `FR-NTF-01` a `FR-NTF-08`
+- `FR-CON-01` a `FR-CON-06`
+- `FR-CVS-01` a `FR-CVS-05`
+- `FR-ACC-01` e `FR-ACC-02`
+- `NFR-FUNC-01`, `NFR-PERF-01`, `NFR-PERF-02`, `NFR-INTR-01` a `NFR-INTR-03`, `NFR-REL-01` a `NFR-REL-03`,
+  `NFR-SEC-01` a `NFR-SEC-05` e `NFR-FLEX-01`
+- `BR-01` a `BR-11`
