@@ -27,9 +27,13 @@ banco ou usaria os dados reais do dono.
 
 1. O trabalho sai da `main` em uma branch e volta por PR. As verificações rodam em paralelo, e um PR com CI
    vermelho não entra, por convenção.
-2. A cada merge na `main`, o GitHub Actions repete as verificações, aplica as migrações no banco e só então publica na
-   Vercel. A publicação automática da Vercel fica desligada.
-3. Uma publicação roda por vez. Se uma etapa falha, as seguintes não rodam.
+2. A cada merge na `main`, o GitHub Actions repete as verificações, aplica as migrações no banco, publica na Vercel e
+   chama `/api/health`. O projeto da Vercel não é ligado ao GitHub, então nada é publicado por outro caminho.
+3. O que vai ao ar é o build que os testes de navegador conferiram.
+4. Uma publicação roda por vez. Se uma etapa falha, as seguintes não rodam.
+
+Os segredos da publicação ficam no ambiente `production` do GitHub, que só a `main` acessa. O token da Vercel vale só
+para o projeto `largo-app` e vence em um ano. Vencido, a publicação falha até alguém cadastrar outro.
 
 Entre a migração e a publicação, o código antigo roda com o banco já mudado. Por isso, uma coluna só é apagada na
 versão seguinte à que parou de usá-la.

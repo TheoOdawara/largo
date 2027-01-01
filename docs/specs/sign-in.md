@@ -24,8 +24,9 @@ instalável que abre sem internet.
 8. **Offline:** o LARGO precisa funcionar sem internet, com consulta, lançamento e mensagem para a IA. Este épico
    entrega a abertura offline. A fila de envio nasce com o primeiro lançamento, no #20.
 9. **Endereço:** o grátis da Vercel. O app instalado pertence ao endereço, e trocá-lo obriga a reinstalar.
-10. **Publicar cedo:** a publicação vem antes do login, para os problemas de produção aparecerem com o app pequeno. Até
-    o login chegar, o endereço mostra só uma página simples, sem dado nenhum.
+10. **Publicar só no merge:** o épico é um PR só, e o site vai ao ar quando ele entra na `main`. Até lá, o app roda na
+    máquina de quem desenvolve contra o banco de produção, ainda vazio, para os problemas do pooler aparecerem cedo. O
+    que depende do site no ar é conferido depois do merge, e cada correção vai em um PR próprio.
 11. **TypeScript 6.0:** o `typescript-eslint` ainda não aceita a versão 7.
 
 ## Comportamento e regras
@@ -56,10 +57,10 @@ instalável que abre sem internet.
    chama `GET /api/health`. Uma publicação roda por vez, e uma etapa que falha impede as seguintes.
 5. **Conferência com falha:** se `/api/health` não responder 200, a execução fica vermelha. A versão nova continua no ar
    até alguém corrigir ou voltar a anterior pelo painel da Vercel.
-6. **Cifra:** um acesso por HTTP é redirecionado para HTTPS antes de qualquer dado. A conexão com o banco usa TLS e
-   confere o certificado.
-7. **Cabeçalhos:** toda página só aceita script do próprio app e não abre dentro de outro site. As telas de quem entrou
-   saem com `Cache-Control: private, no-store`.
+6. **Cifra:** um acesso por HTTP é redirecionado para HTTPS antes de qualquer dado. A conexão com o banco usa TLS,
+   sem conferir o certificado, e o Supabase recusa a que vier sem cifra.
+7. **Cabeçalhos:** toda página só carrega script, estilo, imagem, fonte e dados do próprio app, só envia formulário para
+   ele e não abre dentro de outro site. As telas de quem entrou saem com `Cache-Control: private, no-store`.
 
 ### Design system
 
@@ -176,9 +177,9 @@ novo."
 | --- | --- | --- |
 | `SUPABASE_URL` | Vercel | Endereço do projeto |
 | `SUPABASE_SECRET_KEY` | Vercel | Chave secreta, exigida para repassar o IP ao Supabase |
-| `DATABASE_URL` | Vercel | Pooler em modo transação |
+| `DATABASE_URL` | Vercel | Pooler em modo transação, com `?sslmode=no-verify` |
 | `SETUP_CODE` | Vercel | No mínimo 32 caracteres |
-| `MIGRATION_DATABASE_URL` | GitHub | Pooler em modo sessão: a conexão direta usa IPv6, que o GitHub Actions não tem |
+| `MIGRATION_DATABASE_URL` | GitHub | Pooler em modo sessão, com `?sslmode=no-verify`: a conexão direta usa IPv6, que o GitHub Actions não tem |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | GitHub | Publicação |
 
 No Supabase, o cadastro fica desligado, a senha mínima é de 12 caracteres, a troca de senha exige a atual, o repasse de
@@ -408,8 +409,8 @@ E a página só recarrega depois do toque em "Atualizar"
 | --- | --- | --- | --- | --- | --- |
 | 1 | [#30](https://github.com/TheoOdawara/largo/issues/30) | Criar o projeto e as verificações | SvelteKit com uma página simples, `src/env.ts`, ESLint, Stylelint, Prettier, markdownlint, `svelte-check`, Vitest, Playwright, `pnpm check` e CI | `pnpm check` e o CI passam; cenário 1 | — |
 | 2 | [#31](https://github.com/TheoOdawara/largo/issues/31) | Ligar o banco | Supabase local no Docker, Drizzle, primeira migração vazia, `/api/health` e a verificação de banco no CI | A migração aplica em um banco vazio; cenário 2 | 1 |
-| 3 | [#32](https://github.com/TheoOdawara/largo/issues/32) | Publicar a cada merge | Projetos na Vercel e no Supabase, variáveis, configuração do login, GitHub Actions, TLS e cabeçalhos | Um merge chega sozinho a `largo-app.vercel.app`, com `/api/health` em 200; cenários 3 e 4 | 2 |
+| 3 | [#32](https://github.com/TheoOdawara/largo/issues/32) | Publicar a cada merge | Projetos na Vercel e no Supabase, variáveis, configuração do login, GitHub Actions, TLS e cabeçalhos | O app na máquina responde 200 em `/api/health` pelo pooler. Depois do merge, a publicação chega sozinha a `largo-app.vercel.app`; cenários 3 e 4 | 2 |
 | 4 | [#33](https://github.com/TheoOdawara/largo/issues/33) | Construir o design system | Tokens, base, fonte, ícones, marca, tema, componentes, menu e `/components` | Cenários 5, na página de componentes, e 6 | 3 |
-| 5 | [#34](https://github.com/TheoOdawara/largo/issues/34) | Entrar com senha e código | Bloqueio em `hooks.server.ts`, primeiro acesso, entrada, sessão, "Hoje" e "Ajustes" com o botão "Sair" | O dono cria a conta no site e entra pelo celular; cenários 5 e 7 a 14 e, no 15, a volta à entrada | 4 |
-| 6 | [#35](https://github.com/TheoOdawara/largo/issues/35) | Trocar senha e autenticador | Os dois diálogos de "Ajustes" e "Sair de todos" | Cada troca funciona no site publicado; cenários 5, 16 e 17 e, no 18, a saída dos dois aparelhos | 5 |
-| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, faixa "Sem conexão.", limpeza ao sair e aviso de versão nova | O app abre em modo avião no celular do dono; cenários 5, 15 e 18 a 21 | 6 |
+| 5 | [#34](https://github.com/TheoOdawara/largo/issues/34) | Entrar com senha e código | Bloqueio em `hooks.server.ts`, primeiro acesso, entrada, sessão, "Hoje" e "Ajustes" com o botão "Sair" | Cenários 5 e 7 a 14 e, no 15, a volta à entrada. Depois do merge, o dono cria a conta no site e entra pelo celular | 4 |
+| 6 | [#35](https://github.com/TheoOdawara/largo/issues/35) | Trocar senha e autenticador | Os dois diálogos de "Ajustes" e "Sair de todos" | Cenários 5, 16 e 17 e, no 18, a saída dos dois aparelhos. Depois do merge, cada troca funciona no site | 5 |
+| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, faixa "Sem conexão.", limpeza ao sair e aviso de versão nova | Cenários 5, 15 e 18 a 21. Depois do merge, o app abre em modo avião no celular do dono | 6 |
