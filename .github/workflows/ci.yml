@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a execução anterior. Na main, nada é cancelado.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  code:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - parallel:
+          - name: Lint
+            run: pnpm check:lint
+          - name: CSS
+            run: pnpm check:css
+          - name: Formatação
+            run: pnpm check:format
+          - name: Markdown
+            run: pnpm check:markdown
+          - name: Tipos
+            run: pnpm check:types
+          - name: Unitários
+            run: pnpm check:unit
+
+  browser:
+    name: browser (${{ matrix.browser }})
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    env:
+      # Endereço fictício: o app exige a variável, e estes testes não acessam o banco.
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - parallel:
+          - name: Build
+            run: pnpm build
+          - name: Instalar o navegador
+            run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - name: Testes
+        run: pnpm exec playwright test --project=${{ matrix.browser }} --forbid-only
