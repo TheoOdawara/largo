@@ -1,26 +1,21 @@
 <script lang="ts">
   import Icon from '#lib/ui/Icon.svelte';
   import { iconNames } from '#lib/ui/icons.ts';
+  import Panel from '#lib/ui/list/Panel.svelte';
 </script>
 
-<section>
-  <h2>Ícones</h2>
+<Panel title="Ícones">
   <ul role="list">
     {#each iconNames as name (name)}
       <li><Icon {name} /><code>{name}</code></li>
     {/each}
   </ul>
-</section>
+</Panel>
 
 <style>
-  section {
-    display: grid;
-    gap: var(--space-4);
-  }
-
   ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
     gap: var(--space-3);
   }
 
