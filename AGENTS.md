@@ -18,7 +18,8 @@ pnpm exec playwright install chromium webkit
 pnpm supabase start
 ```
 
-O Supabase roda no Docker. O primeiro `pnpm supabase start` baixa alguns GB de imagens.
+O Supabase roda no Docker. O primeiro `pnpm supabase start` baixa alguns GB de imagens. O `.env` pede a chave secreta
+dele, que `pnpm supabase status -o env` mostra em `SECRET_KEY`, e um código de instalação de ao menos 32 caracteres.
 
 | Comando | O que faz |
 | --- | --- |
@@ -98,6 +99,8 @@ src/
 - **Regras:** Vitest, sem banco. É onde fica a maioria.
 - **Banco:** Vitest com o Supabase no Docker, para fila, mensagem repetida e acesso sem login. Os arquivos terminam em
   `.db.test.ts`.
+- **Login:** Playwright, em `e2e/access/`, com um segundo Supabase que o teste liga em outras portas e apaga no fim. A
+  conta criada no Supabase local fica intacta. Estes testes rodam um por vez, porque a instância tem um dono só.
 - **Navegador:** Playwright, em largura de celular, só nos caminhos principais. A página `/components` passa também pelo
   axe, que confere a acessibilidade, em quatro larguras e nos dois temas.
 - O acerto do Gemini é medido à parte, sob comando, porque gasta a cota.

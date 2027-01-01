@@ -28,6 +28,14 @@ instalável que abre sem internet.
     máquina de quem desenvolve contra o banco de produção, ainda vazio, para os problemas do pooler aparecerem cedo. O
     que depende do site no ar é conferido depois do merge, e cada correção vai em um PR próprio.
 11. **TypeScript 6.0:** o `typescript-eslint` ainda não aceita a versão 7.
+12. **30 dias no servidor:** além do cookie, o servidor lê a data da última renovação em `auth.sessions` e encerra a
+    sessão vencida. Só com o cookie, uma cópia dele continuaria entrando depois do prazo.
+13. **Quem diz se há dono:** uma consulta a `auth.mfa_factors`. Uma tabela própria ficaria errada quando alguém apagasse o
+    usuário no painel, que é a recuperação da decisão 4.
+14. **Biblioteca do login:** `@supabase/ssr`, a que o Supabase indica para o SvelteKit.
+15. **QR code desenhado no servidor:** a imagem do Supabase tem 406 KB e obrigaria a afrouxar a política de conteúdo. O
+    desenho próprio tem 12 KB.
+16. **Testes do login:** usam um segundo Supabase local, para não apagar a conta de quem desenvolve.
 
 ## Comportamento e regras
 
@@ -77,7 +85,8 @@ instalável que abre sem internet.
 13. **Sem sessão completa:** qualquer tela leva à entrada, e qualquer outro pedido recebe 401. Ficam liberados só a
     entrada, o primeiro acesso, `/api/health` e os arquivos fixos do app. Um endereço novo nasce bloqueado.
 14. **Supabase Auth fora do ar:** a tela mostra "Não foi possível conferir seu acesso. Tente de novo em alguns
-    instantes." e o botão "Tentar de novo". A sessão é mantida.
+    instantes." e o botão "Tentar de novo". A sessão é mantida. O servidor espera até 5 segundos, mostra a falha em
+    `/login` e, na volta do serviço, abre "Hoje".
 
 ### Primeiro acesso
 
@@ -88,7 +97,7 @@ instalável que abre sem internet.
 17. **Autenticador:** a tela mostra o QR code e o botão "Copiar a chave", para quem está no mesmo celular. A conta fica
     pronta quando o dono digita um código válido, e ele cai em "Hoje".
 18. **Primeiro acesso incompleto:** a senha sozinha não continua o cadastro. O dono recomeça com o código de instalação,
-    e a conta incompleta é substituída.
+    e a conta incompleta é substituída. Recarregar a página do QR code também recomeça.
 
 ### Entrada
 
@@ -168,7 +177,7 @@ novo."
 
 - **`/api/health`:** responde 200 com `{ "status": "ok" }`, ou 503 com o código `database_unavailable` se o banco
   não responder em 3 segundos. As duas consultas em paralelo existem porque um driver pode travar só no pooler.
-- **Sem sessão completa:** 303 para `/login` nas telas e 401 com o código `unauthorized` nos outros pedidos.
+- **Sem sessão completa:** 401 com o código `unauthorized` em `/api/` e 303 para `/login` no resto.
 - **Erros:** em `/api/`, todo erro sai como `application/problem+json`, da
   [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), com `type`, `title`, `status`, `detail`, `instance` e `code`.
 - **Cookies da sessão:** `HttpOnly`, `Secure`, `SameSite=Lax` e validade de 30 dias.

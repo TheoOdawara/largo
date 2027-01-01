@@ -12,7 +12,7 @@ A parte do SvelteKit que roda na Vercel. É a única que acessa o Supabase e os 
 
 | Parte | O que faz |
 | --- | --- |
-| Bloqueio de acesso | Em `hooks.server.ts`, barra todo pedido sem sessão, exceto os endereços liberados em uma lista. |
+| Bloqueio de acesso | Em `hooks.server.ts`, barra todo pedido sem sessão completa, exceto as rotas liberadas em uma lista. |
 | Telas e formulários | Leem e gravam o que a interface pede. |
 | Endereço do Telegram | Aceita só as mensagens da conta que o dono vinculou e as põe na fila. |
 | Endereço do agendador | Chamado a cada minuto, processa o que ficou na fila e envia os avisos que venceram. |

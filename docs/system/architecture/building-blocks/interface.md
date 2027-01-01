@@ -18,6 +18,7 @@ no navegador.
   [tokens](../../../product/design/tokens.md).
 - O tema escolhido fica no `localStorage`. Um script curto em `src/app.html` o aplica antes do primeiro desenho da
   página, com ou sem internet, e por isso o servidor não sabe qual é o tema.
+- As telas de quem entrou ficam em `src/routes/(app)/`, com o menu. A entrada e o primeiro acesso ficam fora dele.
 - O layout principal mostra os avisos, e qualquer tela chama `showToast` para abrir um.
 - Botão, campo e diálogo são HTML nativo. O Bits UI entra só onde o nativo não resolve, como em uma busca com sugestões.
 

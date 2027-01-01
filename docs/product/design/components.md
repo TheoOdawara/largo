@@ -10,7 +10,8 @@ Eles ficam em `src/lib/ui/`, separados por assunto.
 | Campo de texto | `<label>` e `<input>` | Normal, foco, desabilitado e inválido. O erro aparece embaixo e é ligado por `aria-describedby`. A variante de código tem números grandes, centralizados e espaçados |
 | Seletor | `<label>` e `<select>` | Os mesmos do campo de texto. A lista aberta segue o app onde o navegador permite; nos outros, é a do sistema |
 | Painel | `<section>` | Título e, à direita, total ou ação |
-| Linha de lista | `<li>` | Título e origem à esquerda, valor e prazo à direita; colunas alinhadas entre os grupos |
+| Linha de lista | `<li>` | Título e origem à esquerda; à direita, valor e prazo ou um botão discreto. Colunas alinhadas entre os grupos |
+| Cabeçalho da tela | `<header>` | O título da tela e, no celular, o botão de tema |
 | Ícone de categoria | `<svg>` | Recebe o ícone e uma das nove [cores de categoria](tokens.md#categorias); o nome sempre acompanha em texto |
 | Barra de progresso | `<progress>` | Normal e acima do limite; o valor sempre acompanha em texto |
 | Aviso | `popover` | No topo. Some após 6 segundos, exceto com o ponteiro ou o foco nele, e a contagem recomeça quando eles saem. Um aviso novo substitui o anterior |

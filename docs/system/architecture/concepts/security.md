@@ -13,7 +13,14 @@ Os critérios estão nos requisitos de [segurança](../../../product/requirement
 
 ## Quem entra
 
-- **Interface:** o servidor barra todo pedido sem sessão completa, isto é, com senha e código conferidos.
+- **Interface:** o servidor barra todo pedido sem sessão completa, isto é, com senha e código conferidos. Ele a confere
+  no Supabase a cada pedido, e sair vale na hora, até para uma cópia do cookie.
+- **Prazo:** a sessão termina após 30 dias sem uso. O cookie vence nesse prazo, e o servidor o confere de novo antes de
+  renovar a sessão.
+- **Primeiro acesso:** só quem tem o código de instalação cria a conta, e só enquanto a instância não tem dono. Se o
+  banco não responder, o primeiro acesso não abre.
+- **Tentativas:** o Supabase limita as tentativas pelo endereço IP de quem tenta, que o servidor repassa.
+- **Login fora do ar:** ninguém entra, e a sessão de quem já tinha entrado é mantida.
 - **Telegram:** o endereço confere o segredo combinado com o Telegram e aceita só a conta que o dono vinculou.
 - **Agendador:** o endereço confere um segredo próprio e recusa quem não o tem.
 
