@@ -35,7 +35,7 @@ export default defineConfig(
   },
   {
     // O logo é um arquivo do repositório, incluído no build. Ninguém de fora o altera.
-    files: ['src/lib/ui/Logo.svelte'],
+    files: ['src/lib/ui/brand/Logo.svelte'],
     rules: { 'svelte/no-at-html-tags': 'off' },
   },
 );

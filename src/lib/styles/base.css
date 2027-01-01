@@ -1,3 +1,13 @@
+/* A fonte do sistema com as medidas da Gabarito: a troca de uma pela outra quase não mexe na tela. */
+@font-face {
+  font-family: 'Gabarito Fallback';
+  src: local('Arial');
+  size-adjust: 96.8%;
+  ascent-override: 97.1%;
+  descent-override: 26.9%;
+  line-gap-override: 0%;
+}
+
 *,
 ::before,
 ::after {
@@ -8,18 +18,60 @@
   color-scheme: light dark;
 }
 
+/* O tema que a pessoa escolheu vale mais que o do sistema. */
+[data-theme='light'] {
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
   margin: 0;
   background: var(--color-page);
   color: var(--color-text);
   font: var(--text-md) / 1.35 var(--font);
+  font-variant-numeric: tabular-nums;
 }
 
-:is(h1, p) {
+:is(h1, h2, h3, p, ul) {
   margin: 0;
+}
+
+:is(h1, h2, h3) {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-title);
+}
+
+h2 {
+  font-size: var(--text-lg);
+}
+
+h3 {
+  font-size: var(--text-md);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+:is(button, input, select) {
+  color: inherit;
+  font: inherit;
 }
 
 svg {
   display: block;
   max-inline-size: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

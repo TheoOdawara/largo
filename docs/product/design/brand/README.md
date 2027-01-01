@@ -32,5 +32,5 @@ requisitos.
 
 ## Ícones e texto
 
-Os ícones estão em um arquivo só, [`icons.svg`](icons.svg). O texto da interface é em Gabarito, servida pelo próprio app
+Os ícones estão em um arquivo só, `src/lib/assets/icons.svg`. O texto da interface é em Gabarito, servida pelo próprio app
 com `font-display: swap`.

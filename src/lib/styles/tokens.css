@@ -1,19 +1,143 @@
 :root {
   /* Primitivos: o que a cor é. Componente nenhum lê daqui. */
+  --slate-25: #f6f6f7;
   --slate-50: #f3f3f5;
   --slate-100: #eceef3;
+  --slate-200: #e7e8ea;
   --slate-300: #b9c0ce;
+  --slate-400: #99a1b1;
+  --slate-450: #858992;
   --slate-600: #62656c;
+  --slate-650: #4a5262;
+  --slate-670: #464e5e;
+  --slate-700: #444b5a;
+  --slate-750: #3f4654;
+  --slate-800: #353b48;
   --slate-900: #2a2f3a;
   --slate-950: #1c1c1e;
 
+  --gray-100: #ecedf0;
+  --gray-300: #c3c8d2;
+  --gray-600: #5c6066;
+  --gray-800: #4d535f;
+
+  --orange-50: #fff0e4;
+  --orange-100: #ffe8d4;
+  --orange-300: #ffb680;
+  --orange-400: #ff8a35;
+  --orange-500: #ff7a14;
+  --orange-600: #d95c00;
+  --orange-650: #cf6512;
+  --orange-680: #b34200;
+  --orange-700: #a83e00;
+  --orange-800: #575052;
+  --orange-950: #2a1303;
+
+  --red-300: #ffaaa0;
+  --red-600: #c5281c;
+
+  --pink-100: #fde5ee;
+  --pink-300: #ffa9ca;
+  --pink-600: #c02e69;
+  --pink-800: #574e5e;
+
+  --brown-100: #f5e8dd;
+  --brown-300: #e6bf9f;
+  --brown-600: #8a5430;
+  --brown-800: #535157;
+
+  --yellow-100: #fff0c4;
+  --yellow-300: #f5d36e;
+  --yellow-600: #8a5a00;
+  --yellow-800: #56554e;
+
+  --green-100: #dff5e7;
+  --green-300: #8adfae;
+  --green-600: #1b8a4b;
+  --green-700: #1b7a43;
+  --green-800: #435759;
+
+  --teal-100: #d8f3f1;
+  --teal-300: #86dfd9;
+  --teal-600: #0b7671;
+  --teal-800: #435761;
+
+  --sky-100: #ddf1fa;
+  --sky-300: #9dd3f2;
+  --sky-700: #1f6f96;
+  --sky-800: #475565;
+  --sky-900: #40516f;
+
+  --blue-100: #e4edfc;
+  --blue-300: #a5c5ff;
+  --blue-600: #2563c9;
+  --blue-800: #485267;
+
   /* Papéis: para que a cor serve. O tema escolhe o lado do light-dark(). */
   --color-page: light-dark(var(--slate-50), var(--slate-900));
+  --color-surface: light-dark(white, var(--slate-800));
+  --color-surface-soft: light-dark(var(--slate-25), var(--slate-750));
+  --color-line: light-dark(var(--slate-200), var(--slate-700));
+  --color-control: light-dark(var(--slate-450), var(--slate-400));
   --color-text: light-dark(var(--slate-950), var(--slate-100));
   --color-text-muted: light-dark(var(--slate-600), var(--slate-300));
+  --color-action: light-dark(var(--orange-500), var(--orange-400));
+  --color-action-edge: light-dark(var(--orange-600), var(--orange-650));
+  --color-on-action: var(--orange-950);
+  --color-selected: light-dark(var(--orange-50), var(--slate-670));
+  --color-link: light-dark(var(--orange-700), var(--orange-300));
+  --color-danger: light-dark(var(--red-600), var(--red-300));
+  --color-success: light-dark(var(--green-700), var(--green-300));
+  --color-checked: var(--green-600);
+  --color-on-checked: white;
+  --color-focus: light-dark(var(--sky-700), var(--sky-300));
+  --color-backdrop: rgb(0 0 0 / 0.4);
+  --color-scene: light-dark(var(--sky-100), var(--sky-900));
+  --color-track: light-dark(var(--gray-100), var(--slate-650));
 
-  --font: system-ui, sans-serif;
+  /* Categorias: a cor do ícone e, em -soft, a do fundo dele. */
+  --color-category-blue: light-dark(var(--blue-600), var(--blue-300));
+  --color-category-blue-soft: light-dark(var(--blue-100), var(--blue-800));
+  --color-category-green: light-dark(var(--green-700), var(--green-300));
+  --color-category-green-soft: light-dark(var(--green-100), var(--green-800));
+  --color-category-brown: light-dark(var(--brown-600), var(--brown-300));
+  --color-category-brown-soft: light-dark(var(--brown-100), var(--brown-800));
+  --color-category-yellow: light-dark(var(--yellow-600), var(--yellow-300));
+  --color-category-yellow-soft: light-dark(var(--yellow-100), var(--yellow-800));
+  --color-category-pink: light-dark(var(--pink-600), var(--pink-300));
+  --color-category-pink-soft: light-dark(var(--pink-100), var(--pink-800));
+  --color-category-teal: light-dark(var(--teal-600), var(--teal-300));
+  --color-category-teal-soft: light-dark(var(--teal-100), var(--teal-800));
+  --color-category-gray: light-dark(var(--gray-600), var(--gray-300));
+  --color-category-gray-soft: light-dark(var(--gray-100), var(--gray-800));
+  --color-category-orange: light-dark(var(--orange-680), var(--orange-300));
+  --color-category-orange-soft: light-dark(var(--orange-100), var(--orange-800));
+  --color-category-sky: light-dark(var(--sky-700), var(--sky-300));
+  --color-category-sky-soft: light-dark(var(--sky-100), var(--sky-800));
+
+  --font: 'Gabarito Variable', 'Gabarito Fallback', system-ui, sans-serif;
+  --text-sm: 0.875rem;
   --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-title: clamp(1.5rem, 1.3rem + 0.8vi, 1.75rem);
+  --text-figure: clamp(2.5rem, 2rem + 2vi, 3rem);
 
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
   --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-control: 0.875rem;
+  --radius-panel: 1.5rem;
+  --size-control: 2.75rem;
+  --shadow-float: 0 0.5rem 2rem rgb(0 0 0 / 0.18);
+
+  --duration: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    --duration: 0ms;
+  }
 }

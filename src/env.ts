@@ -9,4 +9,8 @@ export const variables = defineEnvVars({
       error: 'Falta ou é inválida. Use um endereço postgres:// ou postgresql://.',
     }),
   },
+  COMPONENTS_PAGE: {
+    description: 'Mostra a página /components fora do pnpm dev. Fica ligada só nos testes.',
+    schema: z.stringbool({ error: 'É inválida. Use true ou false.' }).default(false),
+  },
 });
