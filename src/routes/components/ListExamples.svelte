@@ -52,6 +52,14 @@
   </List>
 </Panel>
 
+<Panel title="Sessão">
+  <List>
+    <ListRow title="Este aparelho" origin="Sai sozinho após 30 dias sem uso">
+      {#snippet action()}<Button variant="quiet">Sair</Button>{/snippet}
+    </ListRow>
+  </List>
+</Panel>
+
 <Panel title="Progresso">
   <ProgressBar label="Lazer" value={180} max={400} text="180,00 de 400,00" />
   <ProgressBar label="Mercado" value={620} max={500} text="120,00 acima de 500,00" />

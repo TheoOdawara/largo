@@ -11,9 +11,11 @@
     late?: boolean;
     /** Um marcador ou um ícone de categoria, à esquerda. */
     leading?: Snippet;
+    /** Um botão discreto, à direita, no lugar do valor. */
+    action?: Snippet;
   };
 
-  let { title, origin, value, due, late = false, leading }: Props = $props();
+  let { title, origin, value, due, late = false, leading, action }: Props = $props();
 </script>
 
 <li>
@@ -24,10 +26,14 @@
     <strong>{title}</strong>
     {#if origin}<span>{origin}</span>{/if}
   </div>
-  <div class="amount">
-    {#if value}<strong>{value}</strong>{/if}
-    {#if due}<span class={{ late }}>{due}</span>{/if}
-  </div>
+  {#if action}
+    <div class="action">{@render action()}</div>
+  {:else}
+    <div class="amount">
+      {#if value}<strong>{value}</strong>{/if}
+      {#if due}<span class={{ late }}>{due}</span>{/if}
+    </div>
+  {/if}
 </li>
 
 <style>
@@ -59,6 +65,12 @@
     justify-items: end;
     margin-inline-start: var(--space-4);
     text-align: end;
+  }
+
+  .action {
+    grid-column: 3;
+    justify-self: end;
+    margin-inline-start: var(--space-2);
   }
 
   strong {

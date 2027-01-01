@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { MenuGroup, MenuItem } from '#lib/ui/menu/items.ts';
-  import Menu from '#lib/ui/menu/Menu.svelte';
-  import ThemeButton from '#lib/ui/menu/ThemeButton.svelte';
+  import MenuLayout from '#lib/ui/menu/MenuLayout.svelte';
+  import PageHeader from '#lib/ui/PageHeader.svelte';
   import BrandExamples from './BrandExamples.svelte';
   import ButtonExamples from './ButtonExamples.svelte';
   import FeedbackExamples from './FeedbackExamples.svelte';
@@ -39,54 +39,23 @@
   <title>Componentes · LARGO</title>
 </svelte:head>
 
-<div class="frame">
-  <Menu
-    current={today.href}
-    {groups}
-    {bar}
-    action={{ label: 'Registrar', onclick: () => undefined }}
-  />
-  <main>
-    <header>
-      <h1>Componentes</h1>
-      <div class="phone-only"><ThemeButton /></div>
-    </header>
-    <BrandExamples />
-    <div class="columns">
-      <div><ButtonExamples /><FormExamples /></div>
-      <div><ListExamples /></div>
-      <div><FeedbackExamples /></div>
-      <div><IconExamples /></div>
-    </div>
-  </main>
-</div>
+<MenuLayout
+  current={today.href}
+  {groups}
+  {bar}
+  action={{ label: 'Registrar', onclick: () => undefined }}
+>
+  <PageHeader title="Componentes" />
+  <BrandExamples />
+  <div class="columns">
+    <div><ButtonExamples /><FormExamples /></div>
+    <div><ListExamples /></div>
+    <div><FeedbackExamples /></div>
+    <div><IconExamples /></div>
+  </div>
+</MenuLayout>
 
 <style>
-  .frame {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  main {
-    display: grid;
-    align-content: start;
-    gap: var(--space-4);
-    min-inline-size: 0;
-    padding: var(--space-6) var(--space-4);
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-    min-block-size: var(--size-control);
-  }
-
-  .phone-only {
-    display: none;
-  }
-
   .columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
@@ -97,21 +66,6 @@
       display: grid;
       gap: var(--space-4);
       min-inline-size: 0;
-    }
-  }
-
-  @media (width <= 760px) {
-    .frame {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    /* A barra vem antes no HTML e fica embaixo na tela. */
-    main {
-      order: -1;
-    }
-
-    .phone-only {
-      display: block;
     }
   }
 </style>
