@@ -165,9 +165,11 @@ novo."
 | `/components` | Desenvolvimento e testes | Página de componentes |
 | `GET /api/health` | Livre | Faz duas consultas em paralelo no banco |
 
-- **`/api/health`:** responde 200 com `{ "status": "ok" }`, ou 503 com `{ "error": "database_unavailable" }` se o banco
+- **`/api/health`:** responde 200 com `{ "status": "ok" }`, ou 503 com o código `database_unavailable` se o banco
   não responder em 3 segundos. As duas consultas em paralelo existem porque um driver pode travar só no pooler.
-- **Sem sessão completa:** 303 para `/login` nas telas e 401 com `{ "error": "unauthorized" }` nos outros pedidos.
+- **Sem sessão completa:** 303 para `/login` nas telas e 401 com o código `unauthorized` nos outros pedidos.
+- **Erros:** em `/api/`, todo erro sai como `application/problem+json`, da
+  [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), com `type`, `title`, `status`, `detail`, `instance` e `code`.
 - **Cookies da sessão:** `HttpOnly`, `Secure`, `SameSite=Lax` e validade de 30 dias.
 
 | Variável | Onde fica | Regra |
