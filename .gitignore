@@ -1,1 +1,14 @@
+# Documentação gerada
 site/
+
+# Dependências e saída do build
+node_modules/
+.svelte-kit/
+.vercel/
+playwright-report/
+test-results/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example

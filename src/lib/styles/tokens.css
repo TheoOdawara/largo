@@ -1,0 +1,19 @@
+:root {
+  /* Primitivos: o que a cor é. Componente nenhum lê daqui. */
+  --slate-50: #f3f3f5;
+  --slate-100: #eceef3;
+  --slate-300: #b9c0ce;
+  --slate-600: #62656c;
+  --slate-900: #2a2f3a;
+  --slate-950: #1c1c1e;
+
+  /* Papéis: para que a cor serve. O tema escolhe o lado do light-dark(). */
+  --color-page: light-dark(var(--slate-50), var(--slate-900));
+  --color-text: light-dark(var(--slate-950), var(--slate-100));
+  --color-text-muted: light-dark(var(--slate-600), var(--slate-300));
+
+  --font: system-ui, sans-serif;
+  --text-md: 1rem;
+
+  --space-6: 1.5rem;
+}
