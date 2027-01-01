@@ -34,8 +34,8 @@ export default defineConfig(
     },
   },
   {
-    // O logo é um arquivo do repositório, incluído no build. Ninguém de fora o altera.
-    files: ['src/lib/ui/brand/Logo.svelte'],
+    // O logo e o samurai são arquivos do repositório, incluídos no build. Ninguém de fora os altera.
+    files: ['src/lib/ui/brand/Logo.svelte', 'src/lib/ui/brand/Samurai.svelte'],
     rules: { 'svelte/no-at-html-tags': 'off' },
   },
 );

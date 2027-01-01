@@ -36,7 +36,32 @@ test('todo controle recebe o foco pelo teclado', async ({ page, browserName }) =
   for (let index = 0; index < count; index++) {
     await page.keyboard.press(tab);
     await expect(controls.nth(index)).toBeFocused();
+
+    // A barra do menu fica por cima da página e não pode cobrir o controle com foco.
+    // O Safari rola até um campo de texto só depois do foco.
+    await expect
+      .poll(() =>
+        controls.nth(index).evaluate((control) => {
+          const { x, y, width, height } = control.getBoundingClientRect();
+          return control.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }),
+      )
+      .toBe(true);
   }
+});
+
+test('o menu é uma barra até 760 px e lateral a partir de 761 px', async ({ page }) => {
+  await page.goto('/components');
+  const menu = page.getByRole('navigation', { name: 'Menu' });
+  const onlyInSide = menu.getByRole('link', { name: 'Contas a pagar' });
+
+  await page.setViewportSize({ width: 760, height: 800 });
+  await expect(menu).toHaveCount(1);
+  await expect(onlyInSide).toBeHidden();
+
+  await page.setViewportSize({ width: 761, height: 800 });
+  await expect(menu).toHaveCount(1);
+  await expect(onlyInSide).toBeVisible();
 });
 
 test('o erro de um campo é lido junto com ele', async ({ page }) => {
