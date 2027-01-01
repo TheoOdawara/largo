@@ -40,6 +40,9 @@ O Supabase Storage guarda a foto ou o arquivo original de cada registro, em um b
 
 ## Para mudar com segurança
 
+- As regras do login e do banco ficam em `supabase/config.jsonc`, que vale para o Docker e para a produção. Depois de
+  mudar o arquivo, alguém as envia com `pnpm supabase config push`, que mostra a diferença antes de gravar.
+- O repasse do IP ao login não existe nesse arquivo. Ele é ligado no painel, em Authentication > Rate Limits.
 - Consultas em paralelo são testadas pelo pooler, e não só no banco local, porque um driver pode travar apenas nele.
 - O `pg_cron` só pode ser criado no banco principal, `postgres`. Uma migração que o crie falha no `largo_test`.
 - Fila e agendador são extensões abertas do Postgres. O login é a parte que mais prende o LARGO ao Supabase.

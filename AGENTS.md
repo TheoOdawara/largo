@@ -24,6 +24,7 @@ O Supabase roda no Docker. O primeiro `pnpm supabase start` baixa alguns GB de i
 | --- | --- |
 | `pnpm dev` | Abre o app no modo de desenvolvimento |
 | `pnpm supabase start` | Liga o Supabase local, que o app e a verificação `database` usam. `stop` desliga |
+| `pnpm supabase config push` | Envia `supabase/config.jsonc` à produção, depois de mostrar a diferença |
 | `pnpm drizzle-kit generate` | Cria a migração do que mudou nas tabelas |
 | `pnpm drizzle-kit migrate` | Aplica as migrações no banco do `.env` |
 | `pnpm check` | Roda todas as verificações, em paralelo |
