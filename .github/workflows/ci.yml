@@ -63,14 +63,17 @@ jobs:
   browser:
     name: browser (${{ matrix.browser }})
     runs-on: ubuntu-26.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
     env:
-      # Endereço fictício: o app exige a variável, e estes testes não acessam o banco.
+      # Valores fictícios, que o build exige. Os testes ligam um Supabase próprio, com os dele.
       DATABASE_URL: postgresql://ci:ci@127.0.0.1:5432/ci
+      SUPABASE_URL: http://127.0.0.1:1
+      SUPABASE_SECRET_KEY: sb_secret_ci
+      SETUP_CODE: codigo-ficticio-so-para-o-build-do-ci
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -86,7 +89,10 @@ jobs:
           - name: Instalar o navegador
             run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - name: Testes
-        run: pnpm exec playwright test --project=${{ matrix.browser }} --forbid-only
+        # Cada job tem o próprio Supabase, e o login não espera o do outro navegador.
+        run: >-
+          pnpm exec playwright test --forbid-only --no-deps
+          --project=${{ matrix.browser }} --project=access-${{ matrix.browser }}
       # A pasta tem links simbólicos, que o artefato só preserva dentro de um .tar.
       - name: Empacotar o build testado
         if: github.event_name == 'push' && matrix.browser == 'chromium'

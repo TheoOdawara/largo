@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { findViolations } from './accessibility.ts';
+import { findOverflow, findViolations, widths } from './accessibility.ts';
 
-const widths = [360, 820, 1440, 1920];
 const themes = { light: 'claro', dark: 'escuro' } as const;
 
 for (const width of widths) {
@@ -14,11 +13,7 @@ for (const width of widths) {
       await page.goto('/components');
 
       expect(await findViolations(page)).toEqual([]);
-
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow).toBe(0);
+      expect(await findOverflow(page)).toBe(0);
     });
   }
 }

@@ -18,3 +18,13 @@ export async function findViolations(page: Page) {
     .analyze();
   return violations;
 }
+
+/** As larguras em que toda tela é conferida. */
+export const widths = [360, 820, 1440, 1920];
+
+/** Quantos pixels a página passa da largura da tela. */
+export function findOverflow(page: Page) {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}

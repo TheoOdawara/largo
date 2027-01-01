@@ -1,24 +1,12 @@
 import { expect, test } from '@playwright/test';
 
-test('a página inicial abre e cabe na tela do celular', async ({ page }) => {
-  await page.goto('/');
-
-  await expect(page.getByRole('heading', { name: 'LARGO' })).toBeVisible();
-  await expect(page.getByText('Em construção.')).toBeVisible();
-
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
-  expect(overflow).toBe(0);
-});
-
 test('a página só aceita o que vem do próprio app', async ({ page }) => {
   const blocked: string[] = [];
   page.on('console', (message) => {
     if (message.type() === 'error') blocked.push(message.text());
   });
 
-  const response = await page.goto('/');
+  const response = await page.goto('/components');
   await page.waitForLoadState('networkidle');
   const headers = response?.headers() ?? {};
 
