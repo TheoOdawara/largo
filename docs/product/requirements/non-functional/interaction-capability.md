@@ -10,7 +10,7 @@ Onde e como o dono usa a interface.
 
 O sistema deve oferecer todas as funções da interface no celular e no computador.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-INTR-01.1** — Em larguras de 360 a 1920 pixels, toda função é usável sem rolagem horizontal da página.
 - **NFR-INTR-01.2** — Em Android e iOS, a interface pode ser instalada na tela inicial e abre em janela própria.
@@ -30,7 +30,7 @@ O sistema deve oferecer todas as funções da interface no celular e no computad
 
 O sistema deve seguir as [WCAG 2.2](https://www.w3.org/TR/WCAG22/) no nível AA.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-INTR-02.1** — A verificação automática de cada tela termina com 0 violação de nível A ou AA.
 - **NFR-INTR-02.2** — Toda função da interface pode ser usada só com o teclado.
@@ -50,7 +50,7 @@ O sistema deve seguir as [WCAG 2.2](https://www.w3.org/TR/WCAG22/) no nível AA.
 
 O sistema deve apresentar a interface e as mensagens em português do Brasil.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-INTR-03.1** — 100% dos textos da interface e das respostas estão em português do Brasil, com valores em reais e datas no formato dia/mês/ano.
 

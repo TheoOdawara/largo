@@ -10,7 +10,7 @@ O que o LARGO garante quando algo cai.
 
 O sistema deve processar as mensagens enviadas enquanto a instância esteve fora do ar.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-REL-01.1** — Depois de uma parada de até 12 horas, 100% das mensagens enviadas no período são processadas na volta.
 
@@ -29,7 +29,7 @@ O sistema deve processar as mensagens enviadas enquanto a instância esteve fora
 
 O sistema deve criar os registros de cada mensagem uma única vez.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-REL-02.1** — Quando a mesma mensagem é entregue 2 ou mais vezes pelo Telegram, existe 1 conjunto de registros.
 
@@ -48,7 +48,7 @@ O sistema deve criar os registros de cada mensagem uma única vez.
 
 O sistema deve permitir recuperar os dados da instância depois de uma perda total.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-REL-03.1** — Existe uma cópia de registros e comprovantes com no máximo 24 horas, guardada fora da máquina da instância.
 - **NFR-REL-03.2** — Seguindo o guia, uma instância nova fica com os dados da cópia em até 2 horas.

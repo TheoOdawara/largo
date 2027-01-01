@@ -19,6 +19,7 @@
     "check:lint": "eslint --max-warnings 0 .",
     "check:css": "stylelint --max-warnings 0 \"src/**/*.{css,svelte}\"",
     "check:format": "prettier --check .",
+    "check:markdown": "markdownlint-cli2",
     "check:types": "svelte-check --fail-on-warnings",
     "check:unit": "vitest run",
     "check:browser": "vite build && playwright test"
@@ -34,6 +35,7 @@
     "eslint-config-prettier": "10.3.0",
     "eslint-plugin-svelte": "3.25.0",
     "globals": "17.15.1",
+    "markdownlint-cli2": "0.25.0",
     "postcss-html": "2.0.1",
     "prettier": "3.10.3",
     "prettier-plugin-svelte": "4.2.0",

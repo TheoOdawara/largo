@@ -12,7 +12,7 @@ Aqui ficam os ganhos, os gastos, as contas a pagar, os limites e os investimento
 
 O sistema deve permitir ao dono cadastrar contas bancárias e cartões de crédito, com os dias de fechamento e de vencimento da fatura de cada cartão.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-01.1** — Dado um cartão com fechamento no dia 25 e vencimento no dia 5, quando há uma compra nele em 20 de janeiro, então ela conta em fevereiro.
 - **FR-FIN-01.2** — Dadas as contas e os cartões cadastrados, quando o dono define um deles como meio de pagamento padrão, então os registros sem meio de pagamento informado o usam.
@@ -34,7 +34,7 @@ O sistema deve permitir ao dono cadastrar contas bancárias e cartões de crédi
 
 O sistema deve permitir ao dono criar um lançamento pela interface.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-02.1** — Dado o formulário com valor, data, categoria e meio de pagamento, quando o dono salva, então o lançamento aparece no mês em que conta.
 
@@ -55,7 +55,7 @@ O sistema deve permitir ao dono criar um lançamento pela interface.
 
 O sistema deve permitir ao dono alterar ou excluir um lançamento pela interface.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-03.1** — Dado um lançamento, quando o dono muda o valor ou a categoria, então os totais do mês mudam junto.
 
@@ -76,7 +76,7 @@ O sistema deve permitir ao dono alterar ou excluir um lançamento pela interface
 
 O sistema deve atribuir uma categoria a cada lançamento criado sem uma.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-04.1** — Dado um lançamento novo sem categoria, quando ele é gravado, então recebe uma categoria da lista do dono.
 - **FR-FIN-04.2** — Dado que o dono corrigiu a categoria de um estabelecimento, quando chega outro lançamento do mesmo estabelecimento, então ele recebe a categoria corrigida.
@@ -98,7 +98,7 @@ O sistema deve atribuir uma categoria a cada lançamento criado sem uma.
 
 O sistema deve permitir ao dono criar, renomear e unir categorias.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-05.1** — Dada uma instância nova, quando o dono abre as categorias, então encontra uma lista inicial em português.
 - **FR-FIN-05.2** — Dadas duas categorias, quando o dono une uma à outra, então os lançamentos das duas passam a uma só.
@@ -120,7 +120,7 @@ O sistema deve permitir ao dono criar, renomear e unir categorias.
 
 O sistema deve mostrar as contas a pagar com valor, vencimento e situação.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-06.1** — Dada uma conta com vencimento anterior a hoje e sem pagamento, quando o dono abre as contas, então ela aparece como vencida.
 - **FR-FIN-06.2** — Dadas contas abertas, quando o dono abre a lista, então ela vem ordenada pelo vencimento mais próximo e mostra o total em aberto do mês.
@@ -142,7 +142,7 @@ O sistema deve mostrar as contas a pagar com valor, vencimento e situação.
 
 O sistema deve permitir ao dono marcar uma conta como paga pela conversa ou pela interface.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-07.1** — Dada uma conta aberta, quando o dono a marca como paga, então existe um gasto com a data do pagamento ligado a ela.
 - **FR-FIN-07.2** — Dada uma conta marcada como paga por engano, quando o dono desfaz, então ela volta a aberta e o gasto deixa de existir.
@@ -164,7 +164,7 @@ O sistema deve permitir ao dono marcar uma conta como paga pela conversa ou pela
 
 O sistema deve marcar como paga a conta aberta cujo pagamento chega do banco ou de um extrato, pela regra [BR-06](../business-rules.md#br-06).
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-08.1** — Dada uma conta aberta de R$ 120,00, quando chega do banco um pagamento de R$ 120,00 que a regra une a ela, então a conta fica paga com a data do banco.
 - **FR-FIN-08.2** — Dado um pagamento que a regra manda perguntar, quando ele chega, então a conta segue aberta até o dono responder.
@@ -186,7 +186,7 @@ O sistema deve marcar como paga a conta aberta cujo pagamento chega do banco ou 
 
 O sistema deve mostrar, para cada mês, o total ganho, o total gasto e o resultado.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-09.1** — Dados os lançamentos de um mês, quando o dono o abre, então os totais seguem as regras de [BR-01](../business-rules.md#br-01) a [BR-05](../business-rules.md#br-05).
 - **FR-FIN-09.2** — Dado um total do mês, quando o dono o abre, então vê os lançamentos que o formam, e a soma deles é igual ao total.
@@ -208,7 +208,7 @@ O sistema deve mostrar, para cada mês, o total ganho, o total gasto e o resulta
 
 O sistema deve mostrar os gastos do mês por categoria ao lado dos do mês anterior.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-10.1** — Dados dois meses com lançamentos, quando o dono abre o mais recente, então cada categoria mostra o total dos dois meses e a diferença.
 
@@ -229,7 +229,7 @@ O sistema deve mostrar os gastos do mês por categoria ao lado dos do mês anter
 
 O sistema deve permitir ao dono cadastrar ganhos e gastos recorrentes, com valor, periodicidade e data.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-11.1** — Dado um aluguel mensal de R$ 1.500,00 cadastrado, quando o dono vê os meses seguintes, então cada um traz o aluguel como previsto.
 - **FR-FIN-11.2** — Dado um recorrente previsto, quando chega o lançamento real que a regra [BR-06](../business-rules.md#br-06) une a ele, então o previsto vira realizado e conta uma vez.
@@ -251,7 +251,7 @@ O sistema deve permitir ao dono cadastrar ganhos e gastos recorrentes, com valor
 
 O sistema deve distribuir uma compra parcelada no cartão pelas faturas em que cada parcela cai.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-12.1** — Dada uma compra de R$ 600,00 em 3 vezes que entra na fatura de fevereiro, quando ela é registrada, então fevereiro, março e abril têm um gasto de R$ 200,00 cada.
 
@@ -272,7 +272,7 @@ O sistema deve distribuir uma compra parcelada no cartão pelas faturas em que c
 
 O sistema deve mostrar os ganhos e gastos previstos dos próximos 12 meses, a partir de recorrentes, parcelas e contas abertas.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-13.1** — Dados recorrentes, parcelas e contas abertas, quando o dono abre um mês futuro, então vê cada previsto e o resultado previsto.
 - **FR-FIN-13.2** — Dado um mês com previstos e realizados, quando o dono o abre, então os dois aparecem separados.
@@ -294,7 +294,7 @@ O sistema deve mostrar os ganhos e gastos previstos dos próximos 12 meses, a pa
 
 O sistema deve comparar os gastos de cada categoria com o limite mensal que o dono definir para ela.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-14.1** — Dado um limite de R$ 800,00 em mercado e R$ 600,00 gastos, quando o dono abre a categoria, então vê R$ 200,00 restantes e 75% usado, no mês que a regra [BR-07](../business-rules.md#br-07) define.
 
@@ -315,7 +315,7 @@ O sistema deve comparar os gastos de cada categoria com o limite mensal que o do
 
 O sistema deve mostrar a posição atual de cada investimento recebido dos bancos conectados e o total.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-15.1** — Dado um banco conectado com investimentos, quando o dono abre os investimentos, então vê cada um com instituição, tipo, valor e data da posição.
 - **FR-FIN-15.2** — Dado um aporte no mês, quando o dono abre o mês, então o aporte segue a regra [BR-04](../business-rules.md#br-04).
@@ -337,7 +337,7 @@ O sistema deve mostrar a posição atual de cada investimento recebido dos banco
 
 O sistema deve guardar cada foto ou arquivo recebido junto do registro que ele gerou.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-FIN-16.1** — Dado um registro criado por foto, quando o dono o abre na interface, então pode ver e baixar o original.
 - **FR-FIN-16.2** — Dado um original guardado, quando o dono o exclui, então ele some e o registro continua.

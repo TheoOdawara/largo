@@ -12,7 +12,7 @@ O dono fala com o LARGO por um bot do Telegram. Manda texto, voz, foto ou arquiv
 
 O sistema deve transformar uma mensagem de texto do dono em lançamento ou conta a pagar.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-01.1** — Dado o meio de pagamento padrão definido, quando o dono envia "mercado 84,90", então existe um gasto de R$ 84,90 com a data do dia, categoria de mercado e o meio de pagamento padrão.
 - **FR-CHT-01.2** — Dada uma mensagem com dois gastos, quando o dono a envia, então cada gasto vira um lançamento.
@@ -35,7 +35,7 @@ O sistema deve transformar uma mensagem de texto do dono em lançamento ou conta
 
 O sistema deve transformar a foto ou o PDF de um comprovante, nota ou boleto em lançamento ou conta a pagar.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-02.1** — Dada a foto de um boleto, quando o dono a envia, então existe uma conta a pagar com beneficiário, valor e vencimento do boleto.
 - **FR-CHT-02.2** — Dada a foto de um comprovante de compra, quando o dono a envia, então existe um gasto com estabelecimento, valor e data do comprovante.
@@ -58,7 +58,7 @@ O sistema deve transformar a foto ou o PDF de um comprovante, nota ou boleto em 
 
 O sistema deve tratar uma mensagem de voz do dono como a mensagem de texto de mesmo conteúdo.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-03.1** — Dada uma mensagem de voz em português dizendo "gastei trinta reais de almoço", quando o dono a envia, então existe um gasto de R$ 30,00 na categoria de alimentação.
 - **FR-CHT-03.2** — Dada uma mensagem de voz sem fala reconhecível, quando o dono a envia, então nenhum registro é criado e o LARGO pede que repita.
@@ -80,7 +80,7 @@ O sistema deve tratar uma mensagem de voz do dono como a mensagem de texto de me
 
 O sistema deve responder a cada registro criado pela conversa com os dados gravados e as opções de corrigir e desfazer.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-04.1** — Dado um registro que a regra [BR-09](../business-rules.md#br-09) manda gravar, quando ele é gravado, então a resposta mostra tipo, valor, data, categoria e meio de pagamento, quando o registro os tem.
 - **FR-CHT-04.2** — Dada a resposta de um registro, quando o dono escolhe desfazer, então o registro deixa de existir e o LARGO confirma.
@@ -103,7 +103,7 @@ O sistema deve responder a cada registro criado pela conversa com os dados grava
 
 O sistema deve perguntar ao dono, antes de gravar, o que a regra [BR-09](../business-rules.md#br-09) manda perguntar.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-05.1** — Dada a mensagem "paguei a farmácia", quando o dono a envia, então o LARGO pergunta o valor e só grava depois da resposta.
 - **FR-CHT-05.2** — Dada uma pergunta sem resposta, quando o dono manda outra mensagem sobre outro assunto, então a nova mensagem é tratada e a pergunta continua pendente na interface.
@@ -125,7 +125,7 @@ O sistema deve perguntar ao dono, antes de gravar, o que a regra [BR-09](../busi
 
 O sistema deve responder a perguntas do dono sobre lançamentos, contas a pagar, limites e fechamento.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CHT-06.1** — Dados os lançamentos de um mês, quando o dono pergunta quanto gastou com mercado naquele mês, então a resposta traz o mesmo total que a interface mostra e o período considerado.
 - **FR-CHT-06.2** — Dada uma pergunta sobre um período sem lançamentos, quando o dono a envia, então a resposta diz que não há registros no período.

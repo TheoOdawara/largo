@@ -12,7 +12,7 @@ Para quem estuda em uma instituição que usa o Canvas, o LARGO traz as entregas
 
 O sistema deve manter uma task para cada atividade com prazo das matérias em andamento do dono, pela regra [BR-11](../business-rules.md#br-11).
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CVS-01.1** — Dada uma atividade publicada com prazo, quando passa 1 hora, então existe uma task com título, matéria, prazo e link.
 - **FR-CVS-01.2** — Dado um prazo que o professor mudou, quando passa 1 hora, então a task tem o prazo novo e o dono é avisado da mudança.
@@ -35,7 +35,7 @@ O sistema deve manter uma task para cada atividade com prazo das matérias em an
 
 O sistema deve avisar o dono quando uma nota dele for lançada ou alterada.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CVS-02.1** — Dada uma nota lançada, quando passa 1 hora, então chega um aviso com matéria, atividade e nota.
 
@@ -56,7 +56,7 @@ O sistema deve avisar o dono quando uma nota dele for lançada ou alterada.
 
 O sistema deve mostrar as notas do dono por matéria.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CVS-03.1** — Dadas as notas de uma matéria, quando o dono a abre na interface, então vê cada atividade com a nota e o máximo possível.
 
@@ -77,7 +77,7 @@ O sistema deve mostrar as notas do dono por matéria.
 
 O sistema deve enviar ao dono cada comunicado novo das matérias em andamento.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CVS-04.1** — Dado um comunicado publicado, quando passa 1 hora, então chega no Telegram com matéria, título, resumo e link.
 
@@ -98,7 +98,7 @@ O sistema deve enviar ao dono cada comunicado novo das matérias em andamento.
 
 O sistema deve responder a perguntas do dono com base nos arquivos publicados nas matérias em andamento.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-CVS-05.1** — Dado um arquivo que trata do assunto, quando o dono pergunta sobre ele, então a resposta cita o arquivo e a matéria de onde veio.
 - **FR-CVS-05.2** — Dada uma pergunta que nenhum arquivo responde, quando o dono a envia, então a resposta diz que não encontrou nos materiais.

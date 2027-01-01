@@ -10,7 +10,7 @@ Quanto o LARGO acerta ao ler o que o dono manda.
 
 O sistema deve ler corretamente os dados essenciais de fotos e PDFs de comprovantes, notas e boletos.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-FUNC-01.1** — Em um conjunto de ao menos 50 documentos reais legíveis, valor e data ou vencimento estão certos em 95% ou mais deles.
 - **NFR-FUNC-01.2** — No mesmo conjunto, 100% dos documentos com dado essencial ilegível geram uma pergunta.
