@@ -93,14 +93,15 @@ src/
 
 - Cada marco dos requisitos é um milestone, e cada entrega grande é um épico. O
   [roadmap](docs/product/roadmap/README.md) tem a ordem deles.
-- As tarefas de um épico são criadas quando ele começa. Cada tarefa é um PR, e cada merge publica algo que funciona.
+- As tarefas de um épico são criadas quando ele começa. O épico inteiro é um PR, aberto quando a última tarefa termina, e
+  o merge publica algo que funciona.
 - Não há sprint nem estimativa: a próxima tarefa começa quando a anterior termina.
 - Só épico com regra de verdade, como fatura e parcelas, ganha uma spec em `docs/specs/`.
 
 ## Branches
 
 - A `main` é a única branch permanente, está sempre funcionando e é a versão publicada.
-- Cada trabalho sai dela em uma branch curta e volta por PR.
+- Cada épico sai dela em uma branch e volta por PR. Um trabalho fora de épico tem a própria branch e o próprio PR.
 
 ## Idioma
 

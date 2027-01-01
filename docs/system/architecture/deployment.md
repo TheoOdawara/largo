@@ -25,7 +25,7 @@ banco ou usaria os dados reais do dono.
 
 ## Entrega
 
-1. O trabalho sai da `main` em uma branch curta e volta por PR. As verificações rodam em paralelo, e um PR com CI
+1. O trabalho sai da `main` em uma branch e volta por PR. As verificações rodam em paralelo, e um PR com CI
    vermelho não entra, por convenção.
 2. A cada merge na `main`, o GitHub Actions repete as verificações, aplica as migrações no banco e só então publica na
    Vercel. A publicação automática da Vercel fica desligada.
