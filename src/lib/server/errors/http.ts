@@ -15,6 +15,21 @@ export class InvalidRequestError extends ProblemError {
   }
 }
 
+/** O pedido exige uma sessão completa. */
+export class UnauthorizedError extends ProblemError {
+  constructor(options?: ProblemOptions) {
+    super(
+      {
+        status: 401,
+        code: 'unauthorized',
+        title: 'Sem acesso',
+        detail: 'Entre no LARGO para continuar.',
+      },
+      options,
+    );
+  }
+}
+
 /** O endereço ou o registro pedido não existe. */
 export class NotFoundError extends ProblemError {
   constructor(options?: ProblemOptions) {
