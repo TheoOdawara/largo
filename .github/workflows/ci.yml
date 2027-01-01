@@ -40,6 +40,26 @@ jobs:
           - name: Unitários
             run: pnpm check:unit
 
+  database:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      # O Supabase que este job sobe, com a senha padrão do CLI.
+      DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
+      - name: Subir o Supabase
+        run: pnpm supabase start
+      - name: Testes
+        run: pnpm check:database
+
   browser:
     name: browser (${{ matrix.browser }})
     runs-on: ubuntu-26.04

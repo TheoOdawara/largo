@@ -19,6 +19,8 @@ O Postgres guarda os registros, a fila das mensagens (`pgmq`) e o agendador (`pg
 - As credenciais dos conectores são guardadas cifradas, como pede o requisito de
   [credenciais protegidas](../../../product/requirements/non-functional/security.md#nfr-sec-01).
 - As tabelas são escritas em TypeScript, com o Drizzle, e cada mudança gera uma migração versionada.
+- Os testes usam o `largo_test`, um banco à parte no mesmo Supabase local. Ele é criado no começo da execução e apagado no
+  fim, e os dados de desenvolvimento ficam intactos.
 
 ## Login
 
@@ -39,4 +41,5 @@ O Supabase Storage guarda a foto ou o arquivo original de cada registro, em um b
 ## Para mudar com segurança
 
 - Consultas em paralelo são testadas pelo pooler, e não só no banco local, porque um driver pode travar apenas nele.
+- O `pg_cron` só pode ser criado no banco principal, `postgres`. Uma migração que o crie falha no `largo_test`.
 - Fila e agendador são extensões abertas do Postgres. O login é a parte que mais prende o LARGO ao Supabase.

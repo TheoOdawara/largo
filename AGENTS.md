@@ -15,13 +15,19 @@ Na primeira vez:
 pnpm install
 cp .env.example .env
 pnpm exec playwright install chromium webkit
+pnpm supabase start
 ```
+
+O Supabase roda no Docker. O primeiro `pnpm supabase start` baixa alguns GB de imagens.
 
 | Comando | O que faz |
 | --- | --- |
 | `pnpm dev` | Abre o app no modo de desenvolvimento |
+| `pnpm supabase start` | Liga o Supabase local, que o app e a verificação `database` usam. `stop` desliga |
+| `pnpm drizzle-kit generate` | Cria a migração do que mudou nas tabelas |
+| `pnpm drizzle-kit migrate` | Aplica as migrações no banco do `.env` |
 | `pnpm check` | Roda todas as verificações, em paralelo |
-| `pnpm check:<nome>` | Roda uma só: `lint`, `css`, `format`, `markdown`, `types`, `unit` ou `browser` |
+| `pnpm check:<nome>` | Roda uma só: `lint`, `css`, `format`, `markdown`, `types`, `unit`, `database` ou `browser` |
 | `pnpm format` | Corrige o formato do código |
 
 ## Stack
@@ -55,7 +61,7 @@ src/
     assets/            logo e outros arquivos importados pelas telas
     server/            banco, Gemini, Telegram, arquivos e relógio
   env.ts               variáveis de ambiente
-  hooks.server.ts      bloqueio de quem não entrou
+  hooks.server.ts      bloqueio de quem não entrou e resposta de erro
 ```
 
 - O navegador fala só com o SvelteKit. Só o servidor acessa o Supabase.
@@ -68,6 +74,9 @@ src/
 ## Convenções
 
 - `src/env.ts` valida as variáveis de ambiente e é o único arquivo que as declara.
+- Falha prevista é uma classe que estende `ProblemError`, no formato da
+  [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457). As gerais ficam em `src/lib/server/errors/http.ts`, e as de um
+  assunto, no `errors.ts` dele. O código lança a classe, e só `hooks.server.ts` monta a resposta e escreve no log.
 - O banco muda só por migração do Drizzle, versionada no repositório.
 - O registro e a baixa da mensagem na fila ficam na mesma transação.
 - O projeto é um exemplo de HTML e CSS no mais alto nível: usa os recursos mais atuais dos dois, e o elemento nativo vem
@@ -82,8 +91,10 @@ src/
 
 ## Testes
 
+- Os testes do Vitest ficam em `__tests__/`, na pasta do código que testam, e as versões falsas, em `__mocks__/`.
 - **Regras:** Vitest, sem banco. É onde fica a maioria.
-- **Banco:** Vitest com o Supabase no Docker, para fila, mensagem repetida e acesso sem login.
+- **Banco:** Vitest com o Supabase no Docker, para fila, mensagem repetida e acesso sem login. Os arquivos terminam em
+  `.db.test.ts`.
 - **Navegador:** Playwright, em largura de celular, só nos caminhos principais.
 - O acerto do Gemini é medido à parte, sob comando, porque gasta a cota.
 - `pnpm check` roda na máquina as mesmas verificações do CI.
