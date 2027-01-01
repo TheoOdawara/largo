@@ -1,3 +1,4 @@
+import type { RequestEvent } from '@sveltejs/kit';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 import {
   InternalError,
@@ -7,9 +8,23 @@ import {
 } from '#lib/server/errors/http.ts';
 import { ProblemError, rootCause } from '#lib/server/errors/problem.ts';
 
-/** Na API, todo erro sai como application/problem+json. Nas telas, o SvelteKit mostra a página de erro. */
+/** A CSP fica no vite.config.ts, porque o SvelteKit a monta a cada página. */
+const SECURITY_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), geolocation=(), microphone=()',
+  'cross-origin-opener-policy': 'same-origin',
+};
+
 export const handle: Handle = async ({ event, resolve }) => {
-  const response = await resolve(event);
+  const response = formatApiError(event, await resolve(event));
+  for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.headers.set(name, value);
+
+  return response;
+};
+
+/** Na API, todo erro sai como application/problem+json. Nas telas, o SvelteKit mostra a página de erro. */
+function formatApiError(event: RequestEvent, response: Response): Response {
   const { pathname } = event.url;
   if (response.status < 400 || !pathname.startsWith('/api/')) return response;
 
@@ -20,7 +35,7 @@ export const handle: Handle = async ({ event, resolve }) => {
   if (allow) problemResponse.headers.set('allow', allow);
 
   return problemResponse;
-};
+}
 
 /** Transforma qualquer erro em ProblemError e registra no log os de servidor. */
 export const handleError: HandleServerError = ({ kind, error, event }) => {

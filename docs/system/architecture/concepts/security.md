@@ -39,7 +39,13 @@ os dados dele e do período de comparação.
 ## Tráfego
 
 A Vercel cuida do HTTPS da interface e redireciona um acesso sem cifra antes de qualquer dado. O servidor fala com o
-Supabase e com os serviços externos por TLS.
+Supabase e com os serviços externos por TLS. A conexão com o banco é cifrada, mas não confere o certificado.
+
+## Navegador
+
+O navegador só carrega e só envia dados para o próprio LARGO, e nenhum outro site abre uma página dele dentro de si. A
+política de conteúdo (CSP) fica em `vite.config.ts`, e os outros cabeçalhos, em `src/hooks.server.ts`. Uma tela que
+precise de outra origem abre a exceção na política.
 
 ## Segredos
 

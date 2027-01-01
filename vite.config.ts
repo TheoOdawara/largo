@@ -3,7 +3,25 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  plugins: [sveltekit({ adapter: adapter() })],
+  plugins: [
+    sveltekit({
+      adapter: adapter({ regions: ['gru1'] }),
+      // O SvelteKit acrescenta o nonce dos scripts dele a cada resposta.
+      csp: {
+        directives: {
+          'default-src': ['self'],
+          'script-src': ['self'],
+          'style-src': ['self'],
+          // O Svelte escreve o atributo style no HTML.
+          'style-src-attr': ['unsafe-inline'],
+          'object-src': ['none'],
+          'base-uri': ['none'],
+          'form-action': ['self'],
+          'frame-ancestors': ['none'],
+        },
+      },
+    }),
+  ],
   build: {
     // O CSS vai ao navegador como foi escrito, sem conversão para versões antigas.
     cssTarget: 'esnext',
