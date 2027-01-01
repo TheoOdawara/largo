@@ -5,11 +5,29 @@ Assistente pessoal com uma instância por pessoa. O que ele precisa fazer está 
 [`docs/product/design/`](docs/product/design/README.md); e como é construído, em
 [`docs/system/architecture/`](docs/system/architecture/README.md).
 
-O código ainda não começou. A stack anterior, com Bun, Elysia e Prisma, aparece no histórico do git e não vale mais.
+A stack anterior, com Bun, Elysia e Prisma, aparece no histórico do git e não vale mais.
+
+## Comandos
+
+Na primeira vez:
+
+```sh
+pnpm install
+cp .env.example .env
+pnpm exec playwright install chromium webkit
+```
+
+| Comando | O que faz |
+| --- | --- |
+| `pnpm dev` | Abre o app no modo de desenvolvimento |
+| `pnpm check` | Roda todas as verificações, em paralelo |
+| `pnpm check:<nome>` | Roda uma só: `lint`, `css`, `format`, `markdown`, `types`, `unit` ou `browser` |
+| `pnpm format` | Corrige o formato do código |
 
 ## Stack
 
-- **App:** SvelteKit 3 com TypeScript estrito, em um app só, publicado na Vercel com Node 26.
+- **App:** SvelteKit 3 com TypeScript 6.0 estrito, em um app só, publicado na Vercel com Node 26. O `typescript-eslint`
+  ainda não aceita o TypeScript 7.
 - **Supabase, no plano grátis:** Postgres, Auth, Storage, Queues (`pgmq`) e Cron (`pg_cron`).
 - **Acesso ao banco:** Drizzle 1.0, em versão candidata, com o driver `pg` e o `attachDatabasePool` de
   `@vercel/functions`. O `postgres.js` não entra: ele trava na Vercel com o pooler do Supabase.
@@ -17,7 +35,7 @@ O código ainda não começou. A stack anterior, com Bun, Elysia e Prisma, apare
 - **Telas:** CSS puro, no `<style>` de cada componente, com os tokens do design system. O Bits UI entra só no
   componente que o HTML nativo não resolve.
 - **IA:** Gemini, em um projeto com faturamento ativo.
-- **Ferramentas:** pnpm, ESLint, Prettier, `svelte-check`, Vitest e Playwright.
+- **Ferramentas:** pnpm, ESLint, Stylelint, Prettier, markdownlint, `svelte-check`, Vitest e Playwright.
 
 As bibliotecas têm versão exata no `package.json` e no lockfile.
 
@@ -30,10 +48,11 @@ src/
     <assunto>/         transactions, bills, chat…
       components/      partes de tela do assunto
       server/          gravações e consultas no banco
-      rules.ts         cálculos puros
+      installments.ts  um cálculo puro, com o nome do que calcula
       schema.ts        validação com Zod
     ui/                componentes do design system
     styles/            tokens e base
+    assets/            logo e outros arquivos importados pelas telas
     server/            banco, Gemini, Telegram, arquivos e relógio
   env.ts               variáveis de ambiente
   hooks.server.ts      bloqueio de quem não entrou
@@ -41,17 +60,21 @@ src/
 
 - O navegador fala só com o SvelteKit. Só o servidor acessa o Supabase.
 - A rota é fina: confere a entrada, chama o assunto e devolve a resposta. A tela e o Telegram usam a mesma função.
-- Regra de dinheiro é função pura: não conhece banco, rede nem SvelteKit.
+- Regra de dinheiro é função pura: não conhece banco, rede nem SvelteKit. Ela fica solta na pasta do assunto, em um
+  arquivo com o nome do que calcula, como `installments.ts`. O que acessa o banco fica em `server/`.
 - Gemini, Telegram, arquivos e relógio entram por interface, para o teste usar uma versão falsa.
-- Este é o ponto de partida, e cada assunto usa o que serve a ele. Um cadastro sem regra dispensa o `rules.ts`, e uma
-  pasta só nasce com o primeiro arquivo dela.
+- Este é o ponto de partida, e cada assunto usa o que serve a ele. Uma pasta só nasce com o primeiro arquivo dela.
 
 ## Convenções
 
 - `src/env.ts` valida as variáveis de ambiente e é o único arquivo que as declara.
 - O banco muda só por migração do Drizzle, versionada no repositório.
 - O registro e a baixa da mensagem na fila ficam na mesma transação.
-- O elemento nativo do HTML vem antes do JavaScript.
+- O projeto é um exemplo de HTML e CSS no mais alto nível: usa os recursos mais atuais dos dois, e o elemento nativo vem
+  antes do JavaScript.
+- Vale todo recurso que já funciona no Chrome, no Safari e no Firefox, mesmo recém-chegado. O que falta em algum deles
+  entra só dentro de `@supports`, e a tela funciona sem ele.
+- O build entrega o CSS como foi escrito. A conversão para navegadores antigos impede a troca manual do tema.
 - As cores e as medidas seguem [`docs/product/design/tokens.md`](docs/product/design/tokens.md). Componente lê só os
   papéis, nunca um primitivo ou uma cor escrita direto, e `!important` é proibido.
 - Texto que vem de fora nunca entra na página por `{@html}`.

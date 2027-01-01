@@ -38,8 +38,10 @@ instalável que abre sem internet.
 
     | Verificação | Falha quando |
     | --- | --- |
-    | Lint | O ESLint aponta um problema, ou um CSS fora dos tokens usa `!important`, cor escrita direto ou primitivo |
-    | Formatação | O Prettier encontra um arquivo fora do formato |
+    | Lint | O ESLint aponta um problema |
+    | CSS | O Stylelint encontra `!important`, um recurso que falta em algum navegador atual fora de `@supports` ou, fora dos tokens, cor escrita direto ou primitivo |
+    | Formatação | O Prettier encontra um arquivo de código fora do formato |
+    | Markdown | O markdownlint aponta um problema |
     | Tipos | O `svelte-check` aponta um erro |
     | Unitários | Um teste sem banco falha |
     | Banco | Uma migração não aplica em um banco vazio, o esquema mudou sem migração, ou um teste no Supabase local falha |
@@ -402,7 +404,7 @@ E a página só recarrega depois do toque em "Atualizar"
 
 | Etapa | Issue | Título | Escopo | Pronta quando | Depois de |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [#30](https://github.com/TheoOdawara/largo/issues/30) | Criar o projeto e as verificações | SvelteKit com uma página simples, `src/env.ts`, ESLint, Prettier, `svelte-check`, Vitest, Playwright, `pnpm check` e CI | `pnpm check` e o CI passam; cenário 1 | — |
+| 1 | [#30](https://github.com/TheoOdawara/largo/issues/30) | Criar o projeto e as verificações | SvelteKit com uma página simples, `src/env.ts`, ESLint, Stylelint, Prettier, markdownlint, `svelte-check`, Vitest, Playwright, `pnpm check` e CI | `pnpm check` e o CI passam; cenário 1 | — |
 | 2 | [#31](https://github.com/TheoOdawara/largo/issues/31) | Ligar o banco | Supabase local no Docker, Drizzle, primeira migração vazia, `/api/health` e a verificação de banco no CI | A migração aplica em um banco vazio; cenário 2 | 1 |
 | 3 | [#32](https://github.com/TheoOdawara/largo/issues/32) | Publicar a cada merge | Projetos na Vercel e no Supabase, variáveis, configuração do login, GitHub Actions, TLS e cabeçalhos | Um merge chega sozinho a `largo-app.vercel.app`, com `/api/health` em 200; cenários 3 e 4 | 2 |
 | 4 | [#33](https://github.com/TheoOdawara/largo/issues/33) | Construir o design system | Tokens, base, fonte, ícones, marca, tema, componentes, menu e `/components` | Cenários 5, na página de componentes, e 6 | 3 |
