@@ -45,7 +45,8 @@ Supabase e com os serviços externos por TLS. A conexão com o banco é cifrada,
 
 O navegador só carrega e só envia dados para o próprio LARGO, e nenhum outro site abre uma página dele dentro de si. A
 política de conteúdo (CSP) fica em `vite.config.ts`, e os outros cabeçalhos, em `src/hooks.server.ts`. Uma tela que
-precise de outra origem abre a exceção na política.
+precise de outra origem abre a exceção na política. Um script escrito dentro da página, como o que aplica o tema, só
+roda com o nonce, um código que muda a cada resposta.
 
 ## Segredos
 

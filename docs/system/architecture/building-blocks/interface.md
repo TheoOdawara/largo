@@ -16,6 +16,9 @@ no navegador.
 - Uma tela recebe os dados pelo `load` do servidor e grava por formulário. O SvelteKit cuida dos dois.
 - Cada componente traz o próprio CSS, isolado do resto da página. As cores e as medidas vêm dos
   [tokens](../../../product/design/tokens.md).
+- O tema escolhido fica no `localStorage`. Um script curto em `src/app.html` o aplica antes do primeiro desenho da
+  página, com ou sem internet, e por isso o servidor não sabe qual é o tema.
+- O layout principal mostra os avisos, e qualquer tela chama `showToast` para abrir um.
 - Botão, campo e diálogo são HTML nativo. O Bits UI entra só onde o nativo não resolve, como em uma busca com sugestões.
 
 ## Limites

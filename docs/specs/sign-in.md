@@ -66,9 +66,9 @@ instalável que abre sem internet.
 
 8. **Componentes:** todos os de [componentes](../product/design/components.md), com os estados e as regras de lá.
 9. **Página de componentes:** `/components` mostra cada um, em todos os estados, e o menu completo. Existe no
-   desenvolvimento e nos testes, e em produção responde 404.
+   desenvolvimento e nos testes, e em produção responde 404. Nos testes, quem a liga é a variável `COMPONENTS_PAGE`.
 10. **Tema:** segue o do sistema até a pessoa trocá-lo no botão. A escolha fica no aparelho e vale na próxima abertura,
-    sem piscar o tema anterior.
+    sem piscar o tema anterior. Escolher o tema que o sistema já usa apaga a escolha.
 11. **Menu:** mostra só "Hoje" e "Ajustes", as telas que existem.
 
 ### Quem entra
@@ -179,6 +179,7 @@ novo."
 | `SUPABASE_SECRET_KEY` | Vercel | Chave secreta, exigida para repassar o IP ao Supabase |
 | `DATABASE_URL` | Vercel | Pooler em modo transação, com `?sslmode=no-verify` |
 | `SETUP_CODE` | Vercel | No mínimo 32 caracteres |
+| `COMPONENTS_PAGE` | Testes | Opcional. Com `true`, `/components` abre no build de produção |
 | `MIGRATION_DATABASE_URL` | GitHub | Pooler em modo sessão, com `?sslmode=no-verify`: a conexão direta usa IPv6, que o GitHub Actions não tem |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | GitHub | Publicação |
 

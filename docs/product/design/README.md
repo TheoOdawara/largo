@@ -1,12 +1,12 @@
 # Design system
 
-A aparência do LARGO, sem depender da stack que o constrói.
+A aparência do LARGO. Os valores e os componentes estão no código, e estas páginas dizem para que cada um serve.
 
-- [Marca](brand/README.md): logo, samurai, ícones e fontes.
-- [Tokens](tokens.md): cores nos dois temas, categorias e medidas.
+- [Marca](brand/README.md): logo, samurai, cena, ícones e fonte.
+- [Tokens](tokens.md): papéis das cores, categorias e medidas.
 - [Componentes](components.md): estados e regras de cada um, menu e tema.
-- [`styles/`](styles/app.css): os tokens e parte dos componentes em CSS puro: botão, marcador, campo, diálogo, aviso e
-  lista de contas.
+
+A página `/components`, aberta com `pnpm dev`, mostra todos os componentes funcionando.
 
 ## Princípios
 
@@ -18,6 +18,8 @@ A aparência do LARGO, sem depender da stack que o constrói.
 - O componente se adapta ao próprio espaço, e não à largura da tela.
 
 ## Telas de referência
+
+No app, o botão "Largar" das telas se chama "Registrar", e o menu lateral tem a cor dos painéis também no tema escuro.
 
 ![Hoje, no celular](screens/today-phone.png)
 

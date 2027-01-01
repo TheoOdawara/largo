@@ -57,7 +57,7 @@ src/
       server/          gravações e consultas no banco
       installments.ts  um cálculo puro, com o nome do que calcula
       schema.ts        validação com Zod
-    ui/                componentes do design system
+    ui/                componentes do design system, em subpastas por assunto
     styles/            tokens e base
     assets/            logo e outros arquivos importados pelas telas
     server/            banco, Gemini, Telegram, arquivos e relógio
@@ -85,8 +85,10 @@ src/
 - Vale todo recurso que já funciona no Chrome, no Safari e no Firefox, mesmo recém-chegado. O que falta em algum deles
   entra só dentro de `@supports`, e a tela funciona sem ele.
 - O build entrega o CSS como foi escrito. A conversão para navegadores antigos impede a troca manual do tema.
-- As cores e as medidas seguem [`docs/product/design/tokens.md`](docs/product/design/tokens.md). Componente lê só os
-  papéis, nunca um primitivo ou uma cor escrita direto, e `!important` é proibido.
+- As cores e as medidas vêm de `src/lib/styles/tokens.css`, e [`tokens.md`](docs/product/design/tokens.md) diz para que
+  cada uma serve. Componente lê só os papéis, nunca um primitivo ou uma cor escrita direto, e `!important` é proibido.
+- Um componente novo ou um estado novo entra também em `/components`, que mostra todos no `pnpm dev`. Fora dele, a página
+  só abre com `COMPONENTS_PAGE=true`, como nos testes.
 - Texto que vem de fora nunca entra na página por `{@html}`.
 - Os diagramas são feitos no draw.io, exceto os de sequência e de estados, em Mermaid.
 
@@ -96,7 +98,8 @@ src/
 - **Regras:** Vitest, sem banco. É onde fica a maioria.
 - **Banco:** Vitest com o Supabase no Docker, para fila, mensagem repetida e acesso sem login. Os arquivos terminam em
   `.db.test.ts`.
-- **Navegador:** Playwright, em largura de celular, só nos caminhos principais.
+- **Navegador:** Playwright, em largura de celular, só nos caminhos principais. A página `/components` passa também pelo
+  axe, que confere a acessibilidade, em quatro larguras e nos dois temas.
 - O acerto do Gemini é medido à parte, sob comando, porque gasta a cota.
 - `pnpm check` roda na máquina as mesmas verificações do CI.
 - CI vermelho não entra na `main`. É uma convenção: o GitHub não bloqueia o merge.

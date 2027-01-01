@@ -29,7 +29,8 @@ banco ou usaria os dados reais do dono.
    vermelho não entra, por convenção.
 2. A cada merge na `main`, o GitHub Actions repete as verificações, aplica as migrações no banco, publica na Vercel e
    chama `/api/health`. O projeto da Vercel não é ligado ao GitHub, então nada é publicado por outro caminho.
-3. O que vai ao ar é o build que os testes de navegador conferiram.
+3. O que vai ao ar é o build que os testes de navegador conferiram. Ele inclui a página `/components`, que responde 404
+   porque a Vercel não tem a variável `COMPONENTS_PAGE`.
 4. Uma publicação roda por vez. Se uma etapa falha, as seguintes não rodam.
 
 Os segredos da publicação ficam no ambiente `production` do GitHub, que só a `main` acessa. O token da Vercel vale só
