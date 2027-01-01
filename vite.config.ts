@@ -9,6 +9,23 @@ export default defineConfig({
     cssTarget: 'esnext',
   },
   test: {
-    include: ['src/**/*.test.ts'],
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['src/**/*.test.ts'],
+          exclude: ['src/**/*.db.test.ts'],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'database',
+          include: ['src/**/*.db.test.ts'],
+          globalSetup: 'src/lib/server/database/__tests__/setup.ts',
+        },
+      },
+    ],
   },
 });

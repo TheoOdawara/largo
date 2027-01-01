@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { variables } from './env.ts';
+import { variables } from '../env.ts';
 
 const { schema } = variables.DATABASE_URL;
 

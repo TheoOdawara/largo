@@ -9,6 +9,10 @@ node_modules/
 playwright-report/
 test-results/
 
+# Estado local do Supabase
+supabase/.branches/
+supabase/.temp/
+
 # Variáveis de ambiente
 .env
 .env.*

@@ -1,3 +1,4 @@
 docs/
+drizzle/
 *.md
 pnpm-lock.yaml
