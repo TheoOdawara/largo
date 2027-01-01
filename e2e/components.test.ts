@@ -1,5 +1,5 @@
-import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { findViolations } from './accessibility.ts';
 
 const widths = [360, 820, 1440, 1920];
 const themes = { light: 'claro', dark: 'escuro' } as const;
@@ -13,10 +13,7 @@ for (const width of widths) {
       await page.emulateMedia({ colorScheme });
       await page.goto('/components');
 
-      const { violations } = await new AxeBuilder({ page })
-        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
-        .analyze();
-      expect(violations).toEqual([]);
+      expect(await findViolations(page)).toEqual([]);
 
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

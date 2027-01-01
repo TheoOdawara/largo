@@ -1,6 +1,7 @@
 <script lang="ts">
   import ThemeButton from '#lib/ui/menu/ThemeButton.svelte';
   import ButtonExamples from './ButtonExamples.svelte';
+  import FeedbackExamples from './FeedbackExamples.svelte';
   import FormExamples from './FormExamples.svelte';
   import IconExamples from './IconExamples.svelte';
   import ListExamples from './ListExamples.svelte';
@@ -15,11 +16,11 @@
     <h1>Componentes</h1>
     <ThemeButton />
   </header>
-  <div>
-    <ButtonExamples />
-    <FormExamples />
-    <ListExamples />
-    <IconExamples />
+  <div class="columns">
+    <div><ButtonExamples /><FormExamples /></div>
+    <div><ListExamples /></div>
+    <div><FeedbackExamples /></div>
+    <div><IconExamples /></div>
   </div>
 </main>
 
@@ -39,13 +40,16 @@
     gap: var(--space-3);
   }
 
-  div {
-    columns: 22rem;
-    column-gap: var(--space-4);
-  }
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+    align-items: start;
+    gap: var(--space-4);
 
-  div > :global(*) {
-    break-inside: avoid;
-    margin-block-end: var(--space-4);
+    & > div {
+      display: grid;
+      gap: var(--space-4);
+      min-inline-size: 0;
+    }
   }
 </style>
