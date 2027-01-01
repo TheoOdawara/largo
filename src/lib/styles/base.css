@@ -19,14 +19,6 @@ body {
   margin: 0;
 }
 
-h1 {
-  text-wrap: balance;
-}
-
-p {
-  text-wrap: pretty;
-}
-
 svg {
   display: block;
   max-inline-size: 100%;
