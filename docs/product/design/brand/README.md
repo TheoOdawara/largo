@@ -5,7 +5,11 @@
 O nome em Dela Gothic One com o kabuto, o capacete do samurai. As letras já estão convertidas em traçado, então a fonte
 não é carregada. `src/lib/assets/logo.svg` tem as cores dos dois temas.
 
-O ícone do app é o kabuto sobre `#ddf1fa`. Na versão `maskable`, o símbolo ocupa os 80% centrais.
+O ícone do app é o kabuto sobre `#ddf1fa`. Na versão `maskable`, o símbolo cabe no círculo dos 80% centrais, que o
+Android nunca corta. Os arquivos ficam em `static/`, em SVG e WebP. Só o do iPhone, `apple-touch-icon.png`, é PNG, o
+formato que a Apple documenta para ele.
+
+A barra do sistema tem a cor do fundo da página e acompanha o tema escolhido no botão.
 
 ## Samurai
 

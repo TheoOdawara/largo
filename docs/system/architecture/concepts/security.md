@@ -57,6 +57,16 @@ política de conteúdo (CSP) fica em `vite.config.ts`, e os outros cabeçalhos, 
 precise de outra origem abre a exceção na política. Um script escrito dentro da página, como o que aplica o tema, só
 roda com o nonce, um código que muda a cada resposta.
 
+## O que fica no aparelho
+
+Os arquivos do app e as cópias de "Hoje" e "Ajustes", que têm o e-mail do dono. Senha, código e chave do autenticador
+nunca são guardados.
+
+- As cópias são apagadas ao sair e quando o servidor mostra a entrada por falta de sessão. Um aparelho encerrado por
+  "Sair de todos" as apaga no próximo acesso com internet.
+- Uma cópia com mais de 30 dias não abre.
+- Até lá, quem desbloqueia o aparelho sem internet vê as duas telas, sem conseguir mudar nada.
+
 ## Segredos
 
 Cada segredo fica só onde é usado: na Vercel, no Supabase, no GitHub ou na máquina de quem desenvolve. Um valor nunca

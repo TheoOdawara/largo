@@ -39,6 +39,11 @@ instalável que abre sem internet.
 17. **Nome do autenticador novo:** na troca, leva a data depois do e-mail, como `LARGO: dono@exemplo.com (01/01/2027)`.
     Com o mesmo nome, o Microsoft Authenticator oferece gravar o novo por cima do antigo, e quem desistisse da troca
     depois disso ficaria sem entrar. O primeiro acesso não leva data.
+18. **Service worker:** `@vite-pwa/sveltekit`, com o Workbox. Ele guarda os arquivos do app e as telas, e o que é só do
+    LARGO, como apagar as cópias, fica em `src/lib/offline/service-worker.ts`.
+19. **Internet lenta:** depois de 8 segundos sem resposta, o app abre a cópia. O servidor espera até 5 segundos pelo
+    Supabase, e um prazo menor abriria a cópia antes da resposta dele.
+20. **Aviso de instalar:** aparece em "Hoje", depois de entrar, uma vez por aparelho.
 
 ## Comportamento e regras
 
@@ -86,7 +91,7 @@ instalável que abre sem internet.
 
 12. **Sessão completa:** só vale a sessão com senha e código conferidos. O servidor a confere no Supabase a cada pedido.
 13. **Sem sessão completa:** qualquer tela leva à entrada, e qualquer outro pedido recebe 401. Ficam liberados só a
-    entrada, o primeiro acesso, `/api/health` e os arquivos fixos do app. Um endereço novo nasce bloqueado.
+    entrada, o primeiro acesso, `/offline`, `/api/health` e os arquivos fixos do app. Um endereço novo nasce bloqueado.
 14. **Supabase Auth fora do ar:** a tela mostra "Não foi possível conferir seu acesso. Tente de novo em alguns
     instantes." e o botão "Tentar de novo". A sessão é mantida. O servidor espera até 5 segundos, mostra a falha em
     `/login` e, na volta do serviço, abre "Hoje".
@@ -125,24 +130,31 @@ instalável que abre sem internet.
 ### Instalar e abrir offline
 
 27. **Instalação:** no Android e no iOS, o LARGO vai para a tela inicial com o ícone do kabuto e abre em janela própria.
-28. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com a faixa "Sem
-    conexão.". A data de "Hoje" vem do aparelho, e os botões de "Ajustes" ficam desabilitados.
+    "Hoje" avisa uma vez por aparelho: "Instale o LARGO para abrir sem o navegador.". "Instalar" abre a janela do
+    navegador. No iPhone e no iPad, que não têm essa janela, "Ver como" mostra os passos. O aviso não aparece com o app
+    instalado nem sem internet, e o de versão nova vem antes dele.
+28. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com "Sem conexão."
+    embaixo do título. As duas são guardadas assim que o dono entra. A data de "Hoje" vem do aparelho, e os botões de
+    "Ajustes" ficam desabilitados. Com a cópia aberta, o app tenta de novo a cada 30 segundos e se atualiza sozinho
+    quando a internet volta. Um envio sem internet mostra "Sem conexão. Tente de novo quando a internet voltar." e
+    mantém o que foi digitado.
 29. **Prazo offline:** passados 30 dias sem contato com o servidor, ou sem sessão aberta, o app mostra só "Sem conexão.
     Conecte-se à internet para entrar." e o botão "Tentar de novo".
 30. **O que fica no aparelho:** os arquivos do app e as telas de quem entrou. Senha, código e chave do autenticador
-    nunca ficam.
+    nunca ficam. As telas são apagadas quando a entrada aparece por falta de sessão, e ficam quando ela aparece porque
+    o Supabase está fora do ar.
 31. **Versão nova:** o app mostra "Há uma versão nova do LARGO.", com "Atualizar" e "Fechar". A página só recarrega
-    depois do toque em "Atualizar".
+    depois do toque em "Atualizar". O app procura uma versão ao abrir, ao voltar para a frente e a cada hora.
 
 ### Interface
 
-![Entrada, no celular e no computador](sign-in/sign-in.png)
+![Entrada, no celular e no computador](sign-in/sign-in.webp)
 
-![Primeiro acesso, nos dois passos e nos dois temas, e o código da entrada](sign-in/first-access.png)
+![Primeiro acesso, nos dois passos e nos dois temas, e o código da entrada](sign-in/first-access.webp)
 
-![Hoje, antes do primeiro lançamento](sign-in/today.png)
+![Hoje, antes do primeiro lançamento](sign-in/today.webp)
 
-![Ajustes](sign-in/settings.png)
+![Ajustes](sign-in/settings.webp)
 
 | Campo | Tipo | Regra | Mensagem de erro |
 | --- | --- | --- | --- |
@@ -179,6 +191,7 @@ novo."
 | `/settings` | Sessão completa | "Ajustes" |
 | `/login` | Livre | Entrada, nos dois passos |
 | `/setup` | Livre enquanto não há dono | Primeiro acesso |
+| `/offline` | Livre | "Sem conexão.", que o aparelho guarda e abre no lugar de uma tela sem cópia |
 | `/components` | Desenvolvimento e testes | Página de componentes |
 | `GET /api/health` | Livre | Faz duas consultas em paralelo no banco |
 
@@ -406,7 +419,7 @@ Então ele aparece com o ícone do kabuto e abre em janela própria
 ```gherkin
 Dado o dono com a sessão aberta e o aparelho em modo avião
 Quando abre o app instalado
-Então vê "Hoje" com a data do aparelho e a faixa "Sem conexão."
+Então vê "Hoje" com a data do aparelho e "Sem conexão." embaixo do título
 E os botões de "Ajustes" estão desabilitados
 E, depois de 30 dias sem contato com o servidor, vê só "Sem conexão. Conecte-se à internet para entrar."
 ```
@@ -430,4 +443,4 @@ E a página só recarrega depois do toque em "Atualizar"
 | 4 | [#33](https://github.com/TheoOdawara/largo/issues/33) | Construir o design system | Tokens, base, fonte, ícones, marca, tema, componentes, menu e `/components` | Cenários 5, na página de componentes, e 6 | 3 |
 | 5 | [#34](https://github.com/TheoOdawara/largo/issues/34) | Entrar com senha e código | Bloqueio em `hooks.server.ts`, primeiro acesso, entrada, sessão, "Hoje" e "Ajustes" com o botão "Sair" | Cenários 5 e 7 a 14 e, no 15, a volta à entrada. Depois do merge, o dono cria a conta no site e entra pelo celular | 4 |
 | 6 | [#35](https://github.com/TheoOdawara/largo/issues/35) | Trocar senha e autenticador | Os dois diálogos de "Ajustes" e "Sair de todos" | Cenários 5, 16 e 17 e, no 18, a saída dos dois aparelhos. Depois do merge, cada troca funciona no site | 5 |
-| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, faixa "Sem conexão.", limpeza ao sair e aviso de versão nova | Cenários 5, 15 e 18 a 21. Depois do merge, o app abre em modo avião no celular do dono | 6 |
+| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, "Sem conexão." nas telas, limpeza ao sair e aviso de versão nova | Cenários 5, 15 e 18 a 21. Depois do merge, o app abre em modo avião no celular do dono | 6 |

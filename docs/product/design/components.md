@@ -11,11 +11,11 @@ Eles ficam em `src/lib/ui/`, separados por assunto.
 | Seletor | `<label>` e `<select>` | Os mesmos do campo de texto. A lista aberta segue o app onde o navegador permite; nos outros, é a do sistema |
 | Painel | `<section>` | Título e, à direita, total ou ação |
 | Linha de lista | `<li>` | Título e origem à esquerda; à direita, valor e prazo ou um botão discreto. Colunas alinhadas entre os grupos |
-| Cabeçalho da tela | `<header>` | O título da tela e, no celular, o botão de tema |
+| Cabeçalho da tela | `<header>` | O título da tela e, no celular, o botão de tema. Sem internet, "Sem conexão." aparece embaixo do título |
 | Ícone de categoria | `<svg>` | Recebe o ícone e uma das nove [cores de categoria](tokens.md#categorias); o nome sempre acompanha em texto |
 | Barra de progresso | `<progress>` | Normal e acima do limite; o valor sempre acompanha em texto |
 | Aviso | `popover` | No topo. Some após 6 segundos, exceto com o ponteiro ou o foco nele, e a contagem recomeça quando eles saem. Um aviso novo substitui o anterior |
-| Diálogo | `<dialog>` | Fecha com `Esc`, no fundo e em "Cancelar"; o foco volta para o que o abriu, e o conteúdo recomeça vazio. Quando um toque no fundo perderia algo que não volta, como o QR code do autenticador, só `Esc` e "Cancelar" fecham |
+| Diálogo | `<dialog>` | Fecha com `Esc`, no fundo e em "Cancelar"; o foco volta para o que o abriu, e o conteúdo recomeça vazio. Quando um toque no fundo perderia algo que não volta, como o QR code do autenticador, só `Esc` e "Cancelar" fecham. Sem nada a confirmar, tem só um botão, como "Entendi" |
 | Estado da tela | HTML e CSS | Carregando, vazio, erro e sem conexão. Carregando são blocos no lugar do conteúdo; os outros têm ícone, título, uma frase e ação opcional |
 | [Cena](brand/README.md#cena) | HTML e SVG | O samurai, com ou sem texto |
 
@@ -23,7 +23,7 @@ Com um diálogo aberto, a página de fora fica inerte: um aviso não chega ao le
 O que acontece dentro do diálogo é avisado nele mesmo, como "Chave copiada.".
 
 O aviso de versão nova é a exceção ao tempo: diz "Há uma versão nova do LARGO.", tem as ações "Atualizar" e "Fechar" e
-fica até uma delas. Fechado, volta na próxima abertura.
+fica até uma delas. Fechado, volta na próxima abertura. O de instalar também espera a escolha, mas não volta depois dela.
 
 Um item de lista mantém o mesmo elemento ao mudar de lugar, para o foco e a animação o acompanharem.
 

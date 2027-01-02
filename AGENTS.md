@@ -42,6 +42,7 @@ dele, que `pnpm supabase status -o env` mostra em `SECRET_KEY`, e um código de 
 - **Validação:** Zod em tudo que vem de fora: formulário, variável de ambiente, Telegram e resposta da IA.
 - **Telas:** CSS puro, no `<style>` de cada componente, com os tokens do design system. O Bits UI entra só no
   componente que o HTML nativo não resolve.
+- **App instalável:** `@vite-pwa/sveltekit`, com o Workbox, para abrir sem internet e avisar de versão nova.
 - **IA:** Gemini, em um projeto com faturamento ativo.
 - **Ferramentas:** pnpm, ESLint, Stylelint, Prettier, markdownlint, `svelte-check`, Vitest e Playwright.
 
@@ -58,12 +59,15 @@ src/
       server/          gravações e consultas no banco
       installments.ts  um cálculo puro, com o nome do que calcula
       schema.ts        validação com Zod
+    offline/           service worker, cópias das telas e aviso de versão
+    install/           aviso de instalar
     ui/                componentes do design system, em subpastas por assunto
     styles/            tokens e base
     assets/            logo e outros arquivos importados pelas telas
     server/            banco, Gemini, Telegram, arquivos e relógio
   env.ts               variáveis de ambiente
   hooks.server.ts      bloqueio de quem não entrou e resposta de erro
+static/                manifesto e ícones do app instalado
 ```
 
 - O navegador fala só com o SvelteKit. Só o servidor acessa o Supabase.
@@ -91,6 +95,7 @@ src/
 - Um componente novo ou um estado novo entra também em `/components`, que mostra todos no `pnpm dev`. Fora dele, a página
   só abre com `COMPONENTS_PAGE=true`, como nos testes.
 - Texto que vem de fora nunca entra na página por `{@html}`.
+- Imagem nova é SVG ou WebP. PNG só entra onde o formato é exigido, como no `apple-touch-icon`.
 - Os diagramas são feitos no draw.io, exceto os de sequência e de estados, em Mermaid.
 
 ## Testes
@@ -101,6 +106,7 @@ src/
   `.db.test.ts`.
 - **Login:** Playwright, em `e2e/access/`, com um segundo Supabase que o teste liga em outras portas e apaga no fim. A
   conta criada no Supabase local fica intacta. Estes testes rodam um por vez, porque a instância tem um dono só.
+- **Sem internet:** `e2e/access/offline.test.ts`, só no Chromium. Nos outros testes, o service worker fica desligado.
 - **Navegador:** Playwright, em largura de celular, só nos caminhos principais. A página `/components` passa também pelo
   axe, que confere a acessibilidade, em quatro larguras e nos dois temas.
 - O acerto do Gemini é medido à parte, sob comando, porque gasta a cota.
