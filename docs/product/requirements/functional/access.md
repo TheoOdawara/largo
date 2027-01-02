@@ -16,6 +16,8 @@ O sistema deve exigir que o dono se identifique antes de mostrar qualquer dado d
 
 - **FR-ACC-01.1** — Dada uma pessoa não identificada, quando ela abre qualquer endereço da interface, então vê só a tela de entrada.
 - **FR-ACC-01.2** — Dado o dono identificado, quando ele encerra a sessão, então precisa se identificar de novo.
+- **FR-ACC-01.3** — Dado um aparelho com dados guardados, quando o dono encerra a sessão nele, então os dados são apagados. Se houver algo na fila, o LARGO diz antes quantos itens serão perdidos e pede confirmação.
+- **FR-ACC-01.4** — Dado um aparelho com itens na fila, quando a sessão termina por prazo ou por outro aparelho, então a fila fica guardada sem aparecer e é enviada quando o dono se identifica de novo nele.
 
 | Atributo | Valor |
 | --- | --- |

@@ -9,8 +9,8 @@ exatamente como está sem preencher planilha.
 
 ## M1 — Finanças pelo Telegram
 
-O dono registra por texto, foto e voz, corrige e consulta na interface e recebe o fechamento do mês. No GitHub:
-[M1](https://github.com/TheoOdawara/largo/milestone/2).
+O dono registra por texto, foto e voz, corrige e consulta na interface, com ou sem internet, e recebe o fechamento do
+mês. No GitHub: [M1](https://github.com/TheoOdawara/largo/milestone/2).
 
 Os épicos estão na ordem em que são feitos. A cópia de segurança vem logo depois dos primeiros lançamentos, porque o app
 recebe dados reais desde cedo.
@@ -18,11 +18,11 @@ recebe dados reais desde cedo.
 | Épico | Issue | Cobre |
 | --- | --- | --- |
 | Entrar no LARGO | [#19](https://github.com/TheoOdawara/largo/issues/19) | FR-ACC-01, NFR-SEC-05, NFR-INTR-01, NFR-INTR-02, NFR-INTR-03 |
-| Lançar e ver o mês | [#20](https://github.com/TheoOdawara/largo/issues/20) | FR-FIN-01, FR-FIN-02, FR-FIN-03, FR-FIN-05, FR-FIN-09, FR-FIN-10, NFR-PERF-02 |
+| Lançar e ver o mês | [#20](https://github.com/TheoOdawara/largo/issues/20) | FR-FIN-01, FR-FIN-02, FR-FIN-03, FR-FIN-05, FR-FIN-09, FR-FIN-10, FR-FIN-17, FR-FIN-18, NFR-PERF-02 |
 | Cópia de segurança | [#21](https://github.com/TheoOdawara/largo/issues/21) | NFR-REL-03 |
-| Registrar por texto | [#22](https://github.com/TheoOdawara/largo/issues/22) | FR-ACC-02, FR-CHT-01, FR-CHT-04, FR-CHT-05, FR-FIN-04, NFR-REL-01, NFR-REL-02, NFR-SEC-03, NFR-PERF-01 |
+| Registrar por texto | [#22](https://github.com/TheoOdawara/largo/issues/22) | FR-ACC-02, FR-CHT-01, FR-CHT-04, FR-CHT-05, FR-CHT-07, FR-CHT-09, FR-FIN-04, NFR-REL-01, NFR-REL-02, NFR-SEC-03, NFR-PERF-01 |
 | Contas a pagar | [#23](https://github.com/TheoOdawara/largo/issues/23) | FR-FIN-06, FR-FIN-07, FR-NTF-02 |
-| Registrar por foto e voz | [#24](https://github.com/TheoOdawara/largo/issues/24) | FR-CHT-02, FR-CHT-03, FR-FIN-16, NFR-FUNC-01, NFR-SEC-02 |
+| Registrar por foto e voz | [#24](https://github.com/TheoOdawara/largo/issues/24) | FR-CHT-02, FR-CHT-03, FR-CHT-08, FR-FIN-16, NFR-FUNC-01, NFR-SEC-02 |
 | Recorrentes e parcelas | [#25](https://github.com/TheoOdawara/largo/issues/25) | FR-FIN-11, FR-FIN-12, FR-FIN-13 |
 | Limites | [#26](https://github.com/TheoOdawara/largo/issues/26) | FR-FIN-14, FR-NTF-06 |
 | Perguntar e receber o fechamento | [#27](https://github.com/TheoOdawara/largo/issues/27) | FR-CHT-06, FR-NTF-04, FR-NTF-05 |
@@ -43,6 +43,9 @@ Cada requisito aprovado do M1 está em um épico só.
 | [FR-CHT-04](../requirements/functional/chat.md#fr-cht-04) — Avisar o que foi registrado | Registrar por texto | M1 |
 | [FR-CHT-05](../requirements/functional/chat.md#fr-cht-05) — Perguntar o que falta | Registrar por texto | M1 |
 | [FR-CHT-06](../requirements/functional/chat.md#fr-cht-06) — Consultar as finanças | Perguntar e receber o fechamento | M1 |
+| [FR-CHT-07](../requirements/functional/chat.md#fr-cht-07) — Conversar por texto na interface | Registrar por texto | M1 |
+| [FR-CHT-08](../requirements/functional/chat.md#fr-cht-08) — Enviar foto, arquivo e voz pela interface | Registrar por foto e voz | M1 |
+| [FR-CHT-09](../requirements/functional/chat.md#fr-cht-09) — Deixar mensagem na fila | Registrar por texto | M1 |
 | [FR-FIN-01](../requirements/functional/finance.md#fr-fin-01) — Cadastrar contas e cartões | Lançar e ver o mês | M1 |
 | [FR-FIN-02](../requirements/functional/finance.md#fr-fin-02) — Registrar lançamento na interface | Lançar e ver o mês | M1 |
 | [FR-FIN-03](../requirements/functional/finance.md#fr-fin-03) — Corrigir ou excluir lançamento | Lançar e ver o mês | M1 |
@@ -57,6 +60,8 @@ Cada requisito aprovado do M1 está em um épico só.
 | [FR-FIN-13](../requirements/functional/finance.md#fr-fin-13) — Prever os próximos meses | Recorrentes e parcelas | M1 |
 | [FR-FIN-14](../requirements/functional/finance.md#fr-fin-14) — Definir limite por categoria | Limites | M1 |
 | [FR-FIN-16](../requirements/functional/finance.md#fr-fin-16) — Guardar o comprovante | Registrar por foto e voz | M1 |
+| [FR-FIN-17](../requirements/functional/finance.md#fr-fin-17) — Consultar sem internet | Lançar e ver o mês | M1 |
+| [FR-FIN-18](../requirements/functional/finance.md#fr-fin-18) — Mudar lançamentos sem internet | Lançar e ver o mês | M1 |
 | [FR-NTF-02](../requirements/functional/notifications.md#fr-ntf-02) — Lembrar de conta | Contas a pagar | M1 |
 | [FR-NTF-04](../requirements/functional/notifications.md#fr-ntf-04) — Avisar o fechamento do mês | Perguntar e receber o fechamento | M1 |
 | [FR-NTF-05](../requirements/functional/notifications.md#fr-ntf-05) — Avisar mês recalculado | Perguntar e receber o fechamento | M1 |

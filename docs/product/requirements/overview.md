@@ -10,15 +10,15 @@
 ## Ambiente de operação
 
 - Cada pessoa tem a própria instância, com um único usuário.
-- A conversa acontece em um bot do Telegram criado pelo dono.
-- A interface é um site, usado no celular e no computador.
+- A conversa acontece em um bot do Telegram criado pelo dono e na interface.
+- A interface é um site, usado no celular e no computador, com ou sem internet.
 - A instância dorme sem uso e acorda com um acesso, uma mensagem ou o horário de um aviso.
 
 ## Marcos
 
 | Marco | O que o dono passa a ter |
 | --- | --- |
-| M1 | Finanças pelo Telegram: registro por texto, foto e voz, a interface e o fechamento do mês. |
+| M1 | Finanças pelo Telegram e pela interface: registro por texto, foto e voz, uso sem internet e fechamento do mês. |
 | M2 | Bancos conectados, extratos e faturas em arquivo, e investimentos. |
 | M3 | Tasks, Google Agenda e resumo da manhã. |
 | M4 | Canvas, Gmail, Google Drive e GitHub. |
@@ -29,6 +29,7 @@
 | --- | --- |
 | O acesso gratuito aos bancos pelo Pluggy Passport vale para as contas do próprio CPF, em uso pessoal, com até 5 conexões. | [Pluggy Passport](https://www.pluggy.ai/meu-pluggy) |
 | Um bot do Telegram baixa arquivos de até 20 MB, e o Telegram guarda mensagens não recebidas por até 24 horas. | [Telegram Bot API](https://core.telegram.org/bots/api) |
+| No iPhone e no Firefox, um site não envia nada com ele fechado. A fila só sai do aparelho com o LARGO aberto. | [Can I use](https://caniuse.com/background-sync) |
 | O token do Canvas gerado à mão serve só para quem o gerou. Um aplicativo com vários usuários precisa de OAuth. | [Canvas API](https://canvas.wisc.edu/doc/api/file.oauth.html) |
 | O token de um aluno no Canvas expira em até 30 dias. | [Instructure](https://community.canvaslms.com/t5/The-Product-Blog/Strengthening-Security-in-Canvas-Updates-to-User-Access-Token/ba-p/660299) |
 | A Instructure planeja aposentar os tokens gerados à mão, não antes de dezembro de 2027. | [Instructure](https://community.instructure.com/en/instructure/discussion/667667/security-first-api-access-our-plans-to-move-beyond-user-generated-access-tokens) |

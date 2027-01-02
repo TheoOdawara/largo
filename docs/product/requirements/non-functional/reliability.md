@@ -31,7 +31,7 @@ O sistema deve criar os registros de cada mensagem uma única vez.
 
 ### Critérios de aceite
 
-- **NFR-REL-02.1** — Quando a mesma mensagem é entregue 2 ou mais vezes pelo Telegram, existe 1 conjunto de registros.
+- **NFR-REL-02.1** — Quando a mesma mensagem é entregue 2 ou mais vezes, pelo Telegram ou pela interface, existe 1 conjunto de registros.
 
 | Atributo | Valor |
 | --- | --- |

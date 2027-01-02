@@ -8,12 +8,13 @@
 | Conector | Ligação opcional do LARGO com um serviço externo, feita com as credenciais do dono. |
 | Conta | Conta bancária do dono: corrente, poupança ou de pagamento. |
 | Conta a pagar | Cobrança com valor e vencimento. Fica aberta, vencida ou paga. |
-| Conversa | Troca de mensagens entre o dono e o bot do LARGO no Telegram. |
+| Conversa | Troca de mensagens entre o dono e o LARGO, pelo bot do Telegram ou pela interface. |
 | Dados essenciais | O mínimo para gravar um registro, definido na [BR-09](business-rules.md#br-09). |
 | Dono | A pessoa a quem uma instância pertence e o único usuário dela. |
 | Evento | Compromisso com dia e hora, guardado no Google Agenda. |
 | Fatura | Cobrança mensal de um cartão de crédito, com dia de fechamento e de vencimento. |
 | Fechamento | Total ganho, total gasto e resultado de um mês encerrado. |
+| Fila | O que o dono fez sem internet na interface e ainda não saiu do aparelho. |
 | Gasto | Dinheiro que sai e conta no mês pelas [regras de negócio](business-rules.md). |
 | Ganho | Dinheiro que entra e conta no mês pelas [regras de negócio](business-rules.md). |
 | Instância | Uma instalação do LARGO, com um dono, os dados e as chaves dele. |

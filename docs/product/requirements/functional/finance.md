@@ -350,3 +350,50 @@ O sistema deve guardar cada foto ou arquivo recebido junto do registro que ele g
 | Status | approved |
 | Marco | M1 |
 | Desde | v1.0.0 |
+
+<a id="fr-fin-17"></a>
+
+## FR-FIN-17 — Consultar sem internet
+
+> Como dono, quero ver meus lançamentos sem internet, para saber como estou até no metrô.
+
+O sistema deve mostrar, sem internet, os meses guardados no aparelho.
+
+### Critérios de aceite
+
+- **FR-FIN-17.1** — Dado o aparelho sem internet, quando o dono abre o mês atual ou um dos 12 anteriores, então vê os lançamentos e os totais da última conexão, já com o que está na fila.
+- **FR-FIN-17.2** — Dado o aparelho sem internet, quando o dono abre um mês mais antigo, então o LARGO diz que esse mês precisa de internet.
+
+| Atributo | Valor |
+| --- | --- |
+| Justificativa | O dono fica sem internet no dia a dia e quer continuar usando o LARGO. |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Prioridade | Must |
+| Status | approved |
+| Marco | M1 |
+| Desde | v4.0.0 |
+
+<a id="fr-fin-18"></a>
+
+## FR-FIN-18 — Mudar lançamentos sem internet
+
+> Como dono, quero lançar e corrigir sem internet, para não deixar o registro para depois.
+
+O sistema deve permitir ao dono criar, corrigir e excluir lançamentos sem internet.
+
+### Critérios de aceite
+
+- **FR-FIN-18.1** — Dado o aparelho sem internet, quando o dono cria, corrige ou exclui um lançamento, então o mês muda na hora e a mudança aparece como não enviada.
+- **FR-FIN-18.2** — Dada uma fila com mudanças, quando a internet volta com o LARGO aberto, então elas são enviadas sem ação do dono e deixam de aparecer como não enviadas.
+- **FR-FIN-18.3** — Dado um lançamento mudado em dois aparelhos, quando os dois se conectam, então vale a mudança feita por último.
+- **FR-FIN-18.4** — Dada uma mudança enviada mais de uma vez por falha de rede, quando ela chega, então é aplicada uma única vez.
+- **FR-FIN-18.5** — Dada uma mudança que não pode ser aplicada, quando ela é enviada, então o dono é avisado e pode corrigi-la ou descartá-la.
+
+| Atributo | Valor |
+| --- | --- |
+| Justificativa | Um gasto que espera a internet para ser lançado acaba esquecido. |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Prioridade | Must |
+| Status | approved |
+| Marco | M1 |
+| Desde | v4.0.0 |

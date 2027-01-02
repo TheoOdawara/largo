@@ -2,7 +2,7 @@
 
 **Código da área:** `CHT`
 
-O dono fala com o LARGO por um bot do Telegram. Manda texto, voz, foto ou arquivo, e o LARGO transforma a mensagem em registro, responde com o que entendeu e tira dúvidas sobre o que já está guardado.
+O dono fala com o LARGO por um bot do Telegram ou pela interface. Manda texto, voz, foto ou arquivo, e o LARGO transforma a mensagem em registro, responde com o que entendeu e tira dúvidas sobre o que já está guardado.
 
 <a id="fr-cht-01"></a>
 
@@ -138,3 +138,72 @@ O sistema deve responder a perguntas do dono sobre lançamentos, contas a pagar,
 | Status | approved |
 | Marco | M1 |
 | Desde | v1.0.0 |
+
+<a id="fr-cht-07"></a>
+
+## FR-CHT-07 — Conversar por texto na interface
+
+> Como dono, quero escrever para o LARGO dentro da interface, para fazer tudo em um app só.
+
+O sistema deve responder na interface às mensagens de texto que o dono escreve nela.
+
+### Critérios de aceite
+
+- **FR-CHT-07.1** — Dada a interface aberta, quando o dono envia nela uma mensagem de texto, então o resultado é o mesmo que ela teria no Telegram.
+- **FR-CHT-07.2** — Dada uma mensagem enviada pela interface, quando o LARGO responde, então a resposta aparece na interface, e não no Telegram.
+- **FR-CHT-07.3** — Dadas mensagens trocadas no Telegram, quando o dono abre a conversa na interface, então vê só as que trocou nela.
+
+| Atributo | Valor |
+| --- | --- |
+| Justificativa | O dono quer usar um app só e não depender do Telegram para falar com o LARGO. |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Prioridade | Must |
+| Status | approved |
+| Marco | M1 |
+| Desde | v4.0.0 |
+
+<a id="fr-cht-08"></a>
+
+## FR-CHT-08 — Enviar foto, arquivo e voz pela interface
+
+> Como dono, quero mandar foto, arquivo e voz pela interface, para não trocar de app na hora de registrar.
+
+O sistema deve aceitar na conversa da interface fotos, arquivos e mensagens de voz.
+
+### Critérios de aceite
+
+- **FR-CHT-08.1** — Dada a foto ou o PDF de um comprovante, nota ou boleto, quando o dono o envia pela interface, então o resultado é o mesmo que ele teria no Telegram.
+- **FR-CHT-08.2** — Dada uma mensagem de voz gravada na interface, quando o dono a envia, então o resultado é o mesmo que ela teria no Telegram.
+- **FR-CHT-08.3** — Dado o aparelho sem internet, quando o dono envia uma foto, um arquivo ou uma mensagem de voz, então o envio segue o [FR-CHT-09](#fr-cht-09).
+
+| Atributo | Valor |
+| --- | --- |
+| Justificativa | O dono escolheu ter na interface tudo o que a conversa do Telegram aceita. |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Prioridade | Must |
+| Status | approved |
+| Marco | M1 |
+| Desde | v4.0.0 |
+
+<a id="fr-cht-09"></a>
+
+## FR-CHT-09 — Deixar mensagem na fila
+
+> Como dono, quero escrever para o LARGO sem internet, para que ele cuide da mensagem quando a conexão voltar.
+
+O sistema deve guardar a mensagem enviada sem internet pela interface e processá-la quando a internet voltar.
+
+### Critérios de aceite
+
+- **FR-CHT-09.1** — Dado o aparelho sem internet, quando o dono envia uma mensagem, então ela aparece como não enviada, e o dono pode apagá-la antes do envio.
+- **FR-CHT-09.2** — Dada uma fila com mensagens, quando a internet volta com o LARGO aberto, então elas são processadas na ordem em que foram escritas e as respostas aparecem na conversa.
+- **FR-CHT-09.3** — Dada uma mensagem sem data, quando ela sai da fila em outro dia, então o lançamento usa o dia em que ela foi escrita.
+
+| Atributo | Valor |
+| --- | --- |
+| Justificativa | O dono pediu para deixar a mensagem pronta no metrô e não precisar lembrar dela depois. |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Prioridade | Must |
+| Status | approved |
+| Marco | M1 |
+| Desde | v4.0.0 |
