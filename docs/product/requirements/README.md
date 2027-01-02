@@ -1,6 +1,6 @@
 # LARGO — Especificação de Requisitos de Software
 
-**Versão:** 3.0.1 · **Data:** 2026-12-31 · [Changelog](CHANGELOG.md)
+**Versão:** 4.0.0 · **Data:** 2027-01-01 · [Changelog](CHANGELOG.md)
 
 ## Propósito
 
@@ -9,13 +9,13 @@ conta ou a task. O produto substitui uma planilha que falhou porque dependia de 
 
 ## Escopo
 
-- Conversa pelo Telegram, por texto, voz, foto e arquivo.
+- Conversa pelo Telegram e pela interface, por texto, voz, foto e arquivo.
 - Finanças: ganhos, gastos, contas a pagar, recorrentes, parcelas, limites, investimentos e fechamento do mês.
 - Bancos pelo Open Finance, e extratos e faturas em arquivo.
 - Tasks e eventos do Google Agenda.
 - Avisos: resumo da manhã, prazos, fechamento do mês e gastos fora do esperado.
 - Conectores ligados com as chaves do dono: Canvas, Gmail, Google Drive e GitHub.
-- Interface para celular e computador.
+- Interface para celular e computador, que funciona sem internet para consultar, lançar e deixar mensagens.
 
 ## Conteúdo
 
@@ -34,6 +34,9 @@ Não há `permissions.md`: cada instância tem um único papel, o dono, que pode
 | [FR-CHT-04](functional/chat.md#fr-cht-04) | Avisar o que foi registrado | Must | approved | M1 |
 | [FR-CHT-05](functional/chat.md#fr-cht-05) | Perguntar o que falta | Must | approved | M1 |
 | [FR-CHT-06](functional/chat.md#fr-cht-06) | Consultar as finanças | Must | approved | M1 |
+| [FR-CHT-07](functional/chat.md#fr-cht-07) | Conversar por texto na interface | Must | approved | M1 |
+| [FR-CHT-08](functional/chat.md#fr-cht-08) | Enviar foto, arquivo e voz pela interface | Must | approved | M1 |
+| [FR-CHT-09](functional/chat.md#fr-cht-09) | Deixar mensagem na fila | Must | approved | M1 |
 | [FR-FIN-01](functional/finance.md#fr-fin-01) | Cadastrar contas e cartões | Must | approved | M1 |
 | [FR-FIN-02](functional/finance.md#fr-fin-02) | Registrar lançamento na interface | Must | approved | M1 |
 | [FR-FIN-03](functional/finance.md#fr-fin-03) | Corrigir ou excluir lançamento | Must | approved | M1 |
@@ -50,6 +53,8 @@ Não há `permissions.md`: cada instância tem um único papel, o dono, que pode
 | [FR-FIN-14](functional/finance.md#fr-fin-14) | Definir limite por categoria | Must | approved | M1 |
 | [FR-FIN-15](functional/finance.md#fr-fin-15) | Acompanhar investimentos | Must | approved | M2 |
 | [FR-FIN-16](functional/finance.md#fr-fin-16) | Guardar o comprovante | Must | approved | M1 |
+| [FR-FIN-17](functional/finance.md#fr-fin-17) | Consultar sem internet | Must | approved | M1 |
+| [FR-FIN-18](functional/finance.md#fr-fin-18) | Mudar lançamentos sem internet | Must | approved | M1 |
 | [FR-BNK-01](functional/banks.md#fr-bnk-01) | Conectar bancos | Must | approved | M2 |
 | [FR-BNK-02](functional/banks.md#fr-bnk-02) | Atualizar todo dia | Must | approved | M2 |
 | [FR-BNK-03](functional/banks.md#fr-bnk-03) | Trazer o histórico | Must | approved | M2 |

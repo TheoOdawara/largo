@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.0.0] - 2027-01-01
+
+O dono fica sem internet no dia a dia e pediu para continuar usando o LARGO. A conversa também passa a existir na
+interface, e por isso o escopo muda. Pedido na [#39](https://github.com/TheoOdawara/largo/issues/39).
+
+### Added
+
+- `FR-FIN-17` e `FR-FIN-18`: consultar e mudar lançamentos sem internet.
+- `FR-CHT-07`, `FR-CHT-08` e `FR-CHT-09`: conversar pela interface e deixar mensagem na fila.
+- `FR-ACC-01.3` e `FR-ACC-01.4`: o que acontece com os dados e a fila do aparelho quando a sessão termina.
+- "Fila", no glossário, e a restrição do envio com o site fechado, na [visão geral](overview.md).
+
+### Changed
+
+- Escopo, [visão geral](overview.md) e "Conversa", no glossário: a conversa deixa de ser só no Telegram.
+- `NFR-REL-02.1`: vale também para a mensagem enviada pela interface.
+
 ## [3.0.1] - 2026-12-31
 
 A hospedagem escolhida desliga a instância quando ninguém a usa. Nenhum requisito muda.

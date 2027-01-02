@@ -20,6 +20,7 @@ Os limites do Telegram, do Pluggy, do Canvas e do Gemini têm a fonte nas
 | CI vermelho bloqueia só por convenção | Um merge por engano leva o erro à `main`. A publicação repete as verificações e para antes da migração. | M1 |
 | Telegram guarda mensagens não recebidas por até 24 horas | Uma parada maior que isso perde mensagens. | M1 |
 | Bot do Telegram baixa arquivos de até 20 MB | Um arquivo maior não entra pela conversa. | M1 |
+| No iPhone e no Firefox, um site não envia nada com ele fechado | O que está na fila do aparelho só chega ao servidor quando o dono abre o LARGO com internet. | M1 |
 | Gemini usa o conteúdo para melhorar os produtos quando o projeto está sem faturamento ativo | Os dados do dono deixam de cumprir o [requisito do que vai para a IA](../../product/requirements/non-functional/security.md#nfr-sec-03). | M1 |
 | Acesso gratuito do Pluggy limitado ao próprio CPF e a 5 conexões | O sexto banco entra só por extrato em arquivo. | M2 |
 | Pluggy não recebe ações, fundos imobiliários, ETFs nem Tesouro Direto do Bradesco | O total investido fica menor que o real. | M2 |
