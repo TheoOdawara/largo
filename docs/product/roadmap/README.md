@@ -61,7 +61,7 @@ Cada requisito aprovado do M1 está em um épico só.
 | [FR-FIN-14](../requirements/functional/finance.md#fr-fin-14) — Definir limite por categoria | Limites | M1 |
 | [FR-FIN-16](../requirements/functional/finance.md#fr-fin-16) — Guardar o comprovante | Registrar por foto e voz | M1 |
 | [FR-FIN-17](../requirements/functional/finance.md#fr-fin-17) — Consultar sem internet | Lançar e ver o mês | M1 |
-| [FR-FIN-18](../requirements/functional/finance.md#fr-fin-18) — Mudar lançamentos sem internet | Lançar e ver o mês | M1 |
+| [FR-FIN-18](../requirements/functional/finance.md#fr-fin-18) — Lançar e cadastrar sem internet | Lançar e ver o mês | M1 |
 | [FR-NTF-02](../requirements/functional/notifications.md#fr-ntf-02) — Lembrar de conta | Contas a pagar | M1 |
 | [FR-NTF-04](../requirements/functional/notifications.md#fr-ntf-04) — Avisar o fechamento do mês | Perguntar e receber o fechamento | M1 |
 | [FR-NTF-05](../requirements/functional/notifications.md#fr-ntf-05) — Avisar mês recalculado | Perguntar e receber o fechamento | M1 |

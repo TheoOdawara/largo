@@ -36,7 +36,7 @@ Aporte e resgate não são ganho nem gasto. O rendimento aparece só nos investi
 
 ## BR-05 — Estorno
 
-Um estorno abate os gastos da categoria da compra original, no mês em que o estorno conta pela
+Um estorno abate os gastos da categoria que o dono escolher para ele, no mês em que o estorno conta pela
 [BR-01](#br-01). Não é ganho.
 
 <a id="br-06"></a>
@@ -85,7 +85,7 @@ resultado daquele mês é recalculado.
 
 São dados essenciais: de um lançamento, o valor; de uma conta a pagar, o valor e o vencimento; de uma task, o
 título; de um evento, o título, o dia e a hora de início. Sem data informada, um lançamento usa a data do dia;
-sem meio de pagamento, o padrão do dono.
+sem meio de pagamento, o padrão do dono. Um ganho usa dinheiro vivo quando o padrão é um cartão.
 
 A leitura é duvidosa quando um dado essencial está ilegível ou tem mais de um valor possível.
 

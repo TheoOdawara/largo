@@ -10,17 +10,20 @@ Aqui ficam os ganhos, os gastos, as contas a pagar, os limites e os investimento
 
 > Como dono, quero cadastrar minhas contas e cartões, para que cada gasto caia no mês certo.
 
-O sistema deve permitir ao dono cadastrar contas bancárias e cartões de crédito, com os dias de fechamento e de vencimento da fatura de cada cartão.
+O sistema deve permitir ao dono cadastrar, corrigir e arquivar contas bancárias e cartões de crédito, com os dias de fechamento e de vencimento da fatura de cada cartão.
 
 ### Critérios de aceite
 
 - **FR-FIN-01.1** — Dado um cartão com fechamento no dia 25 e vencimento no dia 5, quando há uma compra nele em 20 de janeiro, então ela conta em fevereiro.
-- **FR-FIN-01.2** — Dadas as contas e os cartões cadastrados, quando o dono define um deles como meio de pagamento padrão, então os registros sem meio de pagamento informado o usam.
+- **FR-FIN-01.2** — Dadas as contas e os cartões cadastrados, quando o dono define um deles como meio de pagamento padrão, então os registros sem meio de pagamento informado o usam, pela [BR-09](../business-rules.md#br-09).
+- **FR-FIN-01.3** — Dado um cartão com compras lançadas, quando o dono muda o fechamento ou o vencimento dele, então as compras já lançadas continuam no mês em que estavam.
+- **FR-FIN-01.4** — Dada uma conta ou um cartão com lançamentos, quando o dono o arquiva, então ele deixa de ser oferecido em lançamentos novos e continua nos antigos.
+- **FR-FIN-01.5** — Dada uma conta ou um cartão arquivado, quando o dono o traz de volta, então ele volta a ser oferecido em lançamentos novos.
 
 | Atributo | Valor |
 | --- | --- |
 | Justificativa | A regra [BR-01](../business-rules.md#br-01) depende da fatura de cada cartão. |
-| Origem | Análise do kickoff de 2026-12-31 |
+| Origem | Análise do kickoff de 2026-12-31; pedido de 2027-01-01 ([#47](https://github.com/TheoOdawara/largo/issues/47)) |
 | Prioridade | Must |
 | Status | approved |
 | Marco | M1 |
@@ -30,18 +33,20 @@ O sistema deve permitir ao dono cadastrar contas bancárias e cartões de crédi
 
 ## FR-FIN-02 — Registrar lançamento na interface
 
-> Como dono, quero lançar um ganho ou gasto pela interface, para registrar quando já estou nela.
+> Como dono, quero lançar um ganho, um gasto ou um estorno pela interface, para registrar quando já estou nela.
 
 O sistema deve permitir ao dono criar um lançamento pela interface.
 
 ### Critérios de aceite
 
 - **FR-FIN-02.1** — Dado o formulário com valor, data, categoria e meio de pagamento, quando o dono salva, então o lançamento aparece no mês em que conta.
+- **FR-FIN-02.2** — Dada uma compra no cartão com a fatura calculada, quando o dono escolhe outra fatura, então a compra conta no mês em que vence a fatura escolhida.
+- **FR-FIN-02.3** — Dado um estorno, quando o dono o registra em uma categoria de gasto, então ele abate os gastos dela pela [BR-05](../business-rules.md#br-05).
 
 | Atributo | Valor |
 | --- | --- |
 | Justificativa | A interface controla tudo o que a conversa registra. |
-| Origem | Dono, kickoff de 2026-12-31 |
+| Origem | Dono, kickoff de 2026-12-31; pedido de 2027-01-01 ([#47](https://github.com/TheoOdawara/largo/issues/47)) |
 | Prioridade | Must |
 | Status | approved |
 | Marco | M1 |
@@ -101,12 +106,12 @@ O sistema deve permitir ao dono criar, renomear e unir categorias.
 ### Critérios de aceite
 
 - **FR-FIN-05.1** — Dada uma instância nova, quando o dono abre as categorias, então encontra uma lista inicial em português.
-- **FR-FIN-05.2** — Dadas duas categorias, quando o dono une uma à outra, então os lançamentos das duas passam a uma só.
+- **FR-FIN-05.2** — Dadas duas categorias do mesmo tipo, de gasto ou de ganho, quando o dono une uma à outra, então os lançamentos das duas passam a uma só.
 
 | Atributo | Valor |
 | --- | --- |
 | Justificativa | Os totais por categoria só ajudam quando as categorias fazem sentido para o dono. |
-| Origem | Análise do kickoff de 2026-12-31 |
+| Origem | Análise do kickoff de 2026-12-31; pedido de 2027-01-01 ([#47](https://github.com/TheoOdawara/largo/issues/47)) |
 | Prioridade | Must |
 | Status | approved |
 | Marco | M1 |
@@ -361,13 +366,14 @@ O sistema deve mostrar, sem internet, os meses guardados no aparelho.
 
 ### Critérios de aceite
 
-- **FR-FIN-17.1** — Dado o aparelho sem internet, quando o dono abre o mês atual ou um dos 12 anteriores, então vê os lançamentos e os totais da última conexão, já com o que está na fila.
+- **FR-FIN-17.1** — Dado o aparelho sem internet há menos de 30 dias, quando o dono abre o mês atual ou um dos 12 anteriores, então vê os lançamentos e os totais da última conexão, já com o que está na fila.
 - **FR-FIN-17.2** — Dado o aparelho sem internet, quando o dono abre um mês mais antigo, então o LARGO diz que esse mês precisa de internet.
+- **FR-FIN-17.3** — Dado um aparelho há 30 dias sem falar com a instância, quando o dono abre o LARGO nele, então os dados guardados são apagados e a fila continua guardada.
 
 | Atributo | Valor |
 | --- | --- |
 | Justificativa | O dono fica sem internet no dia a dia e quer continuar usando o LARGO. |
-| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)); pedido de 2027-01-01 ([#47](https://github.com/TheoOdawara/largo/issues/47)) |
 | Prioridade | Must |
 | Status | approved |
 | Marco | M1 |
@@ -375,24 +381,25 @@ O sistema deve mostrar, sem internet, os meses guardados no aparelho.
 
 <a id="fr-fin-18"></a>
 
-## FR-FIN-18 — Mudar lançamentos sem internet
+## FR-FIN-18 — Lançar e cadastrar sem internet
 
 > Como dono, quero lançar e corrigir sem internet, para não deixar o registro para depois.
 
-O sistema deve permitir ao dono criar, corrigir e excluir lançamentos sem internet.
+O sistema deve permitir ao dono mudar lançamentos, categorias, contas e cartões sem internet.
 
 ### Critérios de aceite
 
 - **FR-FIN-18.1** — Dado o aparelho sem internet, quando o dono cria, corrige ou exclui um lançamento, então o mês muda na hora e a mudança aparece como não enviada.
 - **FR-FIN-18.2** — Dada uma fila com mudanças, quando a internet volta com o LARGO aberto, então elas são enviadas sem ação do dono e deixam de aparecer como não enviadas.
-- **FR-FIN-18.3** — Dado um lançamento mudado em dois aparelhos, quando os dois se conectam, então vale a mudança feita por último.
+- **FR-FIN-18.3** — Dado um lançamento, uma categoria, uma conta ou um cartão mudado em dois aparelhos, quando os dois se conectam, então cada dado dele fica com a última mudança feita nesse dado.
 - **FR-FIN-18.4** — Dada uma mudança enviada mais de uma vez por falha de rede, quando ela chega, então é aplicada uma única vez.
 - **FR-FIN-18.5** — Dada uma mudança que não pode ser aplicada, quando ela é enviada, então o dono é avisado e pode corrigi-la ou descartá-la.
+- **FR-FIN-18.6** — Dado o aparelho sem internet, quando o dono cria ou muda uma categoria, uma conta ou um cartão, então a mudança vale na hora nesse aparelho e aparece como não enviada.
 
 | Atributo | Valor |
 | --- | --- |
 | Justificativa | Um gasto que espera a internet para ser lançado acaba esquecido. |
-| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)) |
+| Origem | Dono, pedido de 2026-12-31 ([#39](https://github.com/TheoOdawara/largo/issues/39)); pedido de 2027-01-01 ([#47](https://github.com/TheoOdawara/largo/issues/47)) |
 | Prioridade | Must |
 | Status | approved |
 | Marco | M1 |

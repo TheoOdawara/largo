@@ -3,7 +3,7 @@
 | Termo | Significado |
 | --- | --- |
 | Aporte | Dinheiro que sai de uma conta para um investimento. |
-| Categoria | Assunto de um lançamento, como mercado, transporte ou salário. |
+| Categoria | Assunto de um lançamento, como mercado, transporte ou salário. É de gasto ou de ganho, e o estorno usa as de gasto. |
 | Comprovante | Foto ou arquivo original que gerou um registro: recibo, nota, boleto, extrato ou fatura. |
 | Conector | Ligação opcional do LARGO com um serviço externo, feita com as credenciais do dono. |
 | Conta | Conta bancária do dono: corrente, poupança ou de pagamento. |
@@ -11,6 +11,7 @@
 | Conversa | Troca de mensagens entre o dono e o LARGO, pelo bot do Telegram ou pela interface. |
 | Dados essenciais | O mínimo para gravar um registro, definido na [BR-09](business-rules.md#br-09). |
 | Dono | A pessoa a quem uma instância pertence e o único usuário dela. |
+| Estorno | Dinheiro de uma compra que volta para o dono e abate os gastos, pela [BR-05](business-rules.md#br-05). |
 | Evento | Compromisso com dia e hora, guardado no Google Agenda. |
 | Fatura | Cobrança mensal de um cartão de crédito, com dia de fechamento e de vencimento. |
 | Fechamento | Total ganho, total gasto e resultado de um mês encerrado. |
@@ -19,7 +20,7 @@
 | Ganho | Dinheiro que entra e conta no mês pelas [regras de negócio](business-rules.md). |
 | Instância | Uma instalação do LARGO, com um dono, os dados e as chaves dele. |
 | Interface | O site do LARGO, usado no celular e no computador. |
-| Lançamento | Um ganho ou um gasto registrado. |
+| Lançamento | Um ganho, um gasto ou um estorno registrado. |
 | Limite | Quanto o dono quer gastar por mês em uma categoria. |
 | Meio de pagamento | Conta, cartão ou dinheiro vivo usado em um lançamento. |
 | Movimento | Entrada ou saída informada por um banco ou extrato. |
