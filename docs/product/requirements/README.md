@@ -1,6 +1,6 @@
 # LARGO — Especificação de Requisitos de Software
 
-**Versão:** 4.0.0 · **Data:** 2027-01-01 · [Changelog](CHANGELOG.md)
+**Versão:** 5.0.0 · **Data:** 2027-01-01 · [Changelog](CHANGELOG.md)
 
 ## Propósito
 
@@ -54,7 +54,7 @@ Não há `permissions.md`: cada instância tem um único papel, o dono, que pode
 | [FR-FIN-15](functional/finance.md#fr-fin-15) | Acompanhar investimentos | Must | approved | M2 |
 | [FR-FIN-16](functional/finance.md#fr-fin-16) | Guardar o comprovante | Must | approved | M1 |
 | [FR-FIN-17](functional/finance.md#fr-fin-17) | Consultar sem internet | Must | approved | M1 |
-| [FR-FIN-18](functional/finance.md#fr-fin-18) | Mudar lançamentos sem internet | Must | approved | M1 |
+| [FR-FIN-18](functional/finance.md#fr-fin-18) | Lançar e cadastrar sem internet | Must | approved | M1 |
 | [FR-BNK-01](functional/banks.md#fr-bnk-01) | Conectar bancos | Must | approved | M2 |
 | [FR-BNK-02](functional/banks.md#fr-bnk-02) | Atualizar todo dia | Must | approved | M2 |
 | [FR-BNK-03](functional/banks.md#fr-bnk-03) | Trazer o histórico | Must | approved | M2 |

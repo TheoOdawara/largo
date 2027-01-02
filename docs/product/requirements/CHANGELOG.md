@@ -1,5 +1,28 @@
 # Changelog
 
+## [5.0.0] - 2027-01-01
+
+O desenho de "Lançar e ver o mês" fechou regras que os requisitos não previam ou contradiziam, e o sentido de algumas
+muda. Pedido na [#47](https://github.com/TheoOdawara/largo/issues/47).
+
+### Added
+
+- `FR-FIN-01.3`, `FR-FIN-01.4` e `FR-FIN-01.5`: corrigir, arquivar e trazer de volta contas e cartões.
+- `FR-FIN-02.2` e `FR-FIN-02.3`: trocar a fatura de uma compra e registrar um estorno.
+- `FR-FIN-17.3`: depois de 30 dias sem contato, o aparelho apaga os dados e mantém a fila.
+- `FR-FIN-18.6`: mudar categorias, contas e cartões sem internet.
+- "Estorno", no glossário.
+
+### Changed
+
+- `BR-05`: o estorno abate a categoria que o dono escolher, e não a da compra original.
+- `BR-09` e `FR-FIN-01.2`: um ganho sem meio de pagamento usa dinheiro vivo quando o padrão é um cartão.
+- `FR-FIN-05.2`: só se unem categorias do mesmo tipo.
+- `FR-FIN-17.1`: a consulta sem internet vale por até 30 dias.
+- `FR-FIN-18`: passa a se chamar "Lançar e cadastrar sem internet".
+- `FR-FIN-18.3`: entre dois aparelhos, vale a última mudança de cada dado, e não a do lançamento inteiro.
+- "Lançamento" e "Categoria", no glossário.
+
 ## [4.0.0] - 2027-01-01
 
 O dono fica sem internet no dia a dia e pediu para continuar usando o LARGO. A conversa também passa a existir na
