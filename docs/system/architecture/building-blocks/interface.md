@@ -4,6 +4,10 @@ covers:
   - docs/product/design/**
   - docs/product/requirements/non-functional/interaction-capability.md
   - docs/product/requirements/non-functional/performance-efficiency.md
+  - src/app.html
+  - src/lib/offline/**
+  - src/lib/ui/**
+  - src/routes/(app)/**
 ---
 
 # Interface
@@ -47,7 +51,8 @@ No `pnpm dev`, o service worker não é registrado. Ele é conferido no build, c
 
 - Uma tela nova que deva abrir sem internet entra em `offlineScreens`, em `src/lib/offline/screens.ts`, e desabilita sem
   conexão o que depende do servidor.
-- O SvelteKit compila sozinho um `src/service-worker.ts`, e o build teria dois. O nosso não pode ir para lá.
+- O service worker não pode ficar na raiz de `src/`: o SvelteKit compilaria o arquivo por conta própria, e o build teria
+  dois.
 - Toda função precisa caber em larguras de 360 a 1920 pixels e funcionar só com o teclado, como pede a
   [capacidade de interação](../../../product/requirements/non-functional/interaction-capability.md).
 - A tela do mês tem prazo para abrir no 4G, definido em
