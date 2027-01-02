@@ -21,10 +21,10 @@ A página `/components`, aberta com `pnpm dev`, mostra todos os componentes func
 
 No app, o botão "Largar" das telas se chama "Registrar", e o menu lateral tem a cor dos painéis também no tema escuro.
 
-![Hoje, no celular](screens/today-phone.png)
+![Hoje, no celular](screens/today-phone.webp)
 
-![Hoje, no tema claro](screens/today-light.png)
+![Hoje, no tema claro](screens/today-light.webp)
 
-![Hoje, no tema escuro](screens/today-dark.png)
+![Hoje, no tema escuro](screens/today-dark.webp)
 
-![Contas a pagar, no tema escuro](screens/bills-dark.png)
+![Contas a pagar, no tema escuro](screens/bills-dark.webp)
