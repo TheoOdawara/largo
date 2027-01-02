@@ -8,10 +8,9 @@ import {
   wrongCode,
   wrongSetupCode,
 } from '#lib/access/schema.ts';
-import { verifyCode } from '#lib/access/server/authenticator.ts';
+import { describeAuthenticator, verifyCode } from '#lib/access/server/authenticator.ts';
 import { failWithProblem } from '#lib/access/server/form-problem.ts';
 import { createOwner, hasOwner } from '#lib/access/server/owner.ts';
-import { drawQrCode } from '#lib/access/server/qr-code.ts';
 import { db } from '#lib/server/database/index.ts';
 import type { Actions, PageServerLoad } from './$types';
 
@@ -70,9 +69,4 @@ export const actions: Actions = {
 function isSetupCode(typed: string): boolean {
   const digest = (text: string) => createHash('sha256').update(text).digest();
   return timingSafeEqual(digest(typed), digest(SETUP_CODE));
-}
-
-function describeAuthenticator(uri: string) {
-  const key = new URL(uri).searchParams.get('secret') ?? '';
-  return { uri, key, qrCode: drawQrCode(uri) };
 }

@@ -1,38 +1,56 @@
 <script lang="ts">
   import { enhance } from '$app/forms';
+  import { refreshAll } from '$app/navigation';
   import type { Snippet } from 'svelte';
   import Button from '#lib/ui/Button.svelte';
 
   type Props = {
     action: string;
-    /** O texto do botão que envia. */
-    submit: string;
+    /** O id que um botão de fora usa para enviar, como o do rodapé de um diálogo. */
+    id?: string;
+    /** O texto do botão que envia. Sem ele, o botão fica fora do formulário. */
+    submit?: string;
+    sending?: boolean;
     /** O que deu errado, quando não é de um campo só. */
     message?: string;
+    /** Roda quando o envio dá certo, no lugar de mostrar a resposta na página. */
+    onsuccess?: () => void;
     /** Os campos. */
-    children: Snippet;
+    children?: Snippet;
   };
 
-  let { action, submit, message, children }: Props = $props();
-
-  let sending = $state(false);
+  let {
+    action,
+    id,
+    submit,
+    sending = $bindable(false),
+    message,
+    onsuccess,
+    children,
+  }: Props = $props();
 </script>
 
 <form
+  {id}
   method="post"
   {action}
   novalidate
   {@attach enhance(() => {
     sending = true;
-    return async ({ update }) => {
-      await update({ reset: false });
+    return async ({ result, update }) => {
+      if (result.type === 'success' && onsuccess) {
+        onsuccess();
+        await refreshAll();
+      } else {
+        await update({ reset: false });
+      }
       sending = false;
     };
   })}
 >
-  {@render children()}
+  {@render children?.()}
   <p role="alert">{message}</p>
-  <Button type="submit" disabled={sending}>{submit}</Button>
+  {#if submit}<Button type="submit" disabled={sending}>{submit}</Button>{/if}
 </form>
 
 <style>

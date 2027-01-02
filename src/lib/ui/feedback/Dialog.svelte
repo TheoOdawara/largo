@@ -1,23 +1,53 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import type { HTMLDialogAttributes } from 'svelte/elements';
   import Button from '../Button.svelte';
 
   type Props = {
     /** O botão que abre o diálogo aponta para este id: commandfor={id} command="show-modal". */
     id: string;
     title: string;
-    children: Snippet;
+    /** Uma frase embaixo do título. */
+    text?: string;
+    /** Com `closerequest`, um toque no fundo não fecha: só "Cancelar" e Esc. */
+    closedby?: HTMLDialogAttributes['closedby'];
+    /** Roda depois que o diálogo some da tela. */
+    onclosed?: () => void;
+    children?: Snippet;
     /** O botão que confirma, à direita de "Cancelar". */
     action: Snippet;
   };
 
-  let { id, title, children, action }: Props = $props();
+  let { id, title, text, closedby = 'any', onclosed, children, action }: Props = $props();
+
+  let dialog: HTMLDialogElement;
+  let uses = $state(0);
+
+  export function close() {
+    dialog.close();
+  }
+
+  /** Espera a animação de saída, para o conteúdo não mudar enquanto ainda aparece. */
+  async function reset() {
+    await Promise.allSettled(dialog.getAnimations().map(({ finished }) => finished));
+    uses += 1;
+    onclosed?.();
+  }
 </script>
 
 <!-- O navegador abre, prende o foco, fecha com Esc e no fundo, e devolve o foco a quem abriu. -->
-<dialog {id} closedby="any" aria-labelledby="{id}-title">
+<dialog
+  {id}
+  {closedby}
+  aria-labelledby="{id}-title"
+  aria-describedby={text ? `${id}-text` : undefined}
+  bind:this={dialog}
+  onclose={reset}
+>
   <h2 id="{id}-title">{title}</h2>
-  {@render children()}
+  {#if text}<p id="{id}-text">{text}</p>{/if}
+  <!-- A cada uso, o conteúdo recomeça vazio. -->
+  {#key uses}{@render children?.()}{/key}
   <footer>
     <Button variant="quiet" commandfor={id} command="close">Cancelar</Button>
     {@render action()}
@@ -59,6 +89,11 @@
     &::backdrop {
       background: var(--color-backdrop);
     }
+  }
+
+  p {
+    color: var(--color-text-muted);
+    text-wrap: balance;
   }
 
   footer {

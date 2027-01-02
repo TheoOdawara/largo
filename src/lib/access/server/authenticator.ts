@@ -1,6 +1,15 @@
 import { callAuth, type AuthClient } from './auth-client.ts';
+import { drawQrCode } from './qr-code.ts';
 
 const REFUSALS = ['mfa_verification_failed', 'mfa_challenge_expired'];
+
+/** O que a tela mostra de um autenticador ainda não confirmado. */
+export type Authenticator = ReturnType<typeof describeAuthenticator>;
+
+export function describeAuthenticator(uri: string) {
+  const key = new URL(uri).searchParams.get('secret') ?? '';
+  return { uri, key, qrCode: drawQrCode(uri) };
+}
 
 /**
  * Confere o código do autenticador do usuário que entrou com a senha. Um código certo completa a

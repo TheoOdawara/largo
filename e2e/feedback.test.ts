@@ -5,7 +5,7 @@ test('o aviso some em 6 segundos, mas espera o ponteiro sair', async ({ page }) 
   await page.clock.install();
   await page.goto('/components');
   await page.getByRole('button', { name: 'Mostrar aviso', exact: true }).click();
-  const toast = page.getByText('Chave copiada.');
+  const toast = page.getByText('Senha trocada.');
   await expect(toast).toBeVisible();
 
   await toast.hover();
@@ -60,4 +60,24 @@ test('o diálogo fecha em "Cancelar" e no fundo', async ({ page }) => {
   await expect(dialog).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(dialog).toBeHidden();
+});
+
+test('o diálogo que pede código só fecha em "Cancelar" e Esc, e reabre vazio', async ({ page }) => {
+  await page.goto('/components');
+  const opener = page.getByRole('button', { name: 'Digitar o código' });
+  const dialog = page.getByRole('dialog', { name: 'Digitar o código' });
+  const code = dialog.getByLabel('Código do diálogo');
+
+  await opener.press('Enter');
+  await code.fill('482913');
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeVisible();
+  await expect(code).toHaveValue('482913');
+
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+
+  await opener.click();
+  await expect(code).toHaveValue('');
 });

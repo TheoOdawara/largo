@@ -3,6 +3,7 @@
   import Dialog from '#lib/ui/feedback/Dialog.svelte';
   import ScreenState from '#lib/ui/feedback/ScreenState.svelte';
   import { showToast } from '#lib/ui/feedback/toast.svelte.ts';
+  import TextField from '#lib/ui/form/TextField.svelte';
   import Panel from '#lib/ui/list/Panel.svelte';
 
   const showUpdate = () =>
@@ -11,14 +12,29 @@
 
 <Panel title="Aviso e diálogo">
   <div>
-    <Button onclick={() => showToast('Chave copiada.')}>Mostrar aviso</Button>
+    <Button onclick={() => showToast('Senha trocada.')}>Mostrar aviso</Button>
     <Button variant="quiet" onclick={showUpdate}>Mostrar aviso com ação</Button>
     <Button variant="danger" commandfor="sign-out" command="show-modal">Sair de todos</Button>
+    <Button variant="quiet" commandfor="code" command="show-modal">Digitar o código</Button>
   </div>
-  <Dialog id="sign-out" title="Sair de todos os aparelhos?">
-    <p>Você vai precisar entrar de novo em cada um.</p>
+  <Dialog
+    id="sign-out"
+    title="Sair de todos os aparelhos?"
+    text="Você vai precisar entrar de novo em cada um."
+  >
     {#snippet action()}
       <Button commandfor="sign-out" command="close">Sair de todos</Button>
+    {/snippet}
+  </Dialog>
+  <Dialog
+    id="code"
+    title="Digitar o código"
+    text="Um toque no fundo não fecha este diálogo."
+    closedby="closerequest"
+  >
+    <TextField label="Código do diálogo" variant="code" />
+    {#snippet action()}
+      <Button commandfor="code" command="close">Concluir</Button>
     {/snippet}
   </Dialog>
 </Panel>
