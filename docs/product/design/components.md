@@ -15,9 +15,12 @@ Eles ficam em `src/lib/ui/`, separados por assunto.
 | Ícone de categoria | `<svg>` | Recebe o ícone e uma das nove [cores de categoria](tokens.md#categorias); o nome sempre acompanha em texto |
 | Barra de progresso | `<progress>` | Normal e acima do limite; o valor sempre acompanha em texto |
 | Aviso | `popover` | No topo. Some após 6 segundos, exceto com o ponteiro ou o foco nele, e a contagem recomeça quando eles saem. Um aviso novo substitui o anterior |
-| Diálogo | `<dialog>` | Fecha com `Esc`, no fundo e em "Cancelar"; o foco volta para o que o abriu |
+| Diálogo | `<dialog>` | Fecha com `Esc`, no fundo e em "Cancelar"; o foco volta para o que o abriu, e o conteúdo recomeça vazio. Quando um toque no fundo perderia algo que não volta, como o QR code do autenticador, só `Esc` e "Cancelar" fecham |
 | Estado da tela | HTML e CSS | Carregando, vazio, erro e sem conexão. Carregando são blocos no lugar do conteúdo; os outros têm ícone, título, uma frase e ação opcional |
 | [Cena](brand/README.md#cena) | HTML e SVG | O samurai, com ou sem texto |
+
+Com um diálogo aberto, a página de fora fica inerte: um aviso não chega ao leitor de tela, e tocar nele fecha o diálogo.
+O que acontece dentro do diálogo é avisado nele mesmo, como "Chave copiada.".
 
 O aviso de versão nova é a exceção ao tempo: diz "Há uma versão nova do LARGO.", tem as ações "Atualizar" e "Fechar" e
 fica até uma delas. Fechado, volta na próxima abertura.

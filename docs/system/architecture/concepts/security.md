@@ -20,6 +20,8 @@ Os critérios estão nos requisitos de [segurança](../../../product/requirement
 - **Primeiro acesso:** só quem tem o código de instalação cria a conta, e só enquanto a instância não tem dono. Se o
   banco não responder, o primeiro acesso não abre.
 - **Tentativas:** o Supabase limita as tentativas pelo endereço IP de quem tenta, que o servidor repassa.
+- **Trocas:** trocar a senha ou o autenticador pede a senha atual e encerra a sessão dos outros aparelhos. O
+  autenticador antigo só sai depois que o novo gera um código válido. Se restarem dois, a entrada aceita só o mais novo.
 - **Login fora do ar:** ninguém entra, e a sessão de quem já tinha entrado é mantida.
 - **Telegram:** o endereço confere o segredo combinado com o Telegram e aceita só a conta que o dono vinculou.
 - **Agendador:** o endereço confere um segredo próprio e recusa quem não o tem.

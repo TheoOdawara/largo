@@ -36,6 +36,9 @@ instalável que abre sem internet.
 15. **QR code desenhado no servidor:** a imagem do Supabase tem 406 KB e obrigaria a afrouxar a política de conteúdo. O
     desenho próprio tem 12 KB.
 16. **Testes do login:** usam um segundo Supabase local, para não apagar a conta de quem desenvolve.
+17. **Nome do autenticador novo:** na troca, leva a data depois do e-mail, como `LARGO: dono@exemplo.com (01/01/2027)`.
+    Com o mesmo nome, o Microsoft Authenticator oferece gravar o novo por cima do antigo, e quem desistisse da troca
+    depois disso ficaria sem entrar. O primeiro acesso não leva data.
 
 ## Comportamento e regras
 
@@ -109,23 +112,26 @@ instalável que abre sem internet.
 
 ### Ajustes
 
-22. **Trocar a senha:** pede a atual e a nova, e encerra a sessão dos outros aparelhos.
+22. **Trocar a senha:** pede a atual e a nova, que precisa ser diferente, e encerra a sessão dos outros aparelhos.
 23. **Trocar o autenticador:** pede a senha e mostra um QR code novo. O antigo só sai depois que o novo gera um código
-    válido, e a troca encerra a sessão dos outros aparelhos.
+    válido, e a troca encerra a sessão dos outros aparelhos. Se o Supabase cair depois de aceitar o código, "Concluir"
+    de novo termina a troca, e a entrada já pede o código do novo.
 24. **Sair:** encerra a sessão deste aparelho e apaga o que o LARGO guardou nele para abrir offline.
 25. **Sair de todos:** depois de uma confirmação, encerra todas as sessões, inclusive a deste aparelho. Cada um dos
     outros volta à entrada, e apaga o que guardou, no próximo acesso com internet.
+26. **Fechar um diálogo:** apaga o que foi digitado, e a troca do autenticador recomeça pela senha. Com o QR code na
+    tela, um toque no fundo não fecha o diálogo.
 
 ### Instalar e abrir offline
 
-26. **Instalação:** no Android e no iOS, o LARGO vai para a tela inicial com o ícone do kabuto e abre em janela própria.
-27. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com a faixa "Sem
+27. **Instalação:** no Android e no iOS, o LARGO vai para a tela inicial com o ícone do kabuto e abre em janela própria.
+28. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com a faixa "Sem
     conexão.". A data de "Hoje" vem do aparelho, e os botões de "Ajustes" ficam desabilitados.
-28. **Prazo offline:** passados 30 dias sem contato com o servidor, ou sem sessão aberta, o app mostra só "Sem conexão.
+29. **Prazo offline:** passados 30 dias sem contato com o servidor, ou sem sessão aberta, o app mostra só "Sem conexão.
     Conecte-se à internet para entrar." e o botão "Tentar de novo".
-29. **O que fica no aparelho:** os arquivos do app e as telas de quem entrou. Senha, código e chave do autenticador
+30. **O que fica no aparelho:** os arquivos do app e as telas de quem entrou. Senha, código e chave do autenticador
     nunca ficam.
-30. **Versão nova:** o app mostra "Há uma versão nova do LARGO.", com "Atualizar" e "Fechar". A página só recarrega
+31. **Versão nova:** o app mostra "Há uma versão nova do LARGO.", com "Atualizar" e "Fechar". A página só recarrega
     depois do toque em "Atualizar".
 
 ### Interface
@@ -144,6 +150,7 @@ instalável que abre sem internet.
 | E-mail | `email` | E-mail válido | "Digite um e-mail válido." |
 | Senha, na entrada | `password` | Obrigatória | "Digite a senha." |
 | Senha nova | `password` | De 12 a 72 caracteres, sem exigir símbolo ou número | "A senha precisa ter de 12 a 72 caracteres." |
+| Senha nova, na troca | `password` | A mesma, e diferente da atual | A mesma, ou "A senha nova precisa ser diferente da atual." |
 | Código | 6 números | Aceita colar e o preenchimento automático | "Código incorreto ou vencido. Digite o que aparece agora." |
 
 Todos são obrigatórios. O e-mail e a senha aceitam o gerenciador de senhas do aparelho.
@@ -154,10 +161,10 @@ Todos são obrigatórios. O e-mail e a senha aceitam o gerenciador de senhas do 
 | "Entrar" | Confere o código e abre "Hoje" | A do campo |
 | "Voltar" | Descarta a senha conferida e volta ao primeiro passo | |
 | "Continuar", no primeiro acesso | Cria a conta e mostra o QR code | As dos campos |
-| "Copiar a chave" | Copia a chave do autenticador | Certo: "Chave copiada." |
+| "Copiar a chave" | Copia a chave do autenticador | Certo: "Chave copiada.", ao lado do botão |
 | "Concluir" | Confirma o autenticador | A do campo |
-| "Trocar", na senha | Abre um diálogo com a senha atual e a nova | Certo: "Senha trocada." · Erro: "Senha atual incorreta." |
-| "Trocar", no autenticador | Abre um diálogo com a senha e depois o QR code | Certo: "Autenticador trocado." · Erro: "Senha incorreta." |
+| "Trocar", na senha | Abre um diálogo com a senha atual, a nova e o botão "Trocar" | Certo: "Senha trocada." · Erro: "Senha atual incorreta." |
+| "Trocar", no autenticador | Abre um diálogo com a senha e "Continuar" e, depois, o QR code e "Concluir" | Certo: "Autenticador trocado." · Erro: "Senha incorreta." |
 | "Sair" | Encerra a sessão e volta à entrada | |
 | "Sair de todos" | Pede confirmação: "Sair de todos os aparelhos? Você vai precisar entrar de novo em cada um." | |
 
