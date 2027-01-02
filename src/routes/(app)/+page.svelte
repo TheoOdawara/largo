@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { connection } from '#lib/offline/connection.svelte.ts';
   import Scene from '#lib/ui/brand/Scene.svelte';
   import PageHeader from '#lib/ui/PageHeader.svelte';
   import type { PageProps } from './$types';
@@ -20,7 +21,7 @@
   <title>Hoje · LARGO</title>
 </svelte:head>
 
-<PageHeader title={today} />
+<PageHeader title={today} offline={connection.offline} />
 <div>
   <Scene>
     <h2>Nada por aqui ainda</h2>

@@ -218,15 +218,24 @@ importers:
       '@types/pg':
         specifier: 8.23.1
         version: 8.23.1
+      '@unplugin-pwa/core':
+        specifier: 0.0.10
+        version: 0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
       '@vercel/functions':
         specifier: 4.0.10
         version: 4.0.10
+      '@vite-pwa/sveltekit':
+        specifier: 2.0.6
+        version: 2.0.6(@sveltejs/kit@3.7.1(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)))(svelte@5.64.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)))(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@vite-pwa/workbox-swkit':
+        specifier: 8.0.15
+        version: 8.0.15
       drizzle-kit:
         specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7))
       drizzle-orm:
         specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7)
+        version: 1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
       eslint:
         specifier: 10.17.0
         version: 10.17.0
@@ -733,6 +742,9 @@ packages:
   '@types/pg@8.23.1':
     resolution: {integrity: sha512-fKVHpikPdg4GKks3JuLEhvwSyvwzF23hnabPy6DD8ljVbC7+6J5dQzdv4arV6jqq57djnMgs1HKBxX4P8aBI3A==}
 
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
+
   '@types/unist@2.0.11':
     resolution: {integrity: sha512-CmBKiL6NNo/OqgmMn95Fk9Whlp2mtvIv+KNpQKN2F4SjvrEesubTRWGYSg+BnWZOnlCaSTU1sMpsBOzgbYhnsA==}
 
@@ -810,6 +822,43 @@ packages:
     resolution: {integrity: sha512-rmJt+BMiZnms8Ls0gQtBnNP9C9+KRxe7AVk5lViNjLu68I6uPQxstQABSA2RbGSOXbZWJvOISfIzYq0sSly2+g==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
+  '@unplugin-pwa/core@0.0.10':
+    resolution: {integrity: sha512-+bqxosog5ipFHoOV6MDlFxRaBEGruOHsNWkd5d+q9GK136drkftn/N5/Xey1SVey+YfLn/EU3ejjBf30nb0yjA==}
+    engines: {node: '>=22.14.0'}
+    peerDependencies:
+      '@vite-pwa/assets-generator': ^1.0.0 || ^2.0.0
+      rolldown: ^1.0.0-0
+      vite: ^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      '@vite-pwa/assets-generator':
+        optional: true
+      rolldown:
+        optional: true
+      vite:
+        optional: true
+
+  '@unplugin-pwa/inspector@0.0.10':
+    resolution: {integrity: sha512-XV+QfjBc2U5AnVZPIS+X8ZpvAS3OgMhtWnmGYix+7wv+uwme0ERAefK8HQy+4vNZzgd5Zz4f0C3uKpW0Pyi2hA==}
+    engines: {node: '>=22.14.0'}
+
+  '@unplugin-pwa/vite@0.0.10':
+    resolution: {integrity: sha512-PNWJp7q82z55hOsmCatLXzHZmewwm+qJgDVgRe2nRwvwUukGLSjwYROhL8ZyBj8CeOcQDZoQDw9aZjdoHu12ZA==}
+    engines: {node: '>=22.14.0'}
+    peerDependencies:
+      '@vite-pwa/assets-generator': ^1.0.0 || ^2.0.0
+      magicast: ^0.5.0
+      rolldown: ^1.0.0-0
+      vite: ^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+    peerDependenciesMeta:
+      '@vite-pwa/assets-generator':
+        optional: true
+      magicast:
+        optional: true
+      rolldown:
+        optional: true
+      vite:
+        optional: true
+
   '@vercel/cli-config@0.6.6':
     resolution: {integrity: sha512-0EThHc5czDZUj0b4Bs4x3kKFjYwFVhn+F8Una27b34AZAkRnUiS46+d6/gfqjXQuUUoiLqXKitVEVtbHeNtubg==}
 
@@ -837,6 +886,49 @@ packages:
   '@vercel/oidc@6.0.10':
     resolution: {integrity: sha512-WaxtP1mzQ02U7ltq3U/8HGZw7Aj4rfw/ecgLK5OD8oUv0qzqCYEs8aLWjSR75TO6vlFSQ92zGp4IB8KF3DsIBA==}
     engines: {node: '>= 22'}
+
+  '@vite-pwa/sveltekit@2.0.6':
+    resolution: {integrity: sha512-iU8qnH0LiuIfvH0ybwp8MD3nINkFdpCB70s+C8E+8EP72kQXmId1eX2w2lkMnlLAhN8JiRcas9fq92SksQnt8A==}
+    engines: {node: '>=22.14.0'}
+    peerDependencies:
+      '@sveltejs/kit': ^1.3.1 || ^2.0.1 || ^3.0.0
+      '@vite-pwa/assets-generator': ^1.0.0 || ^2.0.0
+      magicast: ^0.5.0
+      rolldown: ^1.0.0-0
+    peerDependenciesMeta:
+      '@vite-pwa/assets-generator':
+        optional: true
+      magicast:
+        optional: true
+      rolldown:
+        optional: true
+
+  '@vite-pwa/workbox-build@8.0.15':
+    resolution: {integrity: sha512-4CjOeJ8RjHokAAss20ilrjDXlA3mFgKEXY1YEp2jCWJ81ebakZx8fpwY0TUHwe4GCHTHdeobyB8ACseLL6RtDA==}
+    engines: {node: '>=22.14.0'}
+    peerDependencies:
+      '@rspack/core': ^1.0.0 || ^2.0.0
+      magicast: ^0.5.0
+      rolldown: ^1.0.0-0
+      vite: ^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
+      webpack: ^5.91.0
+    peerDependenciesMeta:
+      '@rspack/core':
+        optional: true
+      magicast:
+        optional: true
+      rolldown:
+        optional: true
+      vite:
+        optional: true
+      webpack:
+        optional: true
+
+  '@vite-pwa/workbox-swkit@8.0.15':
+    resolution: {integrity: sha512-AunMF5+ye+tMiqTqektZcSHPcV0MXw7VeY/xXOiQ54fNxSWg17USW4BY8aj16Xxlz24QBIHl759xxLhkY1K/aA==}
+
+  '@vite-pwa/workbox-window@8.0.15':
+    resolution: {integrity: sha512-iA3z/yl3Jp1EXKmeLEg/KjyTdm6ZQZEM7YTI72lQv4ImuDlz7cGUu06Kafm7Un3/Pggci+RMrVwGZxoq9jkm4g==}
 
   '@vitest/mocker@5.1.2':
     resolution: {integrity: sha512-UGc97wUIy0Ji2+9GxzHEJiOhiwkaukgE7VYcUNnjpX3sWnwQ8XogmNXX4WyOukxYgKb8Nh2XFa7KId0ZjpmVhQ==}
@@ -1379,6 +1471,9 @@ packages:
     resolution: {integrity: sha512-o5cIFPKDvcNbz8gjVfiguXhjnByXuEPLT3c39hsxD59sLA/6odMTRQNT2DFskAo/i8URfwLZfnqJG1xjVCBi+Q==}
     engines: {node: '>=22.18'}
 
+  hookable@6.1.2:
+    resolution: {integrity: sha512-+abwxtiEA52GCVIsQqut3S/uKTbUwYIp4Pe/vv+6py5XiXBCqMZHg6pA6Y5qhgLSEys0/cYuPbO0z1QFj5ZCmg==}
+
   hookified@1.15.1:
     resolution: {integrity: sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg==}
 
@@ -1400,6 +1495,9 @@ packages:
   iceberg-js@0.8.1:
     resolution: {integrity: sha512-1dhVQZXhcHje7798IVM+xoo/1ZdVfzOMIc8/rgVSijRK38EDqOJoGula9N/8ZI5RD8QTxNQtK/Gozpr+qUqRRA==}
     engines: {node: '>=20.0.0'}
+
+  idb@8.0.4:
+    resolution: {integrity: sha512-jd0ITCrN+Zah4J7R/Z2jnR3W7A4BXDAjmo62MwWuSjxCiueUAf7X5rbodEdidWzeknwXHmLpdZkoiiCppNi30Q==}
 
   ignore@5.3.2:
     resolution: {integrity: sha512-hsBTNUqQTDwkWtcdYI2i06Y/nUBEsNEDJKjWdigLvegy8kDuJAS8uRlpkkcQpyEXL0Z/pjDy5HBmMjRCJ2gq+g==}
@@ -1937,6 +2035,10 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
+  proper-tags@2.0.2:
+    resolution: {integrity: sha512-rpgQb3JC9uWAogm9J3G6heeg7n/Gq82GZKaFt080JPVbydKvGW6ECj9Ui1a6taTFv9Oa+dq9GMhHeOJyxxaURA==}
+    engines: {node: '>=12.0.0'}
+
   punycode.js@2.3.1:
     resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
     engines: {node: '>=6'}
@@ -1984,6 +2086,10 @@ packages:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
+
+  serialize-javascript@7.1.7:
+    resolution: {integrity: sha512-1UgUFZEUwMlyfcBUsxdfjTLgmoOP0WRIdmcMUbolVmy/SuL85kt1KUaz2TepFLrG+May/bOCEae8Cm8zq4RtAQ==}
+    engines: {node: '>=20.0.0'}
 
   shebang-command@2.0.0:
     resolution: {integrity: sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==}
@@ -2140,6 +2246,18 @@ packages:
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
+
+  valibot@1.6.0:
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  verkit@0.5.0:
+    resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
+    engines: {node: '>=18.12.0'}
 
   vite@8.4.6:
     resolution: {integrity: sha512-b1z0zEJbkB03Zew5iB1JBhEDjfukt/W8pSMyfe+nkXt6H5Etws8QMNrupnu2+sbvy8zwHmW7He47DrYXSgpdAw==}
@@ -2643,6 +2761,8 @@ snapshots:
       pg-protocol: 1.16.1
       pg-types: 2.2.0
 
+  '@types/trusted-types@2.0.7': {}
+
   '@types/unist@2.0.11': {}
 
   '@typescript-eslint/eslint-plugin@8.79.0(@typescript-eslint/parser@8.79.0(eslint@10.17.0)(typescript@6.0.3))(eslint@10.17.0)(typescript@6.0.3)':
@@ -2742,6 +2862,38 @@ snapshots:
       '@typescript-eslint/types': 8.79.0
       eslint-visitor-keys: 5.0.1
 
+  '@unplugin-pwa/core@0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))':
+    dependencies:
+      '@vite-pwa/workbox-build': 8.0.15(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@vite-pwa/workbox-window': 8.0.15
+      hookable: 6.1.2
+    optionalDependencies:
+      rolldown: 1.6.0
+      vite: 8.4.6(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - magicast
+      - typescript
+      - webpack
+
+  '@unplugin-pwa/inspector@0.0.10': {}
+
+  '@unplugin-pwa/vite@0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))':
+    dependencies:
+      '@rolldown/pluginutils': 1.1.2
+      '@unplugin-pwa/core': 0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@unplugin-pwa/inspector': 0.0.10
+      '@vite-pwa/workbox-build': 8.0.15(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+    optionalDependencies:
+      rolldown: 1.6.0
+      vite: 8.4.6(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - typescript
+      - webpack
+
   '@vercel/cli-config@0.6.6':
     dependencies:
       xdg-app-paths: 5.1.0
@@ -2778,6 +2930,49 @@ snapshots:
     dependencies:
       '@vercel/cli-config': 0.6.6
       '@vercel/cli-exec': 2.0.4
+
+  '@vite-pwa/sveltekit@2.0.6(@sveltejs/kit@3.7.1(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)))(svelte@5.64.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12)))(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))':
+    dependencies:
+      '@sveltejs/kit': 3.7.1(@sveltejs/vite-plugin-svelte@7.4.0(svelte@5.64.0(@typescript-eslint/types@8.79.0))(vite@8.4.6(@types/node@26.6.12)))(svelte@5.64.0(@typescript-eslint/types@8.79.0))(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@unplugin-pwa/core': 0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@unplugin-pwa/inspector': 0.0.10
+      '@unplugin-pwa/vite': 0.0.10(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@vite-pwa/workbox-build': 8.0.15(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+      verkit: 0.5.0
+    optionalDependencies:
+      rolldown: 1.6.0
+    transitivePeerDependencies:
+      - '@rspack/core'
+      - typescript
+      - vite
+      - webpack
+
+  '@vite-pwa/workbox-build@8.0.15(rolldown@1.6.0)(typescript@6.0.3)(vite@8.4.6(@types/node@26.6.12))':
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@vite-pwa/workbox-swkit': 8.0.15
+      '@vite-pwa/workbox-window': 8.0.15
+      magic-string: 1.5.4
+      proper-tags: 2.0.2
+      serialize-javascript: 7.1.7
+      tinyglobby: 0.2.17
+      valibot: 1.6.0(typescript@6.0.3)
+      verkit: 0.5.0
+    optionalDependencies:
+      rolldown: 1.6.0
+      vite: 8.4.6(@types/node@26.6.12)
+    transitivePeerDependencies:
+      - typescript
+
+  '@vite-pwa/workbox-swkit@8.0.15':
+    dependencies:
+      idb: 8.0.4
+
+  '@vite-pwa/workbox-window@8.0.15':
+    dependencies:
+      '@types/trusted-types': 2.0.7
 
   '@vitest/mocker@5.1.2(vite@8.4.6(@types/node@26.6.12))':
     dependencies:
@@ -2921,14 +3116,15 @@ snapshots:
       domelementtype: 2.3.0
       domhandler: 5.0.3
 
-  drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7)):
+  drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)):
     optionalDependencies:
-      drizzle-orm: 1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7)
+      drizzle-orm: 1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7)
 
-  drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(valibot@1.6.0(typescript@6.0.3))(zod@4.6.7):
     optionalDependencies:
       '@types/pg': 8.23.1
       pg: 8.23.1
+      valibot: 1.6.0(typescript@6.0.3)
       zod: 4.6.7
 
   entities@4.5.0: {}
@@ -3156,6 +3352,8 @@ snapshots:
     dependencies:
       hookified: 3.3.1
 
+  hookable@6.1.2: {}
+
   hookified@1.15.1: {}
 
   hookified@3.3.1: {}
@@ -3177,6 +3375,8 @@ snapshots:
   human-signals@2.1.0: {}
 
   iceberg-js@0.8.1: {}
+
+  idb@8.0.4: {}
 
   ignore@5.3.2: {}
 
@@ -3738,6 +3938,8 @@ snapshots:
 
   prettier@3.10.3: {}
 
+  proper-tags@2.0.2: {}
+
   punycode.js@2.3.1: {}
 
   punycode@2.3.1: {}
@@ -3787,6 +3989,8 @@ snapshots:
       mri: 1.2.0
 
   semver@7.8.6: {}
+
+  serialize-javascript@7.1.7: {}
 
   shebang-command@2.0.0:
     dependencies:
@@ -3971,6 +4175,12 @@ snapshots:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
+
+  valibot@1.6.0(typescript@6.0.3):
+    optionalDependencies:
+      typescript: 6.0.3
+
+  verkit@0.5.0: {}
 
   vite@8.4.6(@types/node@26.6.12):
     dependencies:

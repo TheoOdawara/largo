@@ -2,6 +2,7 @@
   import { enhance } from '$app/forms';
   import { refreshAll } from '$app/navigation';
   import type { Snippet } from 'svelte';
+  import { isUnsent, SUBMIT_OFFLINE } from '#lib/offline/submit.ts';
   import Button from '#lib/ui/Button.svelte';
 
   type Props = {
@@ -28,6 +29,8 @@
     onsuccess,
     children,
   }: Props = $props();
+
+  let unsent = $state(false);
 </script>
 
 <form
@@ -38,10 +41,12 @@
   {@attach enhance(() => {
     sending = true;
     return async ({ result, update }) => {
+      // Sem internet, a tela fica como está, com o que foi digitado.
+      unsent = isUnsent(result);
       if (result.type === 'success' && onsuccess) {
         onsuccess();
         await refreshAll();
-      } else {
+      } else if (!unsent) {
         await update({ reset: false });
       }
       sending = false;
@@ -49,7 +54,7 @@
   })}
 >
   {@render children?.()}
-  <p role="alert">{message}</p>
+  <p role="alert">{unsent ? SUBMIT_OFFLINE : message}</p>
   {#if submit}<Button type="submit" disabled={sending}>{submit}</Button>{/if}
 </form>
 

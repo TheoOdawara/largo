@@ -11,7 +11,8 @@ export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   globalTimeout: 10 * 60_000,
-  use: { baseURL: 'http://localhost:4173' },
+  // O service worker fica ligado só nos testes que abrem o app sem internet.
+  use: { baseURL: 'http://localhost:4173', serviceWorkers: 'block' },
   webServer: {
     command: 'node e2e/start-app.ts',
     port: 4173,
@@ -24,6 +25,13 @@ export default defineConfig({
     { name: 'chromium', testIgnore: 'access/**', use: chromium },
     { name: 'webkit', testIgnore: 'access/**', use: webkit },
     { name: 'access-chromium', ...access, use: chromium },
-    { name: 'access-webkit', ...access, use: webkit, dependencies: ['access-chromium'] },
+    {
+      name: 'access-webkit',
+      ...access,
+      // O Playwright só controla o service worker no Chromium.
+      testIgnore: 'access/offline.test.ts',
+      use: webkit,
+      dependencies: ['access-chromium'],
+    },
   ],
 });

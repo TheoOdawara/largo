@@ -26,11 +26,23 @@ test('o primeiro acesso é acessível e cabe em toda largura', async ({ page }) 
   await checkScreen(page);
 });
 
-test('"Hoje", "Ajustes" e a entrada são acessíveis e cabem em toda largura', async ({ page }) => {
+test('"Hoje", "Ajustes" e a entrada são acessíveis e cabem em toda largura', async ({
+  page,
+  context,
+}) => {
   await setUpOwner(page);
   await checkScreen(page);
 
   await page.goto('/settings');
+  await checkScreen(page);
+
+  await context.setOffline(true);
+  await expect(page.getByText('Sem conexão.')).toBeVisible();
+  await checkScreen(page);
+  await context.setOffline(false);
+
+  await page.goto('/offline');
+  await expect(page.getByText('Conecte-se à internet para entrar.')).toBeVisible();
   await checkScreen(page);
 
   await page.goto('/nao-existe');

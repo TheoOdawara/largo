@@ -1,5 +1,7 @@
 <script lang="ts">
   import { applyAction, enhance } from '$app/forms';
+  import { connection } from '#lib/offline/connection.svelte.ts';
+  import { warnWhenOffline } from '#lib/offline/submit.ts';
   import Button from '#lib/ui/Button.svelte';
   import List from '#lib/ui/list/List.svelte';
   import ListRow from '#lib/ui/list/ListRow.svelte';
@@ -20,7 +22,7 @@
   <title>Ajustes · LARGO</title>
 </svelte:head>
 
-<PageHeader title="Ajustes" />
+<PageHeader title="Ajustes" offline={connection.offline} />
 <div>
   <Panel title="Acesso">
     <List>
@@ -32,6 +34,7 @@
             commandfor="password"
             command="show-modal"
             aria-label="Trocar a senha"
+            disabled={connection.offline}
           >
             Trocar
           </Button>
@@ -44,6 +47,7 @@
             commandfor="authenticator"
             command="show-modal"
             aria-label="Trocar o autenticador"
+            disabled={connection.offline}
           >
             Trocar
           </Button>
@@ -55,14 +59,19 @@
     <List>
       <ListRow title="Este aparelho" origin="Sai sozinho após 30 dias sem uso">
         {#snippet action()}
-          <form method="post" action="?/signOut" {@attach enhance()}>
-            <Button variant="quiet" type="submit">Sair</Button>
+          <form method="post" action="?/signOut" {@attach enhance(warnWhenOffline)}>
+            <Button variant="quiet" type="submit" disabled={connection.offline}>Sair</Button>
           </form>
         {/snippet}
       </ListRow>
       <ListRow title="Todos os aparelhos" origin="Inclui este">
         {#snippet action()}
-          <Button variant="danger" commandfor="sign-out-all" command="show-modal">
+          <Button
+            variant="danger"
+            commandfor="sign-out-all"
+            command="show-modal"
+            disabled={connection.offline}
+          >
             Sair de todos
           </Button>
         {/snippet}

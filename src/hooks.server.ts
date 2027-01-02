@@ -23,10 +23,16 @@ const SECURITY_HEADERS = {
 };
 
 /** As rotas que abrem sem sessão completa. Uma rota nova nasce bloqueada. */
-const OPEN_ROUTES = new Set<string | null>(['/login', '/setup', '/components', '/api/health']);
+const OPEN_ROUTES = new Set<string | null>([
+  '/login',
+  '/setup',
+  '/offline',
+  '/components',
+  '/api/health',
+]);
 
 /** As rotas abertas que nem consultam a sessão, e por isso respondem com o login fora do ar. */
-const PUBLIC_ROUTES = new Set<string | null>(['/components', '/api/health']);
+const PUBLIC_ROUTES = new Set<string | null>(['/offline', '/components', '/api/health']);
 
 /** Na entrada, avisa que a conferência da sessão acabou de falhar. */
 const UNAVAILABLE = 'unavailable';
