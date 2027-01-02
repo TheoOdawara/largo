@@ -13,7 +13,8 @@ conta ou a task.
 | [Specs](specs/sign-in.md) | O que cada épico entrega, com as regras e os critérios de aceite, antes do código |
 | [Arquitetura](system/architecture/README.md) | As partes do sistema, como conversam e onde rodam |
 
-A stack e as convenções do repositório estão no `AGENTS.md`, na raiz.
+A stack e as convenções do repositório estão no `AGENTS.md`, na raiz. Os comandos para instalar, abrir e conferir o app
+estão em `.agents/skills/gates/SKILL.md`.
 
 ## Site local
 

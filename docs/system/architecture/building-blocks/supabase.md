@@ -1,9 +1,13 @@
 ---
 covers:
+  - .agents/skills/gates/SKILL.md
   - AGENTS.md
   - docs/product/requirements/functional/access.md
   - docs/product/requirements/functional/finance.md
   - docs/product/requirements/non-functional/security.md
+  - drizzle/**
+  - src/lib/access/server/**
+  - src/lib/server/database/**
 ---
 
 # Supabase

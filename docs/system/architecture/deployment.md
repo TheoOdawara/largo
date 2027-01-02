@@ -4,6 +4,7 @@ covers:
   - docs/product/requirements/overview.md
   - docs/product/requirements/non-functional/reliability.md
   - docs/product/requirements/non-functional/flexibility.md
+  - src/env.ts
 ---
 
 # Implantação
