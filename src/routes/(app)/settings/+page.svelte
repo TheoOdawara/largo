@@ -1,13 +1,19 @@
 <script lang="ts">
-  import { enhance } from '$app/forms';
+  import { applyAction, enhance } from '$app/forms';
   import Button from '#lib/ui/Button.svelte';
   import List from '#lib/ui/list/List.svelte';
   import ListRow from '#lib/ui/list/ListRow.svelte';
   import Panel from '#lib/ui/list/Panel.svelte';
   import PageHeader from '#lib/ui/PageHeader.svelte';
   import type { PageProps } from './$types';
+  import AuthenticatorDialog from './AuthenticatorDialog.svelte';
+  import PasswordDialog from './PasswordDialog.svelte';
+  import SignOutAllDialog from './SignOutAllDialog.svelte';
 
-  let { data }: PageProps = $props();
+  let { data, form }: PageProps = $props();
+
+  /** Ao fechar um diálogo, os erros e a chave do autenticador saem da página. */
+  const clearForm = () => applyAction({ type: 'failure', status: 200, location: location.href });
 </script>
 
 <svelte:head>
@@ -19,7 +25,30 @@
   <Panel title="Acesso">
     <List>
       <ListRow title="E-mail" origin={data.email} />
-      <ListRow title="Autenticador" origin="Cadastrado em {data.authenticatorSince}" />
+      <ListRow title="Senha" origin="••••••••••••">
+        {#snippet action()}
+          <Button
+            variant="quiet"
+            commandfor="password"
+            command="show-modal"
+            aria-label="Trocar a senha"
+          >
+            Trocar
+          </Button>
+        {/snippet}
+      </ListRow>
+      <ListRow title="Autenticador" origin="Cadastrado em {data.authenticatorSince}">
+        {#snippet action()}
+          <Button
+            variant="quiet"
+            commandfor="authenticator"
+            command="show-modal"
+            aria-label="Trocar o autenticador"
+          >
+            Trocar
+          </Button>
+        {/snippet}
+      </ListRow>
     </List>
   </Panel>
   <Panel title="Sessão">
@@ -31,9 +60,20 @@
           </form>
         {/snippet}
       </ListRow>
+      <ListRow title="Todos os aparelhos" origin="Inclui este">
+        {#snippet action()}
+          <Button variant="danger" commandfor="sign-out-all" command="show-modal">
+            Sair de todos
+          </Button>
+        {/snippet}
+      </ListRow>
     </List>
   </Panel>
 </div>
+
+<PasswordDialog id="password" email={data.email} {form} onclosed={clearForm} />
+<AuthenticatorDialog id="authenticator" email={data.email} {form} onclosed={clearForm} />
+<SignOutAllDialog id="sign-out-all" {form} onclosed={clearForm} />
 
 <style>
   div {

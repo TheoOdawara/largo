@@ -14,7 +14,8 @@ type AuthClientOptions = {
   secretKey: string;
   /** O endereço de quem fez o pedido. O Supabase conta as tentativas por ele. */
   ip: string;
-  cookies: Cookies;
+  /** Sem eles, a sessão dura só este pedido. */
+  cookies?: Cookies;
 };
 
 /** O login do Supabase ligado aos cookies de um pedido. Cada pedido cria o seu. */
@@ -31,7 +32,7 @@ export function createAuthClient({ url, secretKey, ip, cookies }: AuthClientOpti
     },
     cookieOptions: { name: SESSION_COOKIE },
     cookies: {
-      getAll: () => cookies.getAll(),
+      getAll: () => cookies?.getAll() ?? [],
       setAll(items) {
         // Depois do prazo, a resposta já saiu sem estes cookies.
         if (deadline.aborted) return;
@@ -39,7 +40,7 @@ export function createAuthClient({ url, secretKey, ip, cookies }: AuthClientOpti
         for (const { name, value, options } of items) {
           // A biblioteca pede 400 dias. O SvelteKit já põe HttpOnly, Secure e SameSite=Lax.
           const maxAge = options.maxAge === 0 ? 0 : INACTIVITY_SECONDS;
-          cookies.set(name, value, { path: '/', maxAge });
+          cookies?.set(name, value, { path: '/', maxAge });
         }
       },
     },

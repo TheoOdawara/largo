@@ -7,6 +7,7 @@ import { DatabaseUnavailableError } from '#lib/server/database/errors.ts';
 import type { ProblemError } from '#lib/server/errors/problem.ts';
 import { isExpired } from '../expiry.ts';
 import { callAuth, SESSION_COOKIE, type AuthClient } from './auth-client.ts';
+import { currentAuthenticator } from './authenticator.ts';
 
 /** O que se sabe de quem fez o pedido. Só a sessão completa vê os dados da instância. */
 export type Session =
@@ -42,7 +43,7 @@ export async function checkSession({ auth, db, cookies, now }: SessionSources): 
   // O getUser já provou que o token é do Supabase e que a sessão está aberta.
   if (readClaims(current.session.access_token)?.aal !== 'aal2') return { state: 'password-only' };
 
-  const authenticator = checked.user.factors?.find(({ status }) => status === 'verified');
+  const authenticator = currentAuthenticator(checked.user.factors ?? []);
   if (!authenticator) return { state: 'none' };
 
   return {

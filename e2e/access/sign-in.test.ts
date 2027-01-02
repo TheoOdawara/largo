@@ -73,7 +73,7 @@ test('o dono entra com a senha e o código, e sai', async ({ page, context }) =>
   ).not.toBeNull();
 
   const copied = await context.cookies();
-  await page.getByRole('button', { name: 'Sair' }).click();
+  await page.getByRole('button', { name: 'Sair', exact: true }).click();
   await expect(page).toHaveURL('/login');
 
   // Uma cópia do cookie também deixa de valer.

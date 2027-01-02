@@ -46,3 +46,12 @@ export async function typePassword(page: Page, password = owner.password) {
   await page.getByLabel('Senha').fill(password);
   await page.getByRole('button', { name: 'Continuar' }).click();
 }
+
+/** Entra com a senha e o código, e termina em "Hoje". */
+export async function signIn(page: Page, password: string, key: string) {
+  await page.goto('/login');
+  await typePassword(page, password);
+  await page.getByLabel('Código').fill(currentCode(key));
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL('/');
+}

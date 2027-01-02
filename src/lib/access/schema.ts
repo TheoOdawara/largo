@@ -23,11 +23,10 @@ const code = z
   .transform((value) => value.replaceAll(/\s/g, ''))
   .pipe(z.string().regex(/^\d{6}$/, { error: WRONG_CODE }));
 
+const typedPassword = z.string({ error: 'Digite a senha.' }).min(1, { error: 'Digite a senha.' });
+
 /** O primeiro passo da entrada. */
-export const passwordForm = z.object({
-  email,
-  password: z.string({ error: 'Digite a senha.' }).min(1, { error: 'Digite a senha.' }),
-});
+export const passwordForm = z.object({ email, password: typedPassword });
 
 /** O segundo passo da entrada. */
 export const codeForm = z.object({ code });
@@ -39,14 +38,25 @@ export const accountForm = z.object({
   password: newPassword,
 });
 
-/** O segundo passo do primeiro acesso. O endereço do QR code volta, para a tela o mostrar de novo. */
+/** A troca da senha. */
+export const passwordChangeForm = z.object({ currentPassword: typedPassword, newPassword });
+
+/** O primeiro passo da troca do autenticador. */
+export const authenticatorChangeForm = z.object({ password: typedPassword });
+
+/**
+ * O segundo passo do primeiro acesso e da troca do autenticador. O endereço do QR code volta, para
+ * a tela o mostrar de novo.
+ */
 export const authenticatorForm = z.object({
   code,
   uri: z.string().max(500).startsWith('otpauth://totp/'),
 });
 
 /** A mensagem de cada campo recusado. */
-export type FieldErrors = Partial<Record<'setupCode' | 'email' | 'password' | 'code', string>>;
+export type FieldErrors = Partial<
+  Record<'setupCode' | 'email' | 'password' | 'currentPassword' | 'newPassword' | 'code', string>
+>;
 
 /** A primeira mensagem de cada campo recusado. */
 export function fieldErrors(error: z.ZodError): FieldErrors {
@@ -59,3 +69,14 @@ export const wrongCode: FieldErrors = { code: WRONG_CODE };
 
 /** O código de instalação não é o desta instância. */
 export const wrongSetupCode: FieldErrors = { setupCode: WRONG_SETUP_CODE };
+
+/** A senha pedida antes de trocar o autenticador não é a da conta. */
+export const wrongPassword: FieldErrors = { password: 'Senha incorreta.' };
+
+/** A senha atual, pedida para trocar a senha, não é a da conta. */
+export const wrongCurrentPassword: FieldErrors = { currentPassword: 'Senha atual incorreta.' };
+
+/** A senha nova é a que a conta já tem. */
+export const samePassword: FieldErrors = {
+  newPassword: 'A senha nova precisa ser diferente da atual.',
+};
