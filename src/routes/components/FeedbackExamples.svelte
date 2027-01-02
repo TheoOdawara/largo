@@ -16,6 +16,7 @@
     <Button variant="quiet" onclick={showUpdate}>Mostrar aviso com ação</Button>
     <Button variant="danger" commandfor="sign-out" command="show-modal">Sair de todos</Button>
     <Button variant="quiet" commandfor="code" command="show-modal">Digitar o código</Button>
+    <Button variant="quiet" commandfor="steps" command="show-modal">Ver os passos</Button>
   </div>
   <Dialog
     id="sign-out"
@@ -35,6 +36,12 @@
     <TextField label="Código do diálogo" variant="code" />
     {#snippet action()}
       <Button commandfor="code" command="close">Concluir</Button>
+    {/snippet}
+  </Dialog>
+  <Dialog id="steps" title="Instalar o LARGO" cancel={false}>
+    <p>Um diálogo sem nada a confirmar tem um botão só.</p>
+    {#snippet action()}
+      <Button commandfor="steps" command="close">Entendi</Button>
     {/snippet}
   </Dialog>
 </Panel>
@@ -62,7 +69,7 @@
 </Panel>
 
 <Panel title="Tela sem conexão">
-  <ScreenState kind="offline" title="Sem conexão" text="Conecte-se à internet para entrar.">
+  <ScreenState kind="offline" title="Sem conexão." text="Conecte-se à internet para entrar.">
     {#snippet action()}<Button>Tentar de novo</Button>{/snippet}
   </ScreenState>
 </Panel>

@@ -26,6 +26,11 @@
     toast.close();
     message?.action?.onclick();
   }
+
+  function dismiss() {
+    toast.close();
+    message?.action?.ondismiss?.();
+  }
 </script>
 
 <!-- O role fica fora do popover, sempre na página, para o leitor de tela anunciar cada aviso. -->
@@ -40,7 +45,7 @@
     <p>{message?.text}</p>
     {#if message?.action}
       <Button variant="quiet" onclick={act}>{message.action.label}</Button>
-      <Button variant="quiet" onclick={toast.close}>Fechar</Button>
+      <Button variant="quiet" onclick={dismiss}>Fechar</Button>
     {/if}
   </div>
 </div>

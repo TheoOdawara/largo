@@ -45,7 +45,7 @@
   {bar}
   action={{ label: 'Registrar', onclick: () => undefined }}
 >
-  <PageHeader title="Componentes" />
+  <PageHeader title="Componentes" offline />
   <BrandExamples />
   <div class="columns">
     <div><ButtonExamples /><FormExamples /></div>

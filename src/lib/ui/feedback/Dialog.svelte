@@ -11,6 +11,8 @@
     text?: string;
     /** Com `closerequest`, um toque no fundo não fecha: só "Cancelar" e Esc. */
     closedby?: HTMLDialogAttributes['closedby'];
+    /** Sem nada a confirmar, o diálogo fica só com o botão de `action`. */
+    cancel?: boolean;
     /** Roda depois que o diálogo some da tela. */
     onclosed?: () => void;
     children?: Snippet;
@@ -18,10 +20,23 @@
     action: Snippet;
   };
 
-  let { id, title, text, closedby = 'any', onclosed, children, action }: Props = $props();
+  let {
+    id,
+    title,
+    text,
+    closedby = 'any',
+    cancel = true,
+    onclosed,
+    children,
+    action,
+  }: Props = $props();
 
   let dialog: HTMLDialogElement;
   let uses = $state(0);
+
+  export function open() {
+    dialog.showModal();
+  }
 
   export function close() {
     dialog.close();
@@ -49,7 +64,9 @@
   <!-- A cada uso, o conteúdo recomeça vazio. -->
   {#key uses}{@render children?.()}{/key}
   <footer>
-    <Button variant="quiet" commandfor={id} command="close">Cancelar</Button>
+    {#if cancel}
+      <Button variant="quiet" commandfor={id} command="close">Cancelar</Button>
+    {/if}
     {@render action()}
   </footer>
 </dialog>

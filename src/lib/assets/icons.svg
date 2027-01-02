@@ -34,4 +34,6 @@
   <symbol id="settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.500h9.500M18.500 7.500H20M4 16.500h1.500M10.500 16.500H20"/><circle cx="16" cy="7.500" r="2.500"/><circle cx="8" cy="16.500" r="2.500"/></symbol>
   <symbol id="error" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v5M12 16h.01"/></symbol>
   <symbol id="offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.500 6.300A6 6 0 0 1 17.300 10.500 4 4 0 0 1 19.700 17M16 18H7.500a4.500 4.500 0 0 1-1-8.900M4 4l16 16"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.500M8 7l4-4 4 4M8.500 10.500H5.500V20.500h13V10.500H15.500"/></symbol>
+  <symbol id="add-to-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.500v7M8.500 12h7"/></symbol>
 </svg>

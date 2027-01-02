@@ -35,6 +35,8 @@ export const iconNames = [
   'settings',
   'error',
   'offline',
+  'share',
+  'add-to-home',
 ] as const;
 
 export type IconName = (typeof iconNames)[number];

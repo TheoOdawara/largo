@@ -1,4 +1,9 @@
-type ToastAction = { label: string; onclick: () => void };
+type ToastAction = {
+  label: string;
+  onclick: () => void;
+  /** Roda quando a pessoa escolhe "Fechar". */
+  ondismiss?: () => void;
+};
 type ToastMessage = { text: string; action?: ToastAction };
 
 /** O aviso na tela, que o Toast.svelte do layout mostra. */
