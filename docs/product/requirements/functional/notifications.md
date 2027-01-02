@@ -12,7 +12,7 @@ O LARGO procura o dono no Telegram quando há algo a fazer ou a saber: o dia que
 
 O sistema deve enviar todo dia, no horário que o dono escolher, os eventos do dia, as tasks de hoje e atrasadas e as contas que vencem.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-01.1** — Dado o horário das 7h, quando chega essa hora, então o resumo é enviado em até 5 minutos.
 - **FR-NTF-01.2** — Dado um dia sem eventos, tasks nem contas, quando chega a hora, então o resumo diz que o dia está livre.
@@ -34,7 +34,7 @@ O sistema deve enviar todo dia, no horário que o dono escolher, os eventos do d
 
 O sistema deve avisar o dono de cada conta aberta com a antecedência que ele definir.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-02.1** — Dada a antecedência de 2 dias, quando faltam 2 dias para uma conta aberta vencer, então chega um aviso com beneficiário, valor e a opção de marcar como paga.
 - **FR-NTF-02.2** — Dada uma conta já paga, quando chega a data do aviso, então nada é enviado.
@@ -56,7 +56,7 @@ O sistema deve avisar o dono de cada conta aberta com a antecedência que ele de
 
 O sistema deve avisar o dono de cada task aberta com prazo com a antecedência que ele definir.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-03.1** — Dada a antecedência de 1 dia, quando falta 1 dia para o prazo de uma task aberta, então chega um aviso com a opção de concluir.
 - **FR-NTF-03.2** — Dada uma antecedência definida na própria task, quando o aviso é calculado, então ela vale no lugar da geral.
@@ -78,7 +78,7 @@ O sistema deve avisar o dono de cada task aberta com prazo com a antecedência q
 
 O sistema deve enviar no dia 1 o total ganho, o total gasto, o resultado e as três categorias que mais mudaram em relação ao mês anterior.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-04.1** — Dado o mês encerrado, quando chega o dia 1, então os números enviados são iguais aos da interface naquele momento.
 
@@ -99,7 +99,7 @@ O sistema deve enviar no dia 1 o total ganho, o total gasto, o resultado e as tr
 
 O sistema deve avisar o dono quando a regra [BR-08](../business-rules.md#br-08) mudar o resultado de um mês já enviado.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-05.1** — Dado o fechamento de janeiro já enviado, quando chega em fevereiro um gasto de janeiro, então o aviso traz o lançamento, o resultado anterior e o novo.
 - **FR-NTF-05.2** — Dados vários lançamentos atrasados na mesma atualização, quando ela termina, então chega um aviso só.
@@ -121,7 +121,7 @@ O sistema deve avisar o dono quando a regra [BR-08](../business-rules.md#br-08) 
 
 O sistema deve avisar o dono quando os gastos de uma categoria alcançarem 80% e 100% do limite do mês.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-06.1** — Dado um limite de R$ 800,00, quando os gastos chegam a R$ 640,00, então chega um aviso com o valor restante e o mês a que o limite se refere.
 - **FR-NTF-06.2** — Dado um aviso de 80% já enviado no mês, quando entra outro gasto abaixo de 100%, então ele não se repete.
@@ -143,7 +143,7 @@ O sistema deve avisar o dono quando os gastos de uma categoria alcançarem 80% e
 
 O sistema deve avisar o dono quando um banco trouxer duas cobranças do mesmo estabelecimento, com o mesmo valor, no mesmo dia e no mesmo cartão ou conta.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-07.1** — Dadas duas cobranças iguais no mesmo dia, quando a segunda chega, então o aviso mostra as duas.
 - **FR-NTF-07.2** — Dado que o dono disse que as duas estão certas, quando os mesmos movimentos são atualizados, então o aviso não volta.
@@ -165,7 +165,7 @@ O sistema deve avisar o dono quando um banco trouxer duas cobranças do mesmo es
 
 O sistema deve avisar o dono quando a cobrança de um gasto recorrente vier maior que a anterior.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-NTF-08.1** — Dada uma assinatura de R$ 39,90, quando chega a cobrança de R$ 44,90, então o aviso mostra os dois valores.
 

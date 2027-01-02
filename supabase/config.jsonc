@@ -1,0 +1,22 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "largo",
+  // A API pública das tabelas. Só o servidor do LARGO acessa o banco.
+  "api": { "enabled": false },
+  "db": {
+    // A mesma versão do projeto em produção.
+    "major_version": 17,
+    // As tabelas vêm das migrações do Drizzle, na pasta drizzle/.
+    "migrations": { "enabled": false },
+    "seed": { "enabled": false },
+    // Vale só em produção. O Supabase do Docker não usa TLS.
+    "ssl_enforcement": { "enabled": true },
+  },
+  "auth": {
+    // O servidor cria a conta do dono com a chave secreta. Ninguém se cadastra por fora.
+    "enable_signup": false,
+    "minimum_password_length": 12,
+    "email": { "require_current_password": true },
+    "mfa": { "totp": { "enroll_enabled": true, "verify_enabled": true } },
+  },
+}

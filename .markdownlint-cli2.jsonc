@@ -1,0 +1,14 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    // O CHANGELOG repete "Changed" e "Removed" em cada versão.
+    "MD024": { "siblings_only": true },
+    // A spec numera as regras em sequência, atravessando os títulos.
+    "MD029": false,
+    // Os links dos requisitos apontam para <a id="...">.
+    "MD033": { "allowed_elements": ["a"] },
+  },
+  "globs": ["**/*.md"],
+  "gitignore": true,
+}

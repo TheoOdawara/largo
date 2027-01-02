@@ -1,9 +1,0 @@
-@layer tokens, base, components;
-
-@import "./tokens.css" layer(tokens);
-@import "./base.css" layer(base);
-@import "./button.css" layer(components);
-@import "./check.css" layer(components);
-@import "./dialog.css" layer(components);
-@import "./bill-list.css" layer(components);
-@import "./app-toast.css" layer(components);

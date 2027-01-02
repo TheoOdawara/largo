@@ -12,7 +12,7 @@ Cada instância do LARGO tem um único usuário, o dono. Só ele entra na interf
 
 O sistema deve exigir que o dono se identifique antes de mostrar qualquer dado da interface.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-ACC-01.1** — Dada uma pessoa não identificada, quando ela abre qualquer endereço da interface, então vê só a tela de entrada.
 - **FR-ACC-01.2** — Dado o dono identificado, quando ele encerra a sessão, então precisa se identificar de novo.
@@ -34,7 +34,7 @@ O sistema deve exigir que o dono se identifique antes de mostrar qualquer dado d
 
 O sistema deve responder no Telegram somente à conta que o dono vinculou.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **FR-ACC-02.1** — Dada uma conta não vinculada, quando ela escreve ao bot, então não recebe dado nenhum e nada é registrado.
 - **FR-ACC-02.2** — Dada a interface aberta, quando o dono vincula outra conta do Telegram, então a anterior deixa de ser atendida.

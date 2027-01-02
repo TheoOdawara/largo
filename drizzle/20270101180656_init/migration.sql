@@ -1,0 +1,1 @@
+-- Vazia de propósito: prova que as migrações aplicam antes de existir a primeira tabela.

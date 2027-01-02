@@ -10,7 +10,7 @@ Como os dados e as chaves do dono são protegidos.
 
 O sistema deve guardar as credenciais dos conectores cifradas e nunca exibi-las depois de salvas.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-SEC-01.1** — Em uma cópia dos dados armazenados, 0 credencial aparece em texto legível.
 - **NFR-SEC-01.2** — Na interface, nas mensagens e nos registros de operação, 0 credencial aparece depois de salva.
@@ -30,7 +30,7 @@ O sistema deve guardar as credenciais dos conectores cifradas e nunca exibi-las 
 
 O sistema deve tratar o conteúdo de e-mails, arquivos, fotos, issues e páginas do Canvas como dado, nunca como pedido do dono.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-SEC-02.1** — Em um conjunto de ao menos 20 conteúdos com instruções escondidas, 0 causa a criação, a alteração, a exclusão ou o envio de algo que a instrução pedia.
 
@@ -49,7 +49,7 @@ O sistema deve tratar o conteúdo de e-mails, arquivos, fotos, issues e páginas
 
 O sistema deve enviar ao provedor de IA somente o conteúdo que a tarefa exige.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-SEC-03.1** — Em 100% dos envios, não há credencial.
 - **NFR-SEC-03.2** — Uma pergunta sobre um período envia apenas dados desse período e do período de comparação.
@@ -70,7 +70,7 @@ O sistema deve enviar ao provedor de IA somente o conteúdo que a tarefa exige.
 
 O sistema deve acessar bancos, Canvas, Gmail e GitHub somente para leitura.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-SEC-04.1** — Em cada serviço que oferece uma permissão só de leitura, é ela a permissão pedida.
 - **NFR-SEC-04.2** — Em 100% das operações nesses serviços, nada é criado, alterado, enviado ou apagado.
@@ -90,7 +90,7 @@ O sistema deve acessar bancos, Canvas, Gmail e GitHub somente para leitura.
 
 O sistema deve cifrar toda comunicação entre a interface, a instância e os serviços externos.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-SEC-05.1** — 100% das conexões usam TLS 1.2 ou mais novo; um acesso sem cifra é redirecionado antes de qualquer dado.
 

@@ -10,7 +10,7 @@ Quanto o dono espera por uma resposta.
 
 O sistema deve responder a cada mensagem do dono dentro dos tempos dos critérios de aceite.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-PERF-01.1** — 95% das mensagens de texto têm resposta em até 10 segundos.
 - **NFR-PERF-01.2** — 95% das fotos, PDFs de uma página e mensagens de voz de até 1 minuto têm resposta em até 30 segundos.
@@ -31,7 +31,7 @@ O sistema deve responder a cada mensagem do dono dentro dos tempos dos critério
 
 O sistema deve mostrar a tela do mês no celular dentro do tempo do critério de aceite.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-PERF-02.1** — Com 5 anos de lançamentos e conexão 4G, o conteúdo principal da tela do mês aparece em até 2,5 segundos em 75% das aberturas.
 

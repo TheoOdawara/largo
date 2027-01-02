@@ -10,7 +10,7 @@ Como outra pessoa faz um fork e tem o próprio LARGO.
 
 O sistema deve permitir que uma pessoa instale a própria instância com as chaves dela, sem alterar o código.
 
-**Critérios de aceite**
+### Critérios de aceite
 
 - **NFR-FLEX-01.1** — Seguindo só o guia, uma pessoa que já publicou uma aplicação web deixa a interface e a conversa funcionando em até 60 minutos.
 - **NFR-FLEX-01.2** — O repositório contém 0 dado, chave ou configuração pessoal do dono de outra instância.

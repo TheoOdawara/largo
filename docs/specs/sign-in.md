@@ -24,9 +24,26 @@ instalável que abre sem internet.
 8. **Offline:** o LARGO precisa funcionar sem internet, com consulta, lançamento e mensagem para a IA. Este épico
    entrega a abertura offline. A fila de envio nasce com o primeiro lançamento, no #20.
 9. **Endereço:** o grátis da Vercel. O app instalado pertence ao endereço, e trocá-lo obriga a reinstalar.
-10. **Publicar cedo:** a publicação vem antes do login, para os problemas de produção aparecerem com o app pequeno. Até
-    o login chegar, o endereço mostra só uma página simples, sem dado nenhum.
+10. **Publicar só no merge:** o épico é um PR só, e o site vai ao ar quando ele entra na `main`. Até lá, o app roda na
+    máquina de quem desenvolve contra o banco de produção, ainda vazio, para os problemas do pooler aparecerem cedo. O
+    que depende do site no ar é conferido depois do merge, e cada correção vai em um PR próprio.
 11. **TypeScript 6.0:** o `typescript-eslint` ainda não aceita a versão 7.
+12. **30 dias no servidor:** além do cookie, o servidor lê a data da última renovação em `auth.sessions` e encerra a
+    sessão vencida. Só com o cookie, uma cópia dele continuaria entrando depois do prazo.
+13. **Quem diz se há dono:** uma consulta a `auth.mfa_factors`. Uma tabela própria ficaria errada quando alguém apagasse o
+    usuário no painel, que é a recuperação da decisão 4.
+14. **Biblioteca do login:** `@supabase/ssr`, a que o Supabase indica para o SvelteKit.
+15. **QR code desenhado no servidor:** a imagem do Supabase tem 406 KB e obrigaria a afrouxar a política de conteúdo. O
+    desenho próprio tem 12 KB.
+16. **Testes do login:** usam um segundo Supabase local, para não apagar a conta de quem desenvolve.
+17. **Nome do autenticador novo:** na troca, leva a data depois do e-mail, como `LARGO: dono@exemplo.com (01/01/2027)`.
+    Com o mesmo nome, o Microsoft Authenticator oferece gravar o novo por cima do antigo, e quem desistisse da troca
+    depois disso ficaria sem entrar. O primeiro acesso não leva data.
+18. **Service worker:** `@vite-pwa/sveltekit`, com o Workbox. Ele guarda os arquivos do app e as telas, e o que é só do
+    LARGO, como apagar as cópias, fica em `src/lib/offline/service-worker.ts`.
+19. **Internet lenta:** depois de 8 segundos sem resposta, o app abre a cópia. O servidor espera até 5 segundos pelo
+    Supabase, e um prazo menor abriria a cópia antes da resposta dele.
+20. **Aviso de instalar:** aparece em "Hoje", depois de entrar, uma vez por aparelho.
 
 ## Comportamento e regras
 
@@ -38,8 +55,10 @@ instalável que abre sem internet.
 
     | Verificação | Falha quando |
     | --- | --- |
-    | Lint | O ESLint aponta um problema, ou um CSS fora dos tokens usa `!important`, cor escrita direto ou primitivo |
-    | Formatação | O Prettier encontra um arquivo fora do formato |
+    | Lint | O ESLint aponta um problema |
+    | CSS | O Stylelint encontra `!important`, um recurso que falta em algum navegador atual fora de `@supports` ou, fora dos tokens, cor escrita direto ou primitivo |
+    | Formatação | O Prettier encontra um arquivo de código fora do formato |
+    | Markdown | O markdownlint aponta um problema |
     | Tipos | O `svelte-check` aponta um erro |
     | Unitários | Um teste sem banco falha |
     | Banco | Uma migração não aplica em um banco vazio, o esquema mudou sem migração, ou um teste no Supabase local falha |
@@ -54,27 +73,28 @@ instalável que abre sem internet.
    chama `GET /api/health`. Uma publicação roda por vez, e uma etapa que falha impede as seguintes.
 5. **Conferência com falha:** se `/api/health` não responder 200, a execução fica vermelha. A versão nova continua no ar
    até alguém corrigir ou voltar a anterior pelo painel da Vercel.
-6. **Cifra:** um acesso por HTTP é redirecionado para HTTPS antes de qualquer dado. A conexão com o banco usa TLS e
-   confere o certificado.
-7. **Cabeçalhos:** toda página só aceita script do próprio app e não abre dentro de outro site. As telas de quem entrou
-   saem com `Cache-Control: private, no-store`.
+6. **Cifra:** um acesso por HTTP é redirecionado para HTTPS antes de qualquer dado. A conexão com o banco usa TLS,
+   sem conferir o certificado, e o Supabase recusa a que vier sem cifra.
+7. **Cabeçalhos:** toda página só carrega script, estilo, imagem, fonte e dados do próprio app, só envia formulário para
+   ele e não abre dentro de outro site. As telas de quem entrou saem com `Cache-Control: private, no-store`.
 
 ### Design system
 
 8. **Componentes:** todos os de [componentes](../product/design/components.md), com os estados e as regras de lá.
 9. **Página de componentes:** `/components` mostra cada um, em todos os estados, e o menu completo. Existe no
-   desenvolvimento e nos testes, e em produção responde 404.
+   desenvolvimento e nos testes, e em produção responde 404. Nos testes, quem a liga é a variável `COMPONENTS_PAGE`.
 10. **Tema:** segue o do sistema até a pessoa trocá-lo no botão. A escolha fica no aparelho e vale na próxima abertura,
-    sem piscar o tema anterior.
+    sem piscar o tema anterior. Escolher o tema que o sistema já usa apaga a escolha.
 11. **Menu:** mostra só "Hoje" e "Ajustes", as telas que existem.
 
 ### Quem entra
 
 12. **Sessão completa:** só vale a sessão com senha e código conferidos. O servidor a confere no Supabase a cada pedido.
 13. **Sem sessão completa:** qualquer tela leva à entrada, e qualquer outro pedido recebe 401. Ficam liberados só a
-    entrada, o primeiro acesso, `/api/health` e os arquivos fixos do app. Um endereço novo nasce bloqueado.
+    entrada, o primeiro acesso, `/offline`, `/api/health` e os arquivos fixos do app. Um endereço novo nasce bloqueado.
 14. **Supabase Auth fora do ar:** a tela mostra "Não foi possível conferir seu acesso. Tente de novo em alguns
-    instantes." e o botão "Tentar de novo". A sessão é mantida.
+    instantes." e o botão "Tentar de novo". A sessão é mantida. O servidor espera até 5 segundos, mostra a falha em
+    `/login` e, na volta do serviço, abre "Hoje".
 
 ### Primeiro acesso
 
@@ -85,7 +105,7 @@ instalável que abre sem internet.
 17. **Autenticador:** a tela mostra o QR code e o botão "Copiar a chave", para quem está no mesmo celular. A conta fica
     pronta quando o dono digita um código válido, e ele cai em "Hoje".
 18. **Primeiro acesso incompleto:** a senha sozinha não continua o cadastro. O dono recomeça com o código de instalação,
-    e a conta incompleta é substituída.
+    e a conta incompleta é substituída. Recarregar a página do QR code também recomeça.
 
 ### Entrada
 
@@ -97,34 +117,44 @@ instalável que abre sem internet.
 
 ### Ajustes
 
-22. **Trocar a senha:** pede a atual e a nova, e encerra a sessão dos outros aparelhos.
+22. **Trocar a senha:** pede a atual e a nova, que precisa ser diferente, e encerra a sessão dos outros aparelhos.
 23. **Trocar o autenticador:** pede a senha e mostra um QR code novo. O antigo só sai depois que o novo gera um código
-    válido, e a troca encerra a sessão dos outros aparelhos.
+    válido, e a troca encerra a sessão dos outros aparelhos. Se o Supabase cair depois de aceitar o código, "Concluir"
+    de novo termina a troca, e a entrada já pede o código do novo.
 24. **Sair:** encerra a sessão deste aparelho e apaga o que o LARGO guardou nele para abrir offline.
 25. **Sair de todos:** depois de uma confirmação, encerra todas as sessões, inclusive a deste aparelho. Cada um dos
     outros volta à entrada, e apaga o que guardou, no próximo acesso com internet.
+26. **Fechar um diálogo:** apaga o que foi digitado, e a troca do autenticador recomeça pela senha. Com o QR code na
+    tela, um toque no fundo não fecha o diálogo.
 
 ### Instalar e abrir offline
 
-26. **Instalação:** no Android e no iOS, o LARGO vai para a tela inicial com o ícone do kabuto e abre em janela própria.
-27. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com a faixa "Sem
-    conexão.". A data de "Hoje" vem do aparelho, e os botões de "Ajustes" ficam desabilitados.
-28. **Prazo offline:** passados 30 dias sem contato com o servidor, ou sem sessão aberta, o app mostra só "Sem conexão.
+27. **Instalação:** no Android e no iOS, o LARGO vai para a tela inicial com o ícone do kabuto e abre em janela própria.
+    "Hoje" avisa uma vez por aparelho: "Instale o LARGO para abrir sem o navegador.". "Instalar" abre a janela do
+    navegador. No iPhone e no iPad, que não têm essa janela, "Ver como" mostra os passos. O aviso não aparece com o app
+    instalado nem sem internet, e o de versão nova vem antes dele.
+28. **Abrir sem internet:** com a sessão aberta, "Hoje" e "Ajustes" abrem como na última visita, com "Sem conexão."
+    embaixo do título. As duas são guardadas assim que o dono entra. A data de "Hoje" vem do aparelho, e os botões de
+    "Ajustes" ficam desabilitados. Com a cópia aberta, o app tenta de novo a cada 30 segundos e se atualiza sozinho
+    quando a internet volta. Um envio sem internet mostra "Sem conexão. Tente de novo quando a internet voltar." e
+    mantém o que foi digitado.
+29. **Prazo offline:** passados 30 dias sem contato com o servidor, ou sem sessão aberta, o app mostra só "Sem conexão.
     Conecte-se à internet para entrar." e o botão "Tentar de novo".
-29. **O que fica no aparelho:** os arquivos do app e as telas de quem entrou. Senha, código e chave do autenticador
-    nunca ficam.
-30. **Versão nova:** o app mostra "Há uma versão nova do LARGO.", com "Atualizar" e "Fechar". A página só recarrega
-    depois do toque em "Atualizar".
+30. **O que fica no aparelho:** os arquivos do app e as telas de quem entrou. Senha, código e chave do autenticador
+    nunca ficam. As telas são apagadas quando a entrada aparece por falta de sessão, e ficam quando ela aparece porque
+    o Supabase está fora do ar.
+31. **Versão nova:** o app mostra "Há uma versão nova do LARGO.", com "Atualizar" e "Fechar". A página só recarrega
+    depois do toque em "Atualizar". O app procura uma versão ao abrir, ao voltar para a frente e a cada hora.
 
 ### Interface
 
-![Entrada, no celular e no computador](sign-in/sign-in.png)
+![Entrada, no celular e no computador](sign-in/sign-in.webp)
 
-![Primeiro acesso, nos dois passos e nos dois temas, e o código da entrada](sign-in/first-access.png)
+![Primeiro acesso, nos dois passos e nos dois temas, e o código da entrada](sign-in/first-access.webp)
 
-![Hoje, antes do primeiro lançamento](sign-in/today.png)
+![Hoje, antes do primeiro lançamento](sign-in/today.webp)
 
-![Ajustes](sign-in/settings.png)
+![Ajustes](sign-in/settings.webp)
 
 | Campo | Tipo | Regra | Mensagem de erro |
 | --- | --- | --- | --- |
@@ -132,6 +162,7 @@ instalável que abre sem internet.
 | E-mail | `email` | E-mail válido | "Digite um e-mail válido." |
 | Senha, na entrada | `password` | Obrigatória | "Digite a senha." |
 | Senha nova | `password` | De 12 a 72 caracteres, sem exigir símbolo ou número | "A senha precisa ter de 12 a 72 caracteres." |
+| Senha nova, na troca | `password` | A mesma, e diferente da atual | A mesma, ou "A senha nova precisa ser diferente da atual." |
 | Código | 6 números | Aceita colar e o preenchimento automático | "Código incorreto ou vencido. Digite o que aparece agora." |
 
 Todos são obrigatórios. O e-mail e a senha aceitam o gerenciador de senhas do aparelho.
@@ -142,10 +173,10 @@ Todos são obrigatórios. O e-mail e a senha aceitam o gerenciador de senhas do 
 | "Entrar" | Confere o código e abre "Hoje" | A do campo |
 | "Voltar" | Descarta a senha conferida e volta ao primeiro passo | |
 | "Continuar", no primeiro acesso | Cria a conta e mostra o QR code | As dos campos |
-| "Copiar a chave" | Copia a chave do autenticador | Certo: "Chave copiada." |
+| "Copiar a chave" | Copia a chave do autenticador | Certo: "Chave copiada.", ao lado do botão |
 | "Concluir" | Confirma o autenticador | A do campo |
-| "Trocar", na senha | Abre um diálogo com a senha atual e a nova | Certo: "Senha trocada." · Erro: "Senha atual incorreta." |
-| "Trocar", no autenticador | Abre um diálogo com a senha e depois o QR code | Certo: "Autenticador trocado." · Erro: "Senha incorreta." |
+| "Trocar", na senha | Abre um diálogo com a senha atual, a nova e o botão "Trocar" | Certo: "Senha trocada." · Erro: "Senha atual incorreta." |
+| "Trocar", no autenticador | Abre um diálogo com a senha e "Continuar" e, depois, o QR code e "Concluir" | Certo: "Autenticador trocado." · Erro: "Senha incorreta." |
 | "Sair" | Encerra a sessão e volta à entrada | |
 | "Sair de todos" | Pede confirmação: "Sair de todos os aparelhos? Você vai precisar entrar de novo em cada um." | |
 
@@ -160,21 +191,25 @@ novo."
 | `/settings` | Sessão completa | "Ajustes" |
 | `/login` | Livre | Entrada, nos dois passos |
 | `/setup` | Livre enquanto não há dono | Primeiro acesso |
+| `/offline` | Livre | "Sem conexão.", que o aparelho guarda e abre no lugar de uma tela sem cópia |
 | `/components` | Desenvolvimento e testes | Página de componentes |
 | `GET /api/health` | Livre | Faz duas consultas em paralelo no banco |
 
-- **`/api/health`:** responde 200 com `{ "status": "ok" }`, ou 503 com `{ "error": "database_unavailable" }` se o banco
+- **`/api/health`:** responde 200 com `{ "status": "ok" }`, ou 503 com o código `database_unavailable` se o banco
   não responder em 3 segundos. As duas consultas em paralelo existem porque um driver pode travar só no pooler.
-- **Sem sessão completa:** 303 para `/login` nas telas e 401 com `{ "error": "unauthorized" }` nos outros pedidos.
+- **Sem sessão completa:** 401 com o código `unauthorized` em `/api/` e 303 para `/login` no resto.
+- **Erros:** em `/api/`, todo erro sai como `application/problem+json`, da
+  [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457), com `type`, `title`, `status`, `detail`, `instance` e `code`.
 - **Cookies da sessão:** `HttpOnly`, `Secure`, `SameSite=Lax` e validade de 30 dias.
 
 | Variável | Onde fica | Regra |
 | --- | --- | --- |
 | `SUPABASE_URL` | Vercel | Endereço do projeto |
 | `SUPABASE_SECRET_KEY` | Vercel | Chave secreta, exigida para repassar o IP ao Supabase |
-| `DATABASE_URL` | Vercel | Pooler em modo transação |
+| `DATABASE_URL` | Vercel | Pooler em modo transação, com `?sslmode=no-verify` |
 | `SETUP_CODE` | Vercel | No mínimo 32 caracteres |
-| `MIGRATION_DATABASE_URL` | GitHub | Pooler em modo sessão: a conexão direta usa IPv6, que o GitHub Actions não tem |
+| `COMPONENTS_PAGE` | Testes | Opcional. Com `true`, `/components` abre no build de produção |
+| `MIGRATION_DATABASE_URL` | GitHub | Pooler em modo sessão, com `?sslmode=no-verify`: a conexão direta usa IPv6, que o GitHub Actions não tem |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | GitHub | Publicação |
 
 No Supabase, o cadastro fica desligado, a senha mínima é de 12 caracteres, a troca de senha exige a atual, o repasse de
@@ -384,7 +419,7 @@ Então ele aparece com o ícone do kabuto e abre em janela própria
 ```gherkin
 Dado o dono com a sessão aberta e o aparelho em modo avião
 Quando abre o app instalado
-Então vê "Hoje" com a data do aparelho e a faixa "Sem conexão."
+Então vê "Hoje" com a data do aparelho e "Sem conexão." embaixo do título
 E os botões de "Ajustes" estão desabilitados
 E, depois de 30 dias sem contato com o servidor, vê só "Sem conexão. Conecte-se à internet para entrar."
 ```
@@ -402,10 +437,10 @@ E a página só recarrega depois do toque em "Atualizar"
 
 | Etapa | Issue | Título | Escopo | Pronta quando | Depois de |
 | --- | --- | --- | --- | --- | --- |
-| 1 | [#30](https://github.com/TheoOdawara/largo/issues/30) | Criar o projeto e as verificações | SvelteKit com uma página simples, `src/env.ts`, ESLint, Prettier, `svelte-check`, Vitest, Playwright, `pnpm check` e CI | `pnpm check` e o CI passam; cenário 1 | — |
+| 1 | [#30](https://github.com/TheoOdawara/largo/issues/30) | Criar o projeto e as verificações | SvelteKit com uma página simples, `src/env.ts`, ESLint, Stylelint, Prettier, markdownlint, `svelte-check`, Vitest, Playwright, `pnpm check` e CI | `pnpm check` e o CI passam; cenário 1 | — |
 | 2 | [#31](https://github.com/TheoOdawara/largo/issues/31) | Ligar o banco | Supabase local no Docker, Drizzle, primeira migração vazia, `/api/health` e a verificação de banco no CI | A migração aplica em um banco vazio; cenário 2 | 1 |
-| 3 | [#32](https://github.com/TheoOdawara/largo/issues/32) | Publicar a cada merge | Projetos na Vercel e no Supabase, variáveis, configuração do login, GitHub Actions, TLS e cabeçalhos | Um merge chega sozinho a `largo-app.vercel.app`, com `/api/health` em 200; cenários 3 e 4 | 2 |
+| 3 | [#32](https://github.com/TheoOdawara/largo/issues/32) | Publicar a cada merge | Projetos na Vercel e no Supabase, variáveis, configuração do login, GitHub Actions, TLS e cabeçalhos | O app na máquina responde 200 em `/api/health` pelo pooler. Depois do merge, a publicação chega sozinha a `largo-app.vercel.app`; cenários 3 e 4 | 2 |
 | 4 | [#33](https://github.com/TheoOdawara/largo/issues/33) | Construir o design system | Tokens, base, fonte, ícones, marca, tema, componentes, menu e `/components` | Cenários 5, na página de componentes, e 6 | 3 |
-| 5 | [#34](https://github.com/TheoOdawara/largo/issues/34) | Entrar com senha e código | Bloqueio em `hooks.server.ts`, primeiro acesso, entrada, sessão, "Hoje" e "Ajustes" com o botão "Sair" | O dono cria a conta no site e entra pelo celular; cenários 5 e 7 a 14 e, no 15, a volta à entrada | 4 |
-| 6 | [#35](https://github.com/TheoOdawara/largo/issues/35) | Trocar senha e autenticador | Os dois diálogos de "Ajustes" e "Sair de todos" | Cada troca funciona no site publicado; cenários 5, 16 e 17 e, no 18, a saída dos dois aparelhos | 5 |
-| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, faixa "Sem conexão.", limpeza ao sair e aviso de versão nova | O app abre em modo avião no celular do dono; cenários 5, 15 e 18 a 21 | 6 |
+| 5 | [#34](https://github.com/TheoOdawara/largo/issues/34) | Entrar com senha e código | Bloqueio em `hooks.server.ts`, primeiro acesso, entrada, sessão, "Hoje" e "Ajustes" com o botão "Sair" | Cenários 5 e 7 a 14 e, no 15, a volta à entrada. Depois do merge, o dono cria a conta no site e entra pelo celular | 4 |
+| 6 | [#35](https://github.com/TheoOdawara/largo/issues/35) | Trocar senha e autenticador | Os dois diálogos de "Ajustes" e "Sair de todos" | Cenários 5, 16 e 17 e, no 18, a saída dos dois aparelhos. Depois do merge, cada troca funciona no site | 5 |
+| 7 | [#36](https://github.com/TheoOdawara/largo/issues/36) | Instalar e abrir offline | Manifesto, ícones, service worker, "Sem conexão." nas telas, limpeza ao sair e aviso de versão nova | Cenários 5, 15 e 18 a 21. Depois do merge, o app abre em modo avião no celular do dono | 6 |

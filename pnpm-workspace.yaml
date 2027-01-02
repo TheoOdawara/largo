@@ -1,0 +1,5 @@
+engineStrict: true
+savePrefix: ''
+minimumReleaseAgeExclude:
+  - '@sveltejs/adapter-vercel@7.0.6'
+  - '@sveltejs/kit@3.7.1'

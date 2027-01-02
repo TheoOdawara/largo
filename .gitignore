@@ -1,1 +1,19 @@
+# Documentação gerada
+.cache/
 site/
+
+# Dependências e saída do build
+node_modules/
+.svelte-kit/
+.vercel/
+playwright-report/
+test-results/
+
+# Estado local do Supabase
+supabase/.branches/
+supabase/.temp/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
