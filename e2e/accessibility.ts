@@ -24,7 +24,9 @@ export const widths = [360, 820, 1440, 1920];
 
 /** Quantos pixels a página passa da largura da tela. */
 export function findOverflow(page: Page) {
-  return page.evaluate(
-    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-  );
+  return page.evaluate(() => {
+    const root = document.documentElement;
+    // O clientWidth inclui o espaço da barra de rolagem, que no Linux fica reservado com um diálogo aberto.
+    return root.scrollWidth - root.getBoundingClientRect().width;
+  });
 }
