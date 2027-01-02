@@ -42,6 +42,8 @@ O app e os scripts novos são em TypeScript. O Node roda o script direto, como e
 
 ## Branches e trabalho
 
+Project host: GitHub
+
 - A `main` é a única branch permanente e é a versão publicada. Cada merge publica. CI vermelho não entra nela, por
   convenção: o GitHub não bloqueia.
 - Cada épico é uma branch e um PR, aberto quando a última tarefa termina. Trabalho fora de épico tem os próprios.
