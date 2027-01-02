@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import InstallNotice from '#lib/install/InstallNotice.svelte';
   import { connection } from '#lib/offline/connection.svelte.ts';
   import Scene from '#lib/ui/brand/Scene.svelte';
   import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -28,6 +29,7 @@
     <p>Seus lançamentos vão aparecer nesta tela.</p>
   </Scene>
 </div>
+<InstallNotice />
 
 <style>
   h2 {
