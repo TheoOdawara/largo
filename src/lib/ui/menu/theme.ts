@@ -17,4 +17,14 @@ export function toggleTheme() {
     root.dataset.theme = next;
     localStorage.setItem(STORAGE_KEY, next);
   }
+  paintSystemBar(next === system ? undefined : next);
+}
+
+/** Põe na barra do sistema a cor do tema escolhido. Sem escolha, ela segue o sistema, como a página. */
+function paintSystemBar(chosen: Theme | undefined) {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>('[data-theme-color]')) {
+    const theme = meta.dataset.themeColor;
+    if (chosen) meta.media = theme === chosen ? 'all' : 'not all';
+    else meta.media = `(prefers-color-scheme: ${theme})`;
+  }
 }

@@ -5,11 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="text-scale" content="scale" />
+    <meta
+      name="theme-color"
+      content="#f3f3f5"
+      media="(prefers-color-scheme: light)"
+      data-theme-color="light"
+    />
+    <meta
+      name="theme-color"
+      content="#2a2f3a"
+      media="(prefers-color-scheme: dark)"
+      data-theme-color="dark"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <!-- Roda antes do primeiro desenho da página, para o tema anterior não piscar. -->
     <script nonce="%sveltekit.nonce%">
       {
         const theme = localStorage.getItem('theme');
-        if (theme) document.documentElement.dataset.theme = theme;
+        if (theme) {
+          document.documentElement.dataset.theme = theme;
+          for (const meta of document.querySelectorAll('[data-theme-color]')) {
+            meta.media = meta.dataset.themeColor === theme ? 'all' : 'not all';
+          }
+        }
       }
     </script>
     %sveltekit.head%
